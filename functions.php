@@ -144,3 +144,40 @@ function custom_excerpt_length( $length ) {
         return 15;
     }
     add_filter( 'excerpt_length', 'custom_excerpt_length', 999 );
+    // 1. L'adresse /credits/ pointe vers une variable « sppcm_credits ».
+add_action( 'init', function () {
+	add_rewrite_rule( '^credits/?$', 'index.php?sppcm_credits=1', 'top' );
+} );
+
+// 2. WordPress accepte cette variable.
+add_filter( 'query_vars', function ( $vars ) {
+	$vars[] = 'sppcm_credits';
+	return $vars;
+} );
+
+// 3. Si la variable est là, on affiche template-credits.php.
+add_filter( 'template_include', function ( $template ) {
+	if ( get_query_var( 'sppcm_credits' ) ) {
+		$credits = get_stylesheet_directory() . '/template-credits.php';
+		if ( file_exists( $credits ) ) {
+			return $credits;
+		}
+	}
+	return $template;
+}, 99 );
+
+// 4. Titre de l'onglet : « Crédits – SPPCM ».
+add_filter( 'document_title_parts', function ( $titre ) {
+	if ( get_query_var( 'sppcm_credits' ) ) {
+		$titre['title'] = 'Crédits';
+	}
+	return $titre;
+} );
+
+// 5. Classe sur <body> pour cibler la page en CSS au besoin.
+add_filter( 'body_class', function ( $classes ) {
+	if ( get_query_var( 'sppcm_credits' ) ) {
+		$classes[] = 'page-credits';
+	}
+	return $classes;
+} );
