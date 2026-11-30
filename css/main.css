@@ -903,6 +903,35 @@ body.recherche-ouverte {
   align-items: center;
 }
 
+.bouton-voir-tout {
+  display: flex;
+  width: fit-content;
+  margin: 1.5rem auto 0;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--bouton-hauteur);
+  padding: 0 2.5rem;
+  font-family: var(--titre-police);
+  font-weight: var(--titre-gras);
+  font-size: var(--titre3);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.bouton-voir-tout,
+.bouton-voir-tout:link,
+.bouton-voir-tout:visited,
+.bouton-voir-tout:hover,
+.bouton-voir-tout:focus,
+.bouton-voir-tout:active {
+  color: var(--couleur-texte-pale);
+}
+
+.bouton-voir-tout:focus-visible {
+  outline: 3px solid var(--couleur-texte-fonce);
+  outline-offset: 3px;
+}
+
 /**
  * main.scss — Point d'entrée principal de la compilation Sass.
  *
@@ -1468,6 +1497,171 @@ section {
   text-decoration: none;
   color: inherit;
   transition: background-color 0.2s ease;
+}
+
+/**
+ * main.scss — Point d'entrée principal de la compilation Sass.
+ *
+ * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
+ * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
+ * uniquement des imports.
+ *
+ * Utiliser @use (pas @import, qui est déprécié) :
+ *   @use 'chemin/vers/nom-du-fichier';
+ *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
+ *     l'extension ni le underscore dans l'import)
+ *
+ * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
+ * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
+ * d'accumuler tous les fichiers .scss dans un seul dossier.
+ *
+ * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
+ * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
+ * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
+ *
+ * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
+ * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
+ */
+.credits {
+  --credits-accent: var(--footer-couleur-fond, #e8483b);
+  --credits-texte: #1a1a1a;
+  --credits-carte-fond: #ffffff;
+  --credits-ombre: 0 2px 8px rgba(0, 0, 0, 0.08);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px var(--marge-mobile, 20px) 60px;
+  color: var(--credits-texte);
+}
+.credits section + section {
+  margin-top: 50px;
+}
+
+/* --- Intro --- */
+.credits-intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.credits-titre {
+  font: 700 2.4rem/1.2 "Poppins", Arial, sans-serif;
+  margin: 0 0 15px;
+}
+
+.credits-contexte {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.credits-sous-titre {
+  font: 700 1.6rem/1.2 "Poppins", Arial, sans-serif;
+  text-align: center;
+  margin: 0 0 25px;
+}
+
+/* --- Grille des membres --- */
+.credits-grille {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carte-membre {
+  flex: 1 1 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 25px 20px;
+  background-color: var(--credits-carte-fond);
+  border-top: 4px solid var(--credits-accent);
+  border-radius: 8px;
+  box-shadow: var(--credits-ombre);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.carte-membre:hover, .carte-membre:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+.carte-membre__photo {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+.carte-membre__nom {
+  font: 700 1.2rem/1.3 "Poppins", Arial, sans-serif;
+  margin: 0 0 5px;
+}
+.carte-membre__role {
+  margin: 0 0 15px;
+  line-height: 1.5;
+}
+.carte-membre__liens {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.carte-membre__lien {
+  padding: 8px 18px;
+  border: 2px solid var(--credits-accent);
+  border-radius: 20px;
+  color: var(--credits-texte);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.carte-membre__lien:hover {
+  background-color: var(--credits-accent);
+  color: #ffffff;
+}
+.carte-membre__lien:focus-visible {
+  outline: 2px solid var(--credits-accent);
+  outline-offset: 3px;
+}
+
+/* --- Remerciements --- */
+.credits-remerciements {
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* --- Tablette et ordinateur : 2 colonnes (2 + 2) --- */
+@media (min-width: 768px) {
+  .credits {
+    padding-top: 60px;
+  }
+  .credits-grille {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .carte-membre {
+    flex-basis: calc(50% - 25px);
+    max-width: none;
+  }
+}
+/* --- Pas d'animation si l'utilisateur réduit les mouvements --- */
+@media (prefers-reduced-motion: reduce) {
+  .carte-membre,
+  .carte-membre__lien {
+    transition: none;
+  }
+  .carte-membre:hover,
+  .carte-membre:focus-within {
+    transform: none;
+  }
 }
 
 /*# sourceMappingURL=main.css.map */

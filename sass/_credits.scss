@@ -1,0 +1,164 @@
+@use "./settings/colors" as *;
+@use "./settings/variables" as *;
+
+// Page Crédits — équipe DORS
+// Les couleurs passent par des variables locales : remplace les valeurs
+// de secours (après la virgule) par vos variables de _colors.scss au besoin.
+
+.credits {
+	--credits-accent: var(--footer-couleur-fond, #e8483b);
+	--credits-texte: #1a1a1a;
+	--credits-carte-fond: #ffffff;
+	--credits-ombre: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 40px var(--marge-mobile, 20px) 60px;
+	color: var(--credits-texte);
+
+	section + section {
+		margin-top: 50px;
+	}
+}
+
+/* --- Intro --- */
+.credits-intro {
+	text-align: center;
+	max-width: 700px;
+	margin: 0 auto;
+}
+
+.credits-titre {
+	font: 700 2.4rem/1.2 "Poppins", Arial, sans-serif;
+	margin: 0 0 15px;
+}
+
+.credits-contexte {
+	font-size: 1.1rem;
+	line-height: 1.6;
+	margin: 0;
+}
+
+.credits-sous-titre {
+	font: 700 1.6rem/1.2 "Poppins", Arial, sans-serif;
+	text-align: center;
+	margin: 0 0 25px;
+}
+
+/* --- Grille des membres --- */
+// Flex au lieu de grid : la dernière rangée reste centrée si le nombre de cartes change.
+.credits-grille {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 25px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.carte-membre {
+	flex: 1 1 100%;
+	max-width: 380px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	padding: 25px 20px;
+	background-color: var(--credits-carte-fond);
+	border-top: 4px solid var(--credits-accent);
+	border-radius: 8px;
+	box-shadow: var(--credits-ombre);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+	&:hover,
+	&:focus-within {
+		transform: translateY(-4px);
+		box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+	}
+
+	&__photo {
+		width: 140px;
+		height: 140px;
+		object-fit: cover;
+		border-radius: 50%;
+		margin-bottom: 15px;
+	}
+
+	&__nom {
+		font: 700 1.2rem/1.3 "Poppins", Arial, sans-serif;
+		margin: 0 0 5px;
+	}
+
+	&__role {
+		margin: 0 0 15px;
+		line-height: 1.5;
+	}
+
+	&__liens {
+		margin-top: auto;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 10px;
+	}
+
+	&__lien {
+		padding: 8px 18px;
+		border: 2px solid var(--credits-accent);
+		border-radius: 20px;
+		color: var(--credits-texte);
+		font-weight: 700;
+		text-decoration: none;
+		transition: background-color 0.2s ease, color 0.2s ease;
+
+		&:hover {
+			background-color: var(--credits-accent);
+			color: #ffffff;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--credits-accent);
+			outline-offset: 3px;
+		}
+	}
+}
+
+/* --- Remerciements --- */
+.credits-remerciements {
+	max-width: 700px;
+	margin-left: auto;
+	margin-right: auto;
+	text-align: center;
+	line-height: 1.6;
+}
+
+/* --- Tablette et ordinateur : 2 colonnes (2 + 2) --- */
+@media (min-width: 768px) {
+	.credits {
+		padding-top: 60px;
+	}
+
+	.credits-grille {
+		max-width: 800px;
+		margin: 0 auto;
+	}
+
+	.carte-membre {
+		flex-basis: calc(50% - 25px);
+		max-width: none;
+	}
+}
+
+/* --- Pas d'animation si l'utilisateur réduit les mouvements --- */
+@media (prefers-reduced-motion: reduce) {
+	.carte-membre,
+	.carte-membre__lien {
+		transition: none;
+	}
+
+	.carte-membre:hover,
+	.carte-membre:focus-within {
+		transform: none;
+	}
+}
