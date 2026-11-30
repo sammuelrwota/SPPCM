@@ -120,7 +120,7 @@ $images   = get_stylesheet_directory_uri() . '/images/';
                     <?php endif; ?>
 
                     <?php if ($email_comite !== '') : ?>
-                        <p><?php echo esc_html($email_comite); ?></p>
+                        <a href="mailto:<?php $email_comite ?>"><?php echo esc_html($email_comite); ?></a>
                     <?php endif; ?>
                 </article>
             <?php }

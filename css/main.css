@@ -1049,6 +1049,7 @@ body.recherche-ouverte {
  */
 body {
   background-color: var(--couleur-de-fond);
+  overflow-x: hidden;
 }
 
 header {
@@ -1181,6 +1182,44 @@ a {
   width: 50vw;
 }
 
+.comite {
+  display: grid;
+  gap: 2rem;
+  grid-auto-flow: column;
+  /*  hide scrollbar  */
+  scrollbar-width: none;
+  animation: comite-animation 30s ease infinite forwards;
+}
+
+@keyframes comite-animation {
+  0% {
+    transform: translateX(0vw);
+  }
+  13% {
+    transform: translateX(calc(-50vw - 2rem));
+  }
+  25% {
+    transform: translateX(calc(-100vw - 4rem));
+  }
+  38% {
+    transform: translateX(calc(-150vw - 6rem));
+  }
+  50% {
+    transform: translateX(calc(-200vw - 8rem));
+  }
+  63% {
+    transform: translateX(calc(-250vw - 10rem));
+  }
+  75% {
+    transform: translateX(calc(-300vw - 12rem));
+  }
+  88% {
+    transform: translateX(calc(-350vw - 14rem));
+  }
+  100% {
+    transform: translateX(0vw);
+  }
+}
 section {
   margin: 40px 0;
 }
@@ -1432,6 +1471,4 @@ section {
   text-decoration: none;
   color: inherit;
   transition: background-color 0.2s ease;
-}
-
-/*# sourceMappingURL=main.css.map */
+}/*# sourceMappingURL=main.css.map */
