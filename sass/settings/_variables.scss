@@ -10,6 +10,7 @@
   --couleur-neutre-moyenne: rgba(128, 128, 128, 1);
   --couleur-neutre-pale: rgba(191, 191, 191, 1);
   --degrade-couleur: linear-gradient(180deg,rgba(255, 60, 46, 1) 0%, rgba(158, 0, 0, 1) 100%);
+  --degrade-neutre: linear-gradient(180deg, rgba(128, 128, 128, 1) 0%, var(--couleur-neutre-foncee) 100%);
 }
 
 /* ------------Styles généraux-------------- */

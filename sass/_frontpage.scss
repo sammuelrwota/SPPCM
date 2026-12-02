@@ -108,7 +108,6 @@ a{
 }
 
 .actualite-single, .comite-single{
-  background: var(--degrade-couleur);
   color: var(--couleur-texte-pale);
   padding: 2px 40px 20px 40px;
   border-radius: var(--corner-radius) 0 var(--corner-radius) 0;
@@ -116,6 +115,7 @@ a{
 }
 
 .actualite-single{
+  background: var(--degrade-couleur);
   padding: 10px 20px;
   display: flex;
   flex-flow: row nowrap;
@@ -146,7 +146,7 @@ a{
   flex-direction: column;
   flex-wrap: nowrap;
   justify-content: center;
-  
+  background: var(--degrade-neutre);
   h4{
     line-height: clamp(20px, 1.4rem, 26px);
     margin-bottom: -1vh;
@@ -163,13 +163,19 @@ a{
   }
 }
 
+
+  .comite-single:hover{
+    background: var(--degrade-couleur);
+  }
+  
+
 .comite {
   display: grid;
   gap: 2rem;
   grid-auto-flow: column;
 
   scrollbar-width: none;
-  animation: comite-animation 20s linear infinite forwards;
+  animation: comite-animation 30s linear infinite forwards;
 }
 
 .marquee{
