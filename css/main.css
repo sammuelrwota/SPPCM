@@ -1469,8 +1469,8 @@ section {
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
   transform: translateX(570px) translateY(4px) !important;
 }
 .convention_collective .convention-collective_section ul span a:hover,
@@ -1483,6 +1483,132 @@ section {
   outline-offset: 3px;
 }
 
+@media screen and (max-width: 950px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(550px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 930px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(530px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 910px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(515px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 900px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(505px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 880px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(480px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 860px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(450px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 830px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(420px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 800px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(400px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 768px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(380px) translateY(4px) !important;
+    width: 18px;
+    height: 18px;
+  }
+}
+@media screen and (max-width: 750px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(340px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 720px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(320px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 705px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(300px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 685px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(270px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 650px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(240px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 625px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(220px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 605px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(200px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 576px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(180px) translateY(4px) !important;
+    width: 17px;
+    height: 17px;
+  }
+}
+@media screen and (max-width: 560px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(160px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 530px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(130px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 515px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(100px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 480px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(80px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 465px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(55px) translateY(4px) !important;
+    width: 15px;
+    height: 15px;
+  }
+}
+@media screen and (max-width: 440px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(47px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 415px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(35px) translateY(4px) !important;
+  }
+}
 /**
  * main.scss — Point d'entrée principal de la compilation Sass.
  *
@@ -1517,7 +1643,6 @@ section {
 .avantages_sociaux_bloc1 {
   display: flex;
   justify-content: flex-start;
-  margin-bottom: 60px;
 }
 .avantages_sociaux_section {
   width: 55%;
@@ -1535,7 +1660,7 @@ section {
   font-size: 1.3rem;
   font-weight: bold;
   padding: 15px 0;
-  border-bottom: 1px solid black;
+  border-bottom: 2px solid rgba(41, 41, 41, 0.175);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1551,20 +1676,46 @@ section {
   cursor: pointer;
   margin-right: 20px;
 }
-.avantages_sociaux p {
+.avantages_sociaux p, .avantages_sociaux span {
   font-weight: 500;
   font-family: var(--titre-police) !important;
   line-height: 1.5;
-  font-size: 1.15rem;
+  font-size: 1.15rem !important;
 }
-.avantages_sociaux a:nth-child(3) {
+.avantages_sociaux p:has(> br:only-child) {
+  display: none;
+}
+.avantages_sociaux .avantages_sociaux p:has(> br:only-child) {
+  display: none;
+}
+.avantages_sociaux .no-style {
+  all: revert;
+}
+.avantages_sociaux a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
   width: 100%;
-  padding: 12px 15px;
-  border: 1px solid #888;
-  border-radius: 20px;
+  min-height: 60px;
+  padding: 12px 18px;
+  box-sizing: border-box;
+  border: 1px solid black;
+  border-radius: 18px;
+  color: black;
   text-decoration: none;
-  color: inherit;
+  font-size: 1.1rem;
+  font-weight: 500;
   transition: background-color 0.2s ease;
+}
+.avantages_sociaux a:nth-child(0) {
+  display: none;
+}
+.avantages_sociaux a:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+.avantages_sociaux a img {
+  width: 20px;
+  height: 20px;
 }
 
 /**
@@ -1730,4 +1881,6 @@ section {
   .carte-membre:focus-within {
     transform: none;
   }
-}/*# sourceMappingURL=main.css.map */
+}
+
+/*# sourceMappingURL=main.css.map */
