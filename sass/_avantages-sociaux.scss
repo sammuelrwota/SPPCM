@@ -18,7 +18,27 @@
         display: flex;
         flex-direction: column;
         // gap: 40px;
+
+        //  table {
+        // width: 100%;
+        // border-collapse: collapse;
+        // display: flex;
+        // flex-direction: column;
+        // justify-content: flex-start;
+
+        // // th {
+        // //     background-color: #006d77;
+        // //     color: white;
+        // // }
+
+        // td {
+        //     padding: 1rem;
+        //     &:first-child {
+        //         width: 65% !important;
+        //     }
+         
     }
+    
     h1 {
         font-size: 1.8rem;
         text-align: left;
@@ -30,7 +50,7 @@
         font-size: 1.3rem;
         font-weight: bold;
         padding: 15px 0;
-        border-bottom: 1px solid black;
+         border-bottom: 2px solid rgba(41, 41, 41, 0.175);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -46,33 +66,113 @@
             margin-right: 20px;
         }
     }
-    p {
+    p, span {
         //  font-family: var(  --titre-police) !important;
             font-weight: 500;
            font-family: var(  --titre-police) !important;
         //    font-weight: 500;
         line-height: 1.5;
-        font-size: 1.15rem;
+        font-size: 1.15rem !important;
         // margin: 0;
+    //     color: black !important;
+    // 
     }
+// Documents connexes
+// .wp-block-columns {
+//     .wp-block-column:nth-child(2) {
 
-    a {
-        // display: flex;
-        // align-items: center;
-
-        &:nth-child(3) {
-             width: 100%;
-        padding: 12px 15px;
-
-        border: 1px solid #888;
-        border-radius: 20px;
-
-        text-decoration: none;
-        color: inherit;
-
-        transition: background-color 0.2s ease;
+        p:has(a) {
+            margin-bottom: 12px;
         }
-       
-    }
+        .no-style {
+           all: revert;
+        }
+        a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
 
-}
+            width: 100%;
+            min-height: 60px;
+            padding: 12px 18px;
+
+            box-sizing: border-box;
+            border: 1px solid black;
+            border-radius: 18px;
+
+            color: black;
+            text-decoration: none;
+
+            font-size: 1.1rem;
+            font-weight: 500;
+
+            transition: background-color 0.2s ease;
+ 
+            &:nth-child(0) {
+                display: none;
+            }
+            &:hover {
+                background-color: rgba(0, 0, 0, 0.05);
+            }
+
+            img {
+                width: 20px;
+                height: 20px;
+            }
+            // &::before {
+          
+            // content: "";
+            // display: block;
+            // flex-shrink: 0;
+            // width: 18px;
+            // height: 18px;
+
+            // background-size: contain;
+            // background-repeat: no-repeat;
+            // background-position: center;
+         }
+
+        // &:nth-of-type(1)::before {
+        //     background-image: url('../images/icone-bouclier.png');
+        // }
+
+        // &:nth-of-type(2)::before {
+        //     background-image: url('../images/icone-calculatrice.png');
+        // }
+
+        // &:nth-of-type(3)::before {
+        //     background-image: url('../images/icone-document.png');
+        // }
+           
+        }
+//     }
+// }
+//     .wp-block-columns {
+//     .wp-block-column:nth-child(2) {
+
+//         a::before {
+//             content: "";
+//             display: block;
+//             flex-shrink: 0;
+//             width: 18px;
+//             height: 18px;
+
+//             background-size: contain;
+//             background-repeat: no-repeat;
+//             background-position: center;
+//         }
+
+//         a:nth-of-type(1)::before {
+//             background-image: url('../images/icone-bouclier.png');
+//         }
+
+//         a:nth-of-type(2)::before {
+//             background-image: url('../images/icone-calculatrice.png');
+//         }
+
+//         a:nth-of-type(3)::before {
+//             background-image: url('../images/icone-document.png');
+//         }
+//     }
+// }
+
