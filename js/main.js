@@ -239,8 +239,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-//Changer la position du titre selon la largeur de l'écran
-console.log("Allo");
 
 const titreMobile = document.getElementById("mobile-titre");
 const titreDesktop = document.getElementById("desktop-titre");

@@ -110,7 +110,7 @@
       letter-spacing: -0.03em;
       line-height: 1.15;
       font-size: var(--titre1);
-      border-left: 3.5px solid var(--couleur-item-fonce);
+      border-left: 4px solid var(--couleur-item-fonce);
       padding: 1.5rem 0 2rem 1.2rem;
 
       &:hover {
@@ -632,7 +632,7 @@ body.recherche-ouverte {
     height: 2rem;
     background: url("../images/chevron-up2.png") center / contain no-repeat;
     transform: none;
-    rotate: 0deg;
+    rotate: 180deg;
     transform-origin: center;
     filter: none;
     transition:
@@ -644,7 +644,7 @@ body.recherche-ouverte {
   .site-header .main-navigation .menu-item-has-children:hover > a::after,
   .site-header .main-navigation .page_item_has_children > a:hover::after,
   .site-header .main-navigation .page_item_has_children:hover > a::after {
-    rotate: 180deg;
+    rotate: 0deg;
     filter: brightness(0) invert(1);
   }
 
