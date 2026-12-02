@@ -1114,6 +1114,7 @@ body.recherche-ouverte {
  */
 body {
   background-color: var(--couleur-de-fond);
+  overflow-x: hidden;
 }
 
 header {
@@ -1244,8 +1245,48 @@ a {
 
 .comite-single {
   width: 50vw;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+}
+.comite-single h4 {
+  line-height: clamp(20px, 1.4rem, 26px);
+  margin-bottom: -1vh;
+}
+.comite-single p {
+  line-height: clamp(16px, 1.2rem, 22px);
+  margin-bottom: 0.5rem;
+}
+.comite-single a {
+  font-family: var(--texte-police);
+  font-weight: var(--texte-regulier);
+  color: white;
+  text-decoration: underline;
 }
 
+.comite {
+  display: grid;
+  gap: 2rem;
+  grid-auto-flow: column;
+  scrollbar-width: none;
+  animation: comite-animation 20s linear infinite forwards;
+}
+
+.marquee {
+  display: grid;
+  gap: 2rem;
+  grid-auto-flow: column;
+}
+
+@keyframes comite-animation {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-101%);
+  }
+}
 section {
   margin: 40px 0;
 }
@@ -1305,6 +1346,12 @@ section {
   .actualite-single {
     grid-row: 1/2;
     height: 100%;
+  }
+  .comite {
+    margin-left: 0;
+  }
+  .comite-single {
+    width: 20vw;
   }
 }
 .hidden {
@@ -1662,6 +1709,4 @@ section {
   .carte-membre:focus-within {
     transform: none;
   }
-}
-
-/*# sourceMappingURL=main.css.map */
+}/*# sourceMappingURL=main.css.map */
