@@ -61,8 +61,13 @@ $images   = get_stylesheet_directory_uri() . '/images/';
             ));
 
             while ($actualites->have_posts()) {
-                $actualites->the_post(); ?>
-                <a href="<?php the_permalink(); ?>">
+                $actualites->the_post();
+                $article_link = get_url_in_content(get_the_content());
+                if (!$article_link) {
+                    $article_link = get_permalink();
+                }
+            ?>
+                <a href="<?php echo esc_url($article_link); ?>" target="_blank" rel="noopener">
                     <div class="actualite-single ombre">
                         <?php
                         if (get_the_post_thumbnail() != null):
@@ -87,84 +92,87 @@ $images   = get_stylesheet_directory_uri() . '/images/';
             Toutes les actualités
         </a>
     </section>
-    <section>
+    <section class="vie-syndicale">
         <h2>Vie syndicale</h2>
         <div class="marquee">
-        <div class="comite">
-            <?php
-            $comites = new WP_Query(array(
-                'post_type'      => 'comite',
-                'post_status'    => 'publish',
-                'posts_per_page' => -1,
-                'orderby'        => 'menu_order',
-                'order'          => 'ASC',
-            ));
+            <div class="comite">
+                <?php
+                $comites = new WP_Query(array(
+                    'post_type'      => 'comite',
+                    'post_status'    => 'publish',
+                    'posts_per_page' => -1,
+                    'orderby'        => 'menu_order',
+                    'order'          => 'ASC',
+                ));
 
-            while ($comites->have_posts()) {
-                $comites->the_post();
-                $nom_comite         = get_post_meta(get_the_ID(), 'nom_comite', true);
-                $responsable_comite = get_post_meta(get_the_ID(), 'responsable_comite', true);
-                $email_comite       = get_post_meta(get_the_ID(), 'email_comite', true);
-                $point_1_comite        = get_post_meta(get_the_ID(), 'point_1_comite', true);
-                $point_2_comite        = get_post_meta(get_the_ID(), 'point_2_comite', true);
-                $point_3_comite        = get_post_meta(get_the_ID(), 'point_3_comite', true);
-                $point_4_comite        = get_post_meta(get_the_ID(), 'point_4_comite', true);
-                $point_5_comite        = get_post_meta(get_the_ID(), 'point_5_comite', true);
-            ?>
-                <article class="comite-single ombre">
-                    <?php if ($nom_comite !== '') : ?>
-                        <h4><?php echo esc_html($nom_comite); ?></h4>
-                    <?php endif; ?>
+                while ($comites->have_posts()) {
+                    $comites->the_post();
+                    $nom_comite         = get_post_meta(get_the_ID(), 'nom_comite', true);
+                    $responsable_comite = get_post_meta(get_the_ID(), 'responsable_comite', true);
+                    $email_comite       = get_post_meta(get_the_ID(), 'email_comite', true);
+                    $point_1_comite        = get_post_meta(get_the_ID(), 'point_1_comite', true);
+                    $point_2_comite        = get_post_meta(get_the_ID(), 'point_2_comite', true);
+                    $point_3_comite        = get_post_meta(get_the_ID(), 'point_3_comite', true);
+                    $point_4_comite        = get_post_meta(get_the_ID(), 'point_4_comite', true);
+                    $point_5_comite        = get_post_meta(get_the_ID(), 'point_5_comite', true);
+                ?>
+                    <article class="comite-single ombre">
+                        <?php if ($nom_comite !== '') : ?>
+                            <h4><?php echo esc_html($nom_comite); ?></h4>
+                        <?php endif; ?>
 
-                    <?php if ($responsable_comite !== '') : ?>
-                        <p><?php echo esc_html($responsable_comite); ?></p>
-                    <?php endif; ?>
+                        <?php if ($responsable_comite !== '') : ?>
+                            <p><?php echo esc_html($responsable_comite); ?></p>
+                        <?php endif; ?>
 
-                    <?php if ($email_comite !== '') : ?>
-                        <a href="mailto:<?php $email_comite ?>"><?php echo esc_html($email_comite); ?></a>
-                    <?php endif; ?>
-                </article>
-            <?php }
-            wp_reset_postdata(); ?>
+                        <?php if ($email_comite !== '') : ?>
+                            <a href="mailto:<?php $email_comite ?>"><?php echo esc_html($email_comite); ?></a>
+                        <?php endif; ?>
+                    </article>
+                <?php }
+                wp_reset_postdata(); ?>
+            </div>
+            <div class="comite">
+                <?php
+                $comites = new WP_Query(array(
+                    'post_type'      => 'comite',
+                    'post_status'    => 'publish',
+                    'posts_per_page' => -1,
+                    'orderby'        => 'menu_order',
+                    'order'          => 'ASC',
+                ));
+
+                while ($comites->have_posts()) {
+                    $comites->the_post();
+                    $nom_comite         = get_post_meta(get_the_ID(), 'nom_comite', true);
+                    $responsable_comite = get_post_meta(get_the_ID(), 'responsable_comite', true);
+                    $email_comite       = get_post_meta(get_the_ID(), 'email_comite', true);
+                    $point_1_comite        = get_post_meta(get_the_ID(), 'point_1_comite', true);
+                    $point_2_comite        = get_post_meta(get_the_ID(), 'point_2_comite', true);
+                    $point_3_comite        = get_post_meta(get_the_ID(), 'point_3_comite', true);
+                    $point_4_comite        = get_post_meta(get_the_ID(), 'point_4_comite', true);
+                    $point_5_comite        = get_post_meta(get_the_ID(), 'point_5_comite', true);
+                ?>
+                    <article class="comite-single ombre">
+                        <?php if ($nom_comite !== '') : ?>
+                            <h4><?php echo esc_html($nom_comite); ?></h4>
+                        <?php endif; ?>
+
+                        <?php if ($responsable_comite !== '') : ?>
+                            <p><?php echo esc_html($responsable_comite); ?></p>
+                        <?php endif; ?>
+
+                        <?php if ($email_comite !== '') : ?>
+                            <a href="mailto:<?php $email_comite ?>"><?php echo esc_html($email_comite); ?></a>
+                        <?php endif; ?>
+                    </article>
+                <?php }
+                wp_reset_postdata(); ?>
+            </div>
         </div>
-        <div class="comite">
-            <?php
-            $comites = new WP_Query(array(
-                'post_type'      => 'comite',
-                'post_status'    => 'publish',
-                'posts_per_page' => -1,
-                'orderby'        => 'menu_order',
-                'order'          => 'ASC',
-            ));
-
-            while ($comites->have_posts()) {
-                $comites->the_post();
-                $nom_comite         = get_post_meta(get_the_ID(), 'nom_comite', true);
-                $responsable_comite = get_post_meta(get_the_ID(), 'responsable_comite', true);
-                $email_comite       = get_post_meta(get_the_ID(), 'email_comite', true);
-                $point_1_comite        = get_post_meta(get_the_ID(), 'point_1_comite', true);
-                $point_2_comite        = get_post_meta(get_the_ID(), 'point_2_comite', true);
-                $point_3_comite        = get_post_meta(get_the_ID(), 'point_3_comite', true);
-                $point_4_comite        = get_post_meta(get_the_ID(), 'point_4_comite', true);
-                $point_5_comite        = get_post_meta(get_the_ID(), 'point_5_comite', true);
-            ?>
-                <article class="comite-single ombre">
-                    <?php if ($nom_comite !== '') : ?>
-                        <h4><?php echo esc_html($nom_comite); ?></h4>
-                    <?php endif; ?>
-
-                    <?php if ($responsable_comite !== '') : ?>
-                        <p><?php echo esc_html($responsable_comite); ?></p>
-                    <?php endif; ?>
-
-                    <?php if ($email_comite !== '') : ?>
-                        <a href="mailto:<?php $email_comite ?>"><?php echo esc_html($email_comite); ?></a>
-                    <?php endif; ?>
-                </article>
-            <?php }
-            wp_reset_postdata(); ?>
-        </div>
-        </div>
+        <a class="bouton bouton-voir-tout" href="<?php echo esc_url(home_url('/URL DE LA PAGE VIDE SYNDICALE/')); ?>">
+            Tous les comités
+        </a>
     </section>
 </div>
 
