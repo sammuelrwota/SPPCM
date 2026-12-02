@@ -1705,6 +1705,7 @@ section {
   text-decoration: none;
   font-size: 1.1rem;
   font-weight: 500;
+  margin-bottom: 30px;
   transition: background-color 0.2s ease;
 }
 .avantages_sociaux a:nth-child(0) {
