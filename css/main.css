@@ -1622,7 +1622,6 @@ section {
 .avantages_sociaux_bloc1 {
   display: flex;
   justify-content: flex-start;
-  margin-bottom: 60px;
 }
 .avantages_sociaux_section {
   width: 55%;
@@ -1662,8 +1661,11 @@ section {
   line-height: 1.5;
   font-size: 1.15rem !important;
 }
-.avantages_sociaux p:has(a) {
-  margin-bottom: 12px;
+.avantages_sociaux p:has(> br:only-child) {
+  display: none;
+}
+.avantages_sociaux .avantages_sociaux p:has(> br:only-child) {
+  display: none;
 }
 .avantages_sociaux .no-style {
   all: revert;

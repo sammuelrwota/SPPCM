@@ -11,7 +11,7 @@
     &_bloc1 {
         display: flex;
         justify-content: flex-start;
-        margin-bottom: 60px;
+        // margin-bottom: 60px;
     }
     &_section {
        width: 55%;
@@ -82,7 +82,13 @@
 //     .wp-block-column:nth-child(2) {
 
         p:has(a) {
-            margin-bottom: 12px;
+            // margin-bottom: 12px;
+        }
+        p:has(> br:only-child) {
+    display: none;
+}
+        .avantages_sociaux p:has(> br:only-child) {
+            display: none;
         }
         .no-style {
            all: revert;
