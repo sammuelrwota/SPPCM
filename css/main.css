@@ -33,6 +33,7 @@
   --couleur-neutre-moyenne: rgba(128, 128, 128, 1);
   --couleur-neutre-pale: rgba(191, 191, 191, 1);
   --degrade-couleur: linear-gradient(180deg,rgba(255, 60, 46, 1) 0%, rgba(158, 0, 0, 1) 100%);
+  --degrade-neutre: linear-gradient(180deg, rgba(128, 128, 128, 1) 0%, var(--couleur-neutre-foncee) 100%);
 }
 
 /* ------------Styles généraux-------------- */
@@ -1214,14 +1215,18 @@ a {
 }
 
 .actualite-single, .comite-single {
-  background: var(--degrade-couleur);
   color: var(--couleur-texte-pale);
   padding: 2px 40px 20px 40px;
   border-radius: var(--corner-radius) 0 var(--corner-radius) 0;
   margin: 20px 0px;
 }
 
+.actualite-single:hover, .comite-single:hover {
+  scale: 1.01;
+}
+
 .actualite-single {
+  background: var(--degrade-couleur);
   padding: 10px 20px;
   display: flex;
   flex-flow: row nowrap;
@@ -1249,6 +1254,7 @@ a {
   flex-direction: column;
   flex-wrap: nowrap;
   justify-content: center;
+  background: var(--degrade-neutre);
 }
 .comite-single h4 {
   line-height: clamp(20px, 1.4rem, 26px);
@@ -1265,12 +1271,16 @@ a {
   text-decoration: underline;
 }
 
+.comite-single:hover {
+  background: var(--degrade-couleur);
+}
+
 .comite {
   display: grid;
   gap: 2rem;
   grid-auto-flow: column;
   scrollbar-width: none;
-  animation: comite-animation 20s linear infinite forwards;
+  animation: comite-animation 30s linear infinite forwards;
 }
 
 .marquee {
@@ -1295,6 +1305,13 @@ section {
 @media (min-width: 768px) {
   section {
     margin: 20px var(--marge-tablette);
+  }
+  .vie-syndicale {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .vie-syndicale h2 {
+    margin-left: var(--marge-tablette);
   }
 }
 /* LAPTOP */
@@ -1347,8 +1364,12 @@ section {
     grid-row: 1/2;
     height: 100%;
   }
-  .comite {
+  .vie-syndicale {
     margin-left: 0;
+    margin-right: 0;
+  }
+  .vie-syndicale h2 {
+    margin-left: var(--marge-desktop);
   }
   .comite-single {
     width: 20vw;
