@@ -14,7 +14,7 @@
 }
 
 .site-header {
-  background-color: var(--couleur-de-fond);
+  background-color: var(--couleur-neutre-pale);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -68,8 +68,8 @@
     max-height: calc(100dvh - 1rem);
     padding: 4.5rem 1.25rem 1rem;
     overflow-y: auto;
-    background: var(--couleur-de-fond);
-    // border: 1px solid var(--couleur-item-fonce);
+    background: var(--couleur-neutre-pale);
+    
     border-top: none;
     border-radius: 0 0 2.5rem 2.5rem;
     visibility: hidden;
@@ -81,6 +81,17 @@
       transform 250ms ease,
       visibility 250ms;
 
+      ::before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        content: "";
+        box-shadow: 0 134px 164px rgba(0, 0, 0, 0.5);
+        pointer-events: none;
+        // filter: drop-shadow(var(--ombre-couleur) var(--ombre-position-x) var(--ombre-position-y) var(--ombre-flou));
+        // mix-blend-mode: multiply;
+      }
     .menu {
       display: flex;
       flex-direction: column;
@@ -124,8 +135,8 @@
       display: inline-block;
       background: url("../images/chevron-up2.png") center / contain no-repeat;
       flex: 0 0 auto;
-      width: 2rem;
-      height: 2rem;
+      width: clamp(1.25rem, 5vw, 2rem);
+      height: clamp(1.25rem, 5vw, 2rem);
       margin: 0;
       color: #111;
       font-size: 0.9em;
@@ -358,12 +369,13 @@ body.recherche-ouverte {
   overflow: hidden;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .site-header {
     padding: 2vw 0.75vw 3vw 0.75vw;
+    background-color: var(--couleur-de-fond);
     .entete {
       grid-template-columns: auto minmax(0, 1fr) auto;
-      gap: clamp(1.5rem, 3vw, 4.5rem);
+      gap: clamp(1.25rem, 2vw, 2.25rem);
     }
 
     .entete-logo {
@@ -427,7 +439,7 @@ body.recherche-ouverte {
         justify-content: center;
         box-sizing: border-box;
         width: fit-content;
-        min-width: clamp(7rem, 9vw, 12rem);
+        min-width: clamp(7rem, 9vw, 7rem);
         max-width: none;
         margin: 0;
         height: clamp(2.4rem, 4vw, 2.8rem);
@@ -594,7 +606,7 @@ body.recherche-ouverte {
 }
 
 /* *** SOUS-MENU DESKTOP *** */
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .site-header .main-navigation .menu-item-has-children > .sub-menu,
   .site-header .main-navigation .page_item_has_children > .sub-menu {
     position: absolute;
@@ -732,5 +744,39 @@ body.recherche-ouverte {
     .page_item_has_children.sous-menu-ouvert
     > a::after {
     filter: brightness(0) invert(1);
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .site-header {
+    .entete {
+      grid-template-columns: clamp(9rem, 11vw, 11rem) minmax(0, 1fr) clamp(2.75rem, 3vw, 3rem);
+      gap: clamp(1.1rem, 2.25vw, 2.5rem);
+    }
+
+    .main-navigation {
+      .menu {
+        justify-content: flex-end;
+        gap: clamp(1.5rem, 3vw, 3.5rem);
+      }
+
+      .menu-item {
+        flex: 0 0 auto;
+        min-width: 0;
+      }
+
+      a {
+        width: fit-content;
+        min-width: clamp(7.25rem, 9vw, 9.25rem);
+        height: clamp(2.6rem, 3.8vw, 3rem);
+        padding: 0 clamp(0.85rem, 1.4vw, 1.4rem);
+        font-size: clamp(0.90625rem, 1.4vw, 1.09375rem);
+
+        ::after {
+          width: clamp(1.35rem, 2vw, 1.6rem);
+          height: clamp(1.35rem, 2vw, 1.6rem);
+        }
+      }
+    }
   }
 }

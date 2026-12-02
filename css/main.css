@@ -31,7 +31,7 @@
   --couleur-item-fonce: rgba(158, 0, 0, 1);
   --couleur-neutre-foncee:rgba(64, 64, 64, 1);
   --couleur-neutre-moyenne: rgba(128, 128, 128, 1);
-  --couleur-neutre-pale: rgba(191, 191, 191, 1);
+  --couleur-neutre-pale: rgb(217, 213, 213);
   --degrade-couleur: linear-gradient(180deg,rgba(255, 60, 46, 1) 0%, rgba(158, 0, 0, 1) 100%);
 }
 
@@ -60,6 +60,7 @@
   --titre1: clamp(24px, 2.2vw, 40px);
   --titre2: clamp(24px, 2vw, 30px);
   --titre3: clamp(20px, 1.7vw, 26px);
+  --titre3-2: clamp(13px, 1.5vw, 24px);
   --titre4: clamp(13px, 1.5vw, 24px);
   --titre5: clamp(12px, 1vw, 16px);
   --titre-interligne: clamp(36px, 3vh, 54px);
@@ -200,7 +201,7 @@ h2 {
 }
 
 .site-header {
-  background-color: var(--couleur-de-fond);
+  background-color: var(--couleur-neutre-pale);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -250,7 +251,7 @@ h2 {
   max-height: calc(100dvh - 1rem);
   padding: 4.5rem 1.25rem 1rem;
   overflow-y: auto;
-  background: var(--couleur-de-fond);
+  background: var(--couleur-neutre-pale);
   border-top: none;
   border-radius: 0 0 2.5rem 2.5rem;
   visibility: hidden;
@@ -258,6 +259,15 @@ h2 {
   scrollbar-width: none;
   transform: translateY(-0.75rem);
   transition: opacity 250ms ease, transform 250ms ease, visibility 250ms;
+}
+.site-header .main-navigation ::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  content: "";
+  box-shadow: 0 134px 164px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
 }
 .site-header .main-navigation .menu {
   display: flex;
@@ -298,8 +308,8 @@ h2 {
   display: inline-block;
   background: url("../images/chevron-up2.png") center/contain no-repeat;
   flex: 0 0 auto;
-  width: 2rem;
-  height: 2rem;
+  width: clamp(1.25rem, 5vw, 2rem);
+  height: clamp(1.25rem, 5vw, 2rem);
   margin: 0;
   color: #111;
   font-size: 0.9em;
@@ -505,13 +515,14 @@ body.recherche-ouverte {
   overflow: hidden;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .site-header {
     padding: 2vw 0.75vw 3vw 0.75vw;
+    background-color: var(--couleur-de-fond);
   }
   .site-header .entete {
     grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: clamp(1.5rem, 3vw, 4.5rem);
+    gap: clamp(1.25rem, 2vw, 2.25rem);
   }
   .site-header .entete-logo {
     grid-column: 1;
@@ -570,7 +581,7 @@ body.recherche-ouverte {
     justify-content: center;
     box-sizing: border-box;
     width: fit-content;
-    min-width: clamp(7rem, 9vw, 12rem);
+    min-width: clamp(7rem, 9vw, 7rem);
     max-width: none;
     margin: 0;
     height: clamp(2.4rem, 4vw, 2.8rem);
@@ -710,7 +721,7 @@ body.recherche-ouverte {
 }
 
 /* *** SOUS-MENU DESKTOP *** */
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .site-header .main-navigation .menu-item-has-children > .sub-menu,
   .site-header .main-navigation .page_item_has_children > .sub-menu {
     position: absolute;
@@ -824,6 +835,31 @@ body.recherche-ouverte {
   .site-header .main-navigation .menu-item-has-children.sous-menu-ouvert > a::after,
   .site-header .main-navigation .page_item_has_children.sous-menu-ouvert > a::after {
     filter: brightness(0) invert(1);
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .site-header .entete {
+    grid-template-columns: clamp(9rem, 11vw, 11rem) minmax(0, 1fr) clamp(2.75rem, 3vw, 3rem);
+    gap: clamp(1.1rem, 2.25vw, 2.5rem);
+  }
+  .site-header .main-navigation .menu {
+    justify-content: flex-end;
+    gap: clamp(1.5rem, 3vw, 3.5rem);
+  }
+  .site-header .main-navigation .menu-item {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+  .site-header .main-navigation a {
+    width: fit-content;
+    min-width: clamp(7.25rem, 9vw, 9.25rem);
+    height: clamp(2.6rem, 3.8vw, 3rem);
+    padding: 0 clamp(0.85rem, 1.4vw, 1.4rem);
+    font-size: clamp(0.90625rem, 1.4vw, 1.09375rem);
+  }
+  .site-header .main-navigation a ::after {
+    width: clamp(1.35rem, 2vw, 1.6rem);
+    height: clamp(1.35rem, 2vw, 1.6rem);
   }
 }
 /**
@@ -1709,4 +1745,6 @@ section {
   .carte-membre:focus-within {
     transform: none;
   }
-}/*# sourceMappingURL=main.css.map */
+}
+
+/*# sourceMappingURL=main.css.map */

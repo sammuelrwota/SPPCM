@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const boutonMenu = document.querySelector(".bouton-menu");
   const menuNavigation = document.querySelector(".main-navigation");
   const boutonFermerMenu = document.querySelector(".fermer-menu");
-  const requeteEcranLarge = window.matchMedia("(min-width: 768px)");
+  const requeteEcranLarge = window.matchMedia("(min-width: 1024px)");
   const enteteSite = document.querySelector(".site-header");
   const formulaire = document.querySelector("#recherche-entete");
   const boutonRecherche = document.querySelector(".bouton-recherche");
@@ -171,7 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function basculerRecherche(ouvrir) {
-    const estMobile = window.matchMedia("(max-width: 767px)").matches;
+    const estMobile = window.matchMedia("(max-width: 1023px)").matches;
 
     if (estMobile && superpositionRecherche) {
       superpositionRecherche.classList.toggle("ouverte", ouvrir);
@@ -205,7 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // OUVRIR LA RECHERCHE
   boutonRecherche.addEventListener("click", () => {
-    const estMobile = window.matchMedia("(max-width: 767px)").matches;
+    const estMobile = window.matchMedia("(max-width: 1023px)").matches;
 
     if (estMobile) {
       basculerRecherche(true);
