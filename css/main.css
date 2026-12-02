@@ -1221,6 +1221,10 @@ a {
   margin: 20px 0px;
 }
 
+.actualite-single:hover, .comite-single:hover {
+  scale: 1.01;
+}
+
 .actualite-single {
   background: var(--degrade-couleur);
   padding: 10px 20px;
@@ -1301,6 +1305,13 @@ section {
 @media (min-width: 768px) {
   section {
     margin: 20px var(--marge-tablette);
+  }
+  .vie-syndicale {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .vie-syndicale h2 {
+    margin-left: var(--marge-tablette);
   }
 }
 /* LAPTOP */
