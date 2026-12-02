@@ -1347,8 +1347,12 @@ section {
     grid-row: 1/2;
     height: 100%;
   }
-  .comite {
+  .vie-syndicale {
     margin-left: 0;
+    margin-right: 0;
+  }
+  .vie-syndicale h2 {
+    margin-left: var(--marge-desktop);
   }
   .comite-single {
     width: 20vw;

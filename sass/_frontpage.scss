@@ -146,6 +146,7 @@ a{
   flex-direction: column;
   flex-wrap: nowrap;
   justify-content: center;
+  
   h4{
     line-height: clamp(20px, 1.4rem, 26px);
     margin-bottom: -1vh;
@@ -253,9 +254,12 @@ section{
   height: 100%;
  }
 
- .comite{
+ .vie-syndicale{
   margin-left: 0;
-  //À FIXER Animation a un grand espace blanc à gauche quand elle recommence
+  margin-right: 0;
+  h2{
+    margin-left: var(--marge-desktop);
+  }
  }
 
  .comite-single{
