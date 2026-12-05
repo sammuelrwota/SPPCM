@@ -112,6 +112,7 @@ a{
   padding: 2px 40px 20px 40px;
   border-radius: var(--corner-radius) 0 var(--corner-radius) 0;
   margin: 20px 0px;
+  transition: scale 300ms;
 }
 
 .actualite-single:hover, .comite-single:hover{
