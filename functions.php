@@ -155,10 +155,10 @@ add_filter( 'query_vars', function ( $vars ) {
 	return $vars;
 } );
 
-// 3. Si la variable est là, on affiche template-credits.php.
+// 3. Si la variable est là, on affiche page-credits.php.
 add_filter( 'template_include', function ( $template ) {
 	if ( get_query_var( 'sppcm_credits' ) ) {
-		$credits = get_stylesheet_directory() . '/template-credits.php';
+		$credits = get_stylesheet_directory() . '/page-credits.php';
 		if ( file_exists( $credits ) ) {
 			return $credits;
 		}
