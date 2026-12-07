@@ -31,8 +31,9 @@
   --couleur-item-fonce: rgba(158, 0, 0, 1);
   --couleur-neutre-foncee:rgba(64, 64, 64, 1);
   --couleur-neutre-moyenne: rgba(128, 128, 128, 1);
-  --couleur-neutre-pale: rgba(191, 191, 191, 1);
+  --couleur-neutre-pale: rgb(217, 213, 213);
   --degrade-couleur: linear-gradient(180deg,rgba(255, 60, 46, 1) 0%, rgba(158, 0, 0, 1) 100%);
+  --degrade-neutre: linear-gradient(180deg, rgba(128, 128, 128, 1) 0%, var(--couleur-neutre-foncee) 100%);
 }
 
 /* ------------Styles généraux-------------- */
@@ -60,7 +61,8 @@
   --titre1: clamp(24px, 2.2vw, 40px);
   --titre2: clamp(24px, 2vw, 30px);
   --titre3: clamp(20px, 1.7vw, 26px);
-  --titre4: clamp(18px, 1.5vw, 24px);
+  --titre3-2: clamp(13px, 1.5vw, 24px);
+  --titre4: clamp(13px, 1.5vw, 24px);
   --titre5: clamp(12px, 1vw, 16px);
   --titre-interligne: clamp(36px, 3vh, 54px);
 }
@@ -200,7 +202,7 @@ h2 {
 }
 
 .site-header {
-  background-color: var(--couleur-de-fond);
+  background-color: var(--couleur-neutre-pale);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -250,7 +252,7 @@ h2 {
   max-height: calc(100dvh - 1rem);
   padding: 4.5rem 1.25rem 1rem;
   overflow-y: auto;
-  background: var(--couleur-de-fond);
+  background: var(--couleur-neutre-pale);
   border-top: none;
   border-radius: 0 0 2.5rem 2.5rem;
   visibility: hidden;
@@ -258,6 +260,15 @@ h2 {
   scrollbar-width: none;
   transform: translateY(-0.75rem);
   transition: opacity 250ms ease, transform 250ms ease, visibility 250ms;
+}
+.site-header .main-navigation ::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  content: "";
+  box-shadow: 0 134px 164px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
 }
 .site-header .main-navigation .menu {
   display: flex;
@@ -286,7 +297,7 @@ h2 {
   letter-spacing: -0.03em;
   line-height: 1.15;
   font-size: var(--titre1);
-  border-left: 3.5px solid var(--couleur-item-fonce);
+  border-left: 4px solid var(--couleur-item-fonce);
   padding: 1.5rem 0 2rem 1.2rem;
 }
 .site-header .main-navigation a:hover {
@@ -298,8 +309,8 @@ h2 {
   display: inline-block;
   background: url("../images/chevron-up2.png") center/contain no-repeat;
   flex: 0 0 auto;
-  width: 2rem;
-  height: 2rem;
+  width: clamp(1.25rem, 5vw, 2rem);
+  height: clamp(1.25rem, 5vw, 2rem);
   margin: 0;
   color: #111;
   font-size: 0.9em;
@@ -505,13 +516,14 @@ body.recherche-ouverte {
   overflow: hidden;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .site-header {
     padding: 2vw 0.75vw 3vw 0.75vw;
+    background-color: var(--couleur-de-fond);
   }
   .site-header .entete {
     grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: clamp(1.5rem, 3vw, 4.5rem);
+    gap: clamp(1.25rem, 2vw, 2.25rem);
   }
   .site-header .entete-logo {
     grid-column: 1;
@@ -570,7 +582,7 @@ body.recherche-ouverte {
     justify-content: center;
     box-sizing: border-box;
     width: fit-content;
-    min-width: clamp(7rem, 9vw, 12rem);
+    min-width: clamp(7rem, 9vw, 7rem);
     max-width: none;
     margin: 0;
     height: clamp(2.4rem, 4vw, 2.8rem);
@@ -710,7 +722,7 @@ body.recherche-ouverte {
 }
 
 /* *** SOUS-MENU DESKTOP *** */
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .site-header .main-navigation .menu-item-has-children > .sub-menu,
   .site-header .main-navigation .page_item_has_children > .sub-menu {
     position: absolute;
@@ -745,7 +757,7 @@ body.recherche-ouverte {
     height: 2rem;
     background: url("../images/chevron-up2.png") center/contain no-repeat;
     transform: none;
-    rotate: 0deg;
+    rotate: 180deg;
     transform-origin: center;
     filter: none;
     transition: rotate 250ms ease, filter 250ms ease;
@@ -754,7 +766,7 @@ body.recherche-ouverte {
   .site-header .main-navigation .menu-item-has-children:hover > a::after,
   .site-header .main-navigation .page_item_has_children > a:hover::after,
   .site-header .main-navigation .page_item_has_children:hover > a::after {
-    rotate: 180deg;
+    rotate: 0deg;
     filter: brightness(0) invert(1);
   }
   .site-header .main-navigation .sub-menu > .menu-item {
@@ -824,6 +836,31 @@ body.recherche-ouverte {
   .site-header .main-navigation .menu-item-has-children.sous-menu-ouvert > a::after,
   .site-header .main-navigation .page_item_has_children.sous-menu-ouvert > a::after {
     filter: brightness(0) invert(1);
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .site-header .entete {
+    grid-template-columns: clamp(9rem, 11vw, 11rem) minmax(0, 1fr) clamp(2.75rem, 3vw, 3rem);
+    gap: clamp(1.1rem, 2.25vw, 2.5rem);
+  }
+  .site-header .main-navigation .menu {
+    justify-content: flex-end;
+    gap: clamp(1.5rem, 3vw, 3.5rem);
+  }
+  .site-header .main-navigation .menu-item {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+  .site-header .main-navigation a {
+    width: fit-content;
+    min-width: clamp(7.25rem, 9vw, 9.25rem);
+    height: clamp(2.6rem, 3.8vw, 3rem);
+    padding: 0 clamp(0.85rem, 1.4vw, 1.4rem);
+    font-size: clamp(0.90625rem, 1.4vw, 1.09375rem);
+  }
+  .site-header .main-navigation a ::after {
+    width: clamp(1.35rem, 2vw, 1.6rem);
+    height: clamp(1.35rem, 2vw, 1.6rem);
   }
 }
 /**
@@ -1214,14 +1251,18 @@ a {
 }
 
 .actualite-single, .comite-single {
-  background: var(--degrade-couleur);
   color: var(--couleur-texte-pale);
   padding: 2px 40px 20px 40px;
   border-radius: var(--corner-radius) 0 var(--corner-radius) 0;
   margin: 20px 0px;
 }
 
+.actualite-single:hover, .comite-single:hover {
+  scale: 1.01;
+}
+
 .actualite-single {
+  background: var(--degrade-couleur);
   padding: 10px 20px;
   display: flex;
   flex-flow: row nowrap;
@@ -1249,6 +1290,7 @@ a {
   flex-direction: column;
   flex-wrap: nowrap;
   justify-content: center;
+  background: var(--degrade-neutre);
 }
 .comite-single h4 {
   line-height: clamp(20px, 1.4rem, 26px);
@@ -1265,12 +1307,16 @@ a {
   text-decoration: underline;
 }
 
+.comite-single:hover {
+  background: var(--degrade-couleur);
+}
+
 .comite {
   display: grid;
   gap: 2rem;
   grid-auto-flow: column;
   scrollbar-width: none;
-  animation: comite-animation 20s linear infinite forwards;
+  animation: comite-animation 30s linear infinite forwards;
 }
 
 .marquee {
@@ -1295,6 +1341,13 @@ section {
 @media (min-width: 768px) {
   section {
     margin: 20px var(--marge-tablette);
+  }
+  .vie-syndicale {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .vie-syndicale h2 {
+    margin-left: var(--marge-tablette);
   }
 }
 /* LAPTOP */
@@ -1347,8 +1400,12 @@ section {
     grid-row: 1/2;
     height: 100%;
   }
-  .comite {
+  .vie-syndicale {
     margin-left: 0;
+    margin-right: 0;
+  }
+  .vie-syndicale h2 {
+    margin-left: var(--marge-desktop);
   }
   .comite-single {
     width: 20vw;
@@ -1448,8 +1505,8 @@ section {
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
   transform: translateX(570px) translateY(4px) !important;
 }
 .convention_collective .convention-collective_section ul span a:hover,
@@ -1462,6 +1519,132 @@ section {
   outline-offset: 3px;
 }
 
+@media screen and (max-width: 950px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(550px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 930px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(530px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 910px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(515px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 900px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(505px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 880px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(480px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 860px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(450px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 830px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(420px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 800px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(400px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 768px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(380px) translateY(4px) !important;
+    width: 18px;
+    height: 18px;
+  }
+}
+@media screen and (max-width: 750px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(340px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 720px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(320px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 705px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(300px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 685px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(270px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 650px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(240px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 625px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(220px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 605px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(200px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 576px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(180px) translateY(4px) !important;
+    width: 17px;
+    height: 17px;
+  }
+}
+@media screen and (max-width: 560px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(160px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 530px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(130px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 515px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(100px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 480px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(80px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 465px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(55px) translateY(4px) !important;
+    width: 15px;
+    height: 15px;
+  }
+}
+@media screen and (max-width: 440px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(47px) translateY(4px) !important;
+  }
+}
+@media screen and (max-width: 415px) {
+  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
+    transform: translateX(35px) translateY(4px) !important;
+  }
+}
 /**
  * main.scss — Point d'entrée principal de la compilation Sass.
  *
@@ -1496,7 +1679,6 @@ section {
 .avantages_sociaux_bloc1 {
   display: flex;
   justify-content: flex-start;
-  margin-bottom: 60px;
 }
 .avantages_sociaux_section {
   width: 55%;
@@ -1514,7 +1696,7 @@ section {
   font-size: 1.3rem;
   font-weight: bold;
   padding: 15px 0;
-  border-bottom: 1px solid black;
+  border-bottom: 2px solid rgba(41, 41, 41, 0.175);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1530,20 +1712,47 @@ section {
   cursor: pointer;
   margin-right: 20px;
 }
-.avantages_sociaux p {
+.avantages_sociaux p, .avantages_sociaux span {
   font-weight: 500;
   font-family: var(--titre-police) !important;
   line-height: 1.5;
-  font-size: 1.15rem;
+  font-size: 1.15rem !important;
 }
-.avantages_sociaux a:nth-child(3) {
+.avantages_sociaux p:has(> br:only-child) {
+  display: none;
+}
+.avantages_sociaux .avantages_sociaux p:has(> br:only-child) {
+  display: none;
+}
+.avantages_sociaux .no-style {
+  all: revert;
+}
+.avantages_sociaux a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
   width: 100%;
-  padding: 12px 15px;
-  border: 1px solid #888;
-  border-radius: 20px;
+  min-height: 60px;
+  padding: 12px 18px;
+  box-sizing: border-box;
+  border: 1px solid black;
+  border-radius: 18px;
+  color: black;
   text-decoration: none;
-  color: inherit;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 30px;
   transition: background-color 0.2s ease;
+}
+.avantages_sociaux a:nth-child(0) {
+  display: none;
+}
+.avantages_sociaux a:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+.avantages_sociaux a img {
+  width: 20px;
+  height: 20px;
 }
 
 /**
@@ -1709,4 +1918,6 @@ section {
   .carte-membre:focus-within {
     transform: none;
   }
-}/*# sourceMappingURL=main.css.map */
+}
+
+/*# sourceMappingURL=main.css.map */

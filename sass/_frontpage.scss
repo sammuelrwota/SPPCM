@@ -108,14 +108,18 @@ a{
 }
 
 .actualite-single, .comite-single{
-  background: var(--degrade-couleur);
   color: var(--couleur-texte-pale);
   padding: 2px 40px 20px 40px;
   border-radius: var(--corner-radius) 0 var(--corner-radius) 0;
   margin: 20px 0px;
 }
 
+.actualite-single:hover, .comite-single:hover{
+  scale: 1.01;
+}
+
 .actualite-single{
+  background: var(--degrade-couleur);
   padding: 10px 20px;
   display: flex;
   flex-flow: row nowrap;
@@ -146,6 +150,7 @@ a{
   flex-direction: column;
   flex-wrap: nowrap;
   justify-content: center;
+  background: var(--degrade-neutre);
   h4{
     line-height: clamp(20px, 1.4rem, 26px);
     margin-bottom: -1vh;
@@ -162,13 +167,19 @@ a{
   }
 }
 
+
+  .comite-single:hover{
+    background: var(--degrade-couleur);
+  }
+  
+
 .comite {
   display: grid;
   gap: 2rem;
   grid-auto-flow: column;
 
   scrollbar-width: none;
-  animation: comite-animation 20s linear infinite forwards;
+  animation: comite-animation 30s linear infinite forwards;
 }
 
 .marquee{
@@ -192,6 +203,14 @@ section{
   section{
     margin: 20px var(--marge-tablette);
   }
+
+   .vie-syndicale{
+  margin-left: 0;
+  margin-right: 0;
+  h2{
+    margin-left: var(--marge-tablette);
+  }
+ }
 }
 
 /* LAPTOP */
@@ -253,9 +272,12 @@ section{
   height: 100%;
  }
 
- .comite{
+ .vie-syndicale{
   margin-left: 0;
-  //À FIXER Animation a un grand espace blanc à gauche quand elle recommence
+  margin-right: 0;
+  h2{
+    margin-left: var(--marge-desktop);
+  }
  }
 
  .comite-single{

@@ -8,8 +8,9 @@
   --couleur-item-fonce: rgba(158, 0, 0, 1);
   --couleur-neutre-foncee:rgba(64, 64, 64, 1);
   --couleur-neutre-moyenne: rgba(128, 128, 128, 1);
-  --couleur-neutre-pale: rgba(191, 191, 191, 1);
+  --couleur-neutre-pale: rgb(217, 213, 213);
   --degrade-couleur: linear-gradient(180deg,rgba(255, 60, 46, 1) 0%, rgba(158, 0, 0, 1) 100%);
+  --degrade-neutre: linear-gradient(180deg, rgba(128, 128, 128, 1) 0%, var(--couleur-neutre-foncee) 100%);
 }
 
 /* ------------Styles généraux-------------- */
@@ -37,7 +38,8 @@
   --titre1: clamp(24px, 2.2vw, 40px); 
   --titre2: clamp(24px, 2vw, 30px);
   --titre3: clamp(20px, 1.7vw, 26px);
-  --titre4: clamp(18px, 1.5vw, 24px);
+  --titre3-2: clamp(13px, 1.5vw, 24px);
+  --titre4: clamp(13px, 1.5vw, 24px);
   --titre5: clamp(12px, 1vw, 16px);
   --titre-interligne: clamp(36px, 3vh, 54px);
 }
