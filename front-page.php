@@ -25,26 +25,62 @@ $images   = get_stylesheet_directory_uri() . '/images/';
         <h2>Infolettres</h2>
 
         <?php
-        $actualites = new WP_Query(array(
-            'category_name'  => 'actualite',
-            'posts_per_page' => 3,
-        ));
+        $infolettres_page = get_page_by_path('infolettre-accueil', OBJECT, 'page');
 
-        while ($actualites->have_posts()) {
-            $actualites->the_post(); ?>
+        if ($infolettres_page) :
+            $infolettres_children = get_posts(array(
+                'post_type'      => 'page',
+                'post_status'    => 'publish',
+                'post_parent'    => $infolettres_page->ID,
+                'posts_per_page' => 1,
+                'orderby'        => array(
+                    'menu_order' => 'DESC',
+                    // 'ID'         => 'ASC',
+                ),
+            ));
 
-            <div class="infolettre-single">
-                <div class="infos-infolettre">
-                    <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+            if ($infolettres_children) :
+                $document = new DOMDocument();
+                $previous_libxml_state = libxml_use_internal_errors(true);
+                $html_loaded = $document->loadHTML(
+                    '<?xml encoding="UTF-8">' . $infolettres_children[0]->post_content,
+                    LIBXML_NONET
+                );
+                libxml_clear_errors();
+                libxml_use_internal_errors($previous_libxml_state);
 
-                    <div class="infolettre-contenu">
-                        <?php the_excerpt(); ?>
-                    </div>
-                </div>
-            </div>
+                if ($html_loaded) :
+                    $link_count = 0;
+                    foreach ($document->getElementsByTagName('a') as $link) :
+                        $href = esc_url($link->getAttribute('href'));
+                        if ($href === '') {
+                            continue;
+                        }
 
-        <?php }
-        wp_reset_postdata(); ?>
+                        $label = trim($link->textContent);
+                        if ($label === '') {
+                            $label = $link->getAttribute('title');
+                        }
+                        if ($label === '') {
+                            $label = $link->getAttribute('href');
+                        }
+        ?>
+                        <div class="infolettre-single">
+                            <div class="infos-infolettre">
+                                <h3><a href="<?php echo $href; ?>" target="_blank" rel="noopener"><?php echo esc_html($label); ?></a></h3>
+                            </div>
+                        </div>
+        <?php
+                        $link_count++;
+                        if ($link_count === 3) {
+                            break;
+                        }
+                    endforeach;
+                else :
+                    error_log('Unable to parse the Infolettres child page content.');
+                endif;
+            endif;
+        endif; ?>
 
         <a class="bouton bouton-voir-tout" href="<?php echo esc_url(home_url('/infolettre-accueil/')); ?>">
             Toutes les infolettres
@@ -88,7 +124,7 @@ $images   = get_stylesheet_directory_uri() . '/images/';
             <?php }
             wp_reset_postdata(); ?>
         </div>
-        <a class="bouton bouton-voir-tout" href="<?php echo esc_url(get_category_link(get_category_by_slug('actualite'))); ?>">
+        <a class="bouton bouton-voir-tout" href="<?php echo esc_url(get_category_link(get_category_by_slug('nouvelles'))); ?>">
             Toutes les actualités
         </a>
     </section>

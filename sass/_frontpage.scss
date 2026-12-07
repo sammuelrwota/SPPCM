@@ -93,24 +93,41 @@ a{
       a:hover{
         color: var(--couleur-item-fonce);
       }
+
+    // ::after{
+    //   position: relative;
+    //   content: url(../images/arrow-up-right-red.png);
+    //   top: 10px;
+    // }
+    //   a:hover ~ ::after{
+    //     filter: brightness(62%);
+    //   }
     }
+
     p{
       margin: 0;
     }
   }
+
+    border-bottom: var(--couleur-neutre-pale) 2px solid;
+    padding-bottom: 10px;
 }
 
-
+.infolettre-single:last-of-type{
+  border-bottom: none;
+  padding-bottom: 0;
+}
 
 .bouton-voir-tout:hover,
 .bouton-voir-tout:focus-visible {
-    background-color: #ff0000;
+    background-color: var(--couleur-item-fonce);
 }
 
 .actualite-single, .comite-single{
   color: var(--couleur-texte-pale);
   border-radius: var(--corner-radius) 0 var(--corner-radius) 0;
   margin: 20px 0px;
+  transition: all 300ms;
 }
 
 .actualite-single:hover, .comite-single:hover{
