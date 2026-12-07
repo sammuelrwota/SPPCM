@@ -1252,7 +1252,6 @@ a {
 
 .actualite-single, .comite-single {
   color: var(--couleur-texte-pale);
-  padding: 2px 40px 20px 40px;
   border-radius: var(--corner-radius) 0 var(--corner-radius) 0;
   margin: 20px 0px;
 }
@@ -1291,6 +1290,7 @@ a {
   flex-wrap: nowrap;
   justify-content: center;
   background: var(--degrade-neutre);
+  padding: 2px 40px 20px 20px;
 }
 .comite-single h4 {
   line-height: clamp(20px, 1.4rem, 26px);
@@ -1408,7 +1408,7 @@ section {
     margin-left: var(--marge-desktop);
   }
   .comite-single {
-    width: 20vw;
+    width: 25vw;
   }
 }
 .hidden {
@@ -1918,6 +1918,4 @@ section {
   .carte-membre:focus-within {
     transform: none;
   }
-}
-
-/*# sourceMappingURL=main.css.map */
+}/*# sourceMappingURL=main.css.map */
