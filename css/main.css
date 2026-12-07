@@ -378,6 +378,8 @@ h2 {
   display: block;
   width: 10vw;
   max-width: 2.25rem;
+  z-index: 75;
+  position: relative;
 }
 .site-header .recherche-entete input {
   flex: 1;
@@ -661,7 +663,7 @@ body.recherche-ouverte {
   list-style: none;
   background: #f1f1f1;
   border-left: 3.5px var(--couleur-item-fonce) solid;
-  border-radius: 0;
+  border-radius: 0 0 1rem 0;
   box-shadow: none;
 }
 
@@ -805,7 +807,7 @@ body.recherche-ouverte {
   }
 }
 /* *** SOUS-MENU MOBILE *** */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   @keyframes apparaitre-sous-menu-mobile {
     from {
       clip-path: inset(0 100% 0 0);
