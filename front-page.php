@@ -25,25 +25,24 @@ $images   = get_stylesheet_directory_uri() . '/images/';
         <h2>Infolettres</h2>
 
         <?php
-        $infolettres_page = get_page_by_path('infolettre-accueil', OBJECT, 'page');
+        $infolettres_page_recente = get_page_by_path('infolettre-accueil', OBJECT, 'page');
 
-        if ($infolettres_page) :
-            $infolettres_children = get_posts(array(
+        if ($infolettres_page_recente) :
+            $infolettres_enfants = get_posts(array(
                 'post_type'      => 'page',
                 'post_status'    => 'publish',
-                'post_parent'    => $infolettres_page->ID,
+                'post_parent'    => $infolettres_page_recente->ID,
                 'posts_per_page' => 1,
                 'orderby'        => array(
                     'menu_order' => 'DESC',
-                    // 'ID'         => 'ASC',
                 ),
             ));
 
-            if ($infolettres_children) :
+            if ($infolettres_enfants) :
                 $document = new DOMDocument();
                 $previous_libxml_state = libxml_use_internal_errors(true);
                 $html_loaded = $document->loadHTML(
-                    '<?xml encoding="UTF-8">' . $infolettres_children[0]->post_content,
+                    '<?xml encoding="UTF-8">' . $infolettres_enfants[0]->post_content,
                     LIBXML_NONET
                 );
                 libxml_clear_errors();
@@ -58,9 +57,6 @@ $images   = get_stylesheet_directory_uri() . '/images/';
                         }
 
                         $label = trim($link->textContent);
-                        if ($label === '') {
-                            $label = $link->getAttribute('title');
-                        }
                         if ($label === '') {
                             $label = $link->getAttribute('href');
                         }
@@ -77,7 +73,7 @@ $images   = get_stylesheet_directory_uri() . '/images/';
                         }
                     endforeach;
                 else :
-                    error_log('Unable to parse the Infolettres child page content.');
+                    error_log('Aucun line trouvé dans la page infolettres la plus récente');
                 endif;
             endif;
         endif; ?>
@@ -206,7 +202,7 @@ $images   = get_stylesheet_directory_uri() . '/images/';
                 wp_reset_postdata(); ?>
             </div>
         </div>
-        <a class="bouton bouton-voir-tout" href="<?php echo esc_url(home_url('/URL DE LA PAGE VIDE SYNDICALE/')); ?>">
+        <a class="bouton bouton-voir-tout" href="<?php echo esc_url(home_url('/vie-syndicale/')); ?>">
             Tous les comités
         </a>
     </section>
