@@ -122,42 +122,58 @@ document.addEventListener("DOMContentLoaded", () => {
     boutonMenu.focus();
   });
 
-  menuNavigation.addEventListener("click", (event) => {
-    const lien = event.target.closest("a");
-    if (!lien) return;
+  menuNavigation.addEventListener(
+    "click",
+    (event) => {
+      const lien = event.target.closest("a");
+      if (!lien) return;
 
-    const itemParent = lien.closest(".menu-item-has-children, .page_item_has_children");
+      const itemParent = lien.closest(
+        ".menu-item-has-children, .page_item_has_children",
+      );
 
-    if (itemParent && lien.parentElement === itemParent) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
+      if (itemParent && lien.parentElement === itemParent) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
 
-      if (!requeteEcranLarge.matches) {
-        const sousMenu = itemParent.querySelector(":scope > .sub-menu");
-        const vaOuvrir = !itemParent.classList.contains("sous-menu-ouvert");
+        if (!requeteEcranLarge.matches) {
+          const sousMenu = itemParent.querySelector(":scope > .sub-menu");
+          const vaOuvrir = !itemParent.classList.contains("sous-menu-ouvert");
 
-        menuNavigation.querySelectorAll(".menu-item-has-children.sous-menu-ouvert, .page_item_has_children.sous-menu-ouvert").forEach((item) => {
-          if (item !== itemParent) {
-            item.classList.remove("sous-menu-ouvert");
-            item.querySelector(":scope > .sub-menu")?.classList.remove("ouvert");
-            item.querySelector(":scope > a")?.setAttribute("aria-expanded", "false");
-          }
-        });
+          menuNavigation
+            .querySelectorAll(
+              ".menu-item-has-children.sous-menu-ouvert, .page_item_has_children.sous-menu-ouvert",
+            )
+            .forEach((item) => {
+              if (item !== itemParent) {
+                item.classList.remove("sous-menu-ouvert");
+                item
+                  .querySelector(":scope > .sub-menu")
+                  ?.classList.remove("ouvert");
+                item
+                  .querySelector(":scope > a")
+                  ?.setAttribute("aria-expanded", "false");
+              }
+            });
 
-        itemParent.classList.toggle("sous-menu-ouvert", vaOuvrir);
-        sousMenu?.classList.toggle("ouvert", vaOuvrir);
-        lien.setAttribute("aria-expanded", String(vaOuvrir));
+          itemParent.classList.toggle("sous-menu-ouvert", vaOuvrir);
+          sousMenu?.classList.toggle("ouvert", vaOuvrir);
+          lien.setAttribute("aria-expanded", String(vaOuvrir));
+        }
+        return;
       }
-      return;
-    }
 
-    if (!lien.closest(".sub-menu")) {
-      fermerMenu();
-    }
-  }, true);
+      if (!lien.closest(".sub-menu")) {
+        fermerMenu();
+      }
+    },
+    true,
+  );
 
   menuNavigation
-    .querySelectorAll(".menu-item-has-children > a, .page_item_has_children > a")
+    .querySelectorAll(
+      ".menu-item-has-children > a, .page_item_has_children > a",
+    )
     .forEach((lien) => {
       lien.removeAttribute("href");
       lien.setAttribute("role", "button");
@@ -239,7 +255,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-
 const titreMobile = document.getElementById("mobile-titre");
 const titreDesktop = document.getElementById("desktop-titre");
 
@@ -262,3 +277,11 @@ if (titreDesktop && titreMobile) {
   gererAffichageTitre();
   window.addEventListener("resize", gererAffichageTitre);
 }
+
+// Défiler vers le haut lorsque la flèche est cliquée
+
+let boutonRetourHaut = document.querySelector(".bouton-retour-haut");
+
+boutonRetourHaut.addEventListener("click", function () {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});

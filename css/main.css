@@ -189,6 +189,10 @@ h2 {
  * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
  * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
  */
+body {
+  scroll-behavior: smooth;
+}
+
 .entete {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -806,6 +810,42 @@ body.recherche-ouverte {
     border-bottom: none;
   }
 }
+/******* FLÈCHE RETOUR VERS LE HAUT******/
+.bouton-retour-haut {
+  z-index: 10000;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--degrade-couleur);
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--corner-radius-interne) 0 var(--corner-radius-interne) 0;
+  transition: scale 300ms;
+}
+
+.bouton-retour-haut:hover {
+  scale: 1.1;
+}
+
+.bouton-ombre {
+  z-index: 9999;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 3rem;
+  height: 3rem;
+  background-color: red;
+  border-radius: var(--corner-radius-interne) 0 var(--corner-radius-interne) 0;
+  mix-blend-mode: multiply;
+}
+
+.bouton-retour-haut img {
+  rotate: 180deg;
+}
+
 /* *** SOUS-MENU MOBILE *** */
 @media (max-width: 1023px) {
   @keyframes apparaitre-sous-menu-mobile {
@@ -1952,16 +1992,15 @@ section {
 .comite-vie {
   margin-bottom: 4rem;
 }
-
-.comite-description::before {
-  content: "➤";
-}
-
-a {
+.comite-vie a {
   font-family: var(--texte-police);
   font-weight: var(--texte-regulier);
   color: var(--couleur-texte-fonce);
   text-decoration: underline;
+}
+
+.comite-description::before {
+  content: "➤";
 }
 
 /* TABLETTE */

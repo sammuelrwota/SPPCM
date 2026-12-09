@@ -7,17 +7,16 @@
 
 .comite-vie{
   margin-bottom: 4rem;
-}
-
-.comite-description::before{
-    content: "➤";
-}
-
-a{
+  a{
     font-family: var(--texte-police);
     font-weight: var(--texte-regulier);
     color: var(--couleur-texte-fonce);
     text-decoration: underline;
+}
+}
+
+.comite-description::before{
+    content: "➤";
 }
 
 /* TABLETTE */
