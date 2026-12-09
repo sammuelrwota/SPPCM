@@ -26,6 +26,7 @@ h2{
   font-size: var(--titre2);
   font-weight: var(--titre-gras);
   line-height: var(--titre-interligne);
+  padding-bottom: 1rem;
 }
 
 h3{
@@ -93,26 +94,45 @@ a{
       a:hover{
         color: var(--couleur-item-fonce);
       }
+
+    // ::after{
+    //   position: relative;
+    //   content: url(../images/arrow-up-right-red.png);
+    //   top: 10px;
+    // }
+    //   a:hover ~ ::after{
+    //     filter: brightness(62%);
+    //   }
     }
+
     p{
       margin: 0;
     }
   }
+
+    border-bottom: var(--couleur-neutre-pale) 2px solid;
+    padding-bottom: 10px;
 }
 
+.infolettre-single:last-of-type{
+  border-bottom: none;
+  padding-bottom: 0;
+}
 
+.bouton-voir-tout{
+  font-size: var(--texte2);
+}
 
 .bouton-voir-tout:hover,
 .bouton-voir-tout:focus-visible {
-    background-color: #ff0000;
+    background-color: var(--couleur-item-fonce);
 }
 
 .actualite-single, .comite-single{
   color: var(--couleur-texte-pale);
-  padding: 2px 40px 20px 40px;
   border-radius: var(--corner-radius) 0 var(--corner-radius) 0;
   margin: 20px 0px;
-  transition: scale 300ms;
+  transition: all 300ms;
 }
 
 .actualite-single:hover, .comite-single:hover{
@@ -152,19 +172,26 @@ a{
   flex-wrap: nowrap;
   justify-content: center;
   background: var(--degrade-neutre);
-  h4{
-    line-height: clamp(20px, 1.4rem, 26px);
+  padding: 2px 40px 20px 20px;
+
+  h3{
+    line-height: clamp(22px, 1.6rem, 28px);
     margin-bottom: -1vh;
   }
+
   p{
     line-height: clamp(16px, 1.2rem, 22px);
     margin-bottom: 0.5rem;
   }
+
   a{
     font-family: var(--texte-police);
     font-weight: var(--texte-regulier);
     color: white;
     text-decoration: underline;
+  }
+    p, a{
+    font-size: var(--texte3);
   }
 }
 
@@ -282,10 +309,8 @@ section{
  }
 
  .comite-single{
-  width: 20vw;
+  width: 25vw;
 }
-
-
 }
 
 .hidden{
