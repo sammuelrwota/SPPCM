@@ -26,6 +26,7 @@ h2{
   font-size: var(--titre2);
   font-weight: var(--titre-gras);
   line-height: var(--titre-interligne);
+  padding-bottom: 1rem;
 }
 
 h3{
@@ -118,6 +119,10 @@ a{
   padding-bottom: 0;
 }
 
+.bouton-voir-tout{
+  font-size: var(--texte2);
+}
+
 .bouton-voir-tout:hover,
 .bouton-voir-tout:focus-visible {
     background-color: var(--couleur-item-fonce);
@@ -168,19 +173,25 @@ a{
   justify-content: center;
   background: var(--degrade-neutre);
   padding: 2px 40px 20px 20px;
-  h4{
-    line-height: clamp(20px, 1.4rem, 26px);
+
+  h3{
+    line-height: clamp(22px, 1.6rem, 28px);
     margin-bottom: -1vh;
   }
+
   p{
     line-height: clamp(16px, 1.2rem, 22px);
     margin-bottom: 0.5rem;
   }
+
   a{
     font-family: var(--texte-police);
     font-weight: var(--texte-regulier);
     color: white;
     text-decoration: underline;
+  }
+    p, a{
+    font-size: var(--texte3);
   }
 }
 
@@ -300,8 +311,6 @@ section{
  .comite-single{
   width: 25vw;
 }
-
-
 }
 
 .hidden{

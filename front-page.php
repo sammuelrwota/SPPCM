@@ -3,11 +3,10 @@ get_header();
 
 $images   = get_stylesheet_directory_uri() . '/images/';
 ?>
-<div class="page-accueil">
+<main class="page-accueil">
     <h1 class="titre-principal" id="mobile-titre">
         Syndicat des professeures et professeurs de Maisonneuve
     </h1>
-
     <div class="banniere">
         <!-- IMAGE EN VEDETTE -->
         <img class="image-front ombre" src="<?php echo esc_url($images . 'image_accueil.jpg'); ?>" alt="">
@@ -150,7 +149,7 @@ $images   = get_stylesheet_directory_uri() . '/images/';
                 ?>
                     <article class="comite-single ombre">
                         <?php if ($nom_comite !== '') : ?>
-                            <h4><?php echo esc_html($nom_comite); ?></h4>
+                            <h3><?php echo esc_html($nom_comite); ?></h3>
                         <?php endif; ?>
 
                         <?php if ($responsable_comite !== '') : ?>
@@ -206,7 +205,7 @@ $images   = get_stylesheet_directory_uri() . '/images/';
             Tous les comités
         </a>
     </section>
-</div>
+</main>
 
 <?php
 get_footer();
