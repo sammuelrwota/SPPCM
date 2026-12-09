@@ -1,0 +1,112 @@
+h1.comite_executif_titre {
+  text-align: center;
+}
+
+.comite_executif_section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.comite-executif-table {
+  width: 80vw;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 var(--comite-espace-rangees);
+}
+
+.comite-executif-table tr {
+  display: grid;
+  grid-template-columns: var(--comite-largeur-image) minmax(0, 1fr);
+  background: var(--degrade-couleur);
+  background-color: var(--couleur-item-fonce);
+  color: var(--couleur-texte-pale);
+  overflow: hidden;
+  border-radius: 20px 0 20px 0;
+}
+
+.section1 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: var(--comite-espace-texte-y) var(--comite-espace-texte-x);
+}
+
+.comite-executif-table tr td {
+  vertical-align: middle;
+}
+
+.comite-executif-table tr td:first-child {
+  grid-column: 1;
+  grid-row: 1;
+  width: var(--comite-largeur-image);
+  padding: var(--comite-espace-image);
+}
+
+.comite-executif-table tr td:last-child {
+  display: contents;
+  padding: 0;
+}
+
+.comite-executif-table tr td:last-child .section1 {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  padding: var(--comite-espace-texte-y) var(--comite-espace-texte-x);
+}
+
+.comite-executif-table tr td:last-child .section2 {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  padding: var(--comite-espace-texte-y) var(--comite-espace-texte-x);
+}
+
+.comite-executif-table tr p {
+  margin: 0.6em 0;
+  word-wrap: break-word;
+}
+
+.comite-executif-table tr h3 {
+  margin-top: 0;
+}
+
+.comite-executif-table td img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 6px 0 6px 0;
+}
+
+@media (max-width: 768px) {
+  .comite-executif-table {
+    border-spacing: 0 var(--comite-espace-rangees);
+  }
+
+  .comite-executif-table tr {
+    grid-template-columns: 30% minmax(0, 1fr);
+  }
+
+  .comite-executif-table tr td:first-child {
+    width: 100%;
+  }
+
+  .comite-executif-table tr td:last-child {
+    padding: var(--comite-espace-texte-y) var(--comite-espace-texte-x);
+  }
+
+  .comite-executif-table tr td:last-child .section1 {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}

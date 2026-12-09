@@ -589,6 +589,7 @@ body.recherche-ouverte {
   background: transparent;
   border: 0;
   border-radius: 0;
+  transform: translateX(0.35rem);
 }
 
 .site-header .main-navigation .sub-menu a::after {
@@ -686,14 +687,18 @@ body.recherche-ouverte {
     text-transform: none;
     white-space: normal;
     font-weight: 400;
+    transition:
+      color 180ms ease,
+      transform 180ms ease;
   }
 
   .site-header .main-navigation .sub-menu > .menu-item > a:hover,
   .site-header .main-navigation .sub-menu > .menu-item > a:focus-visible {
     background: transparent;
-    color: #000;
+    color: #9e0000;
     border: none;
     border-radius: 0;
+    transform: translateX(0.35rem);
   }
 
   .site-header .main-navigation .sub-menu > .menu-item:last-child > a {

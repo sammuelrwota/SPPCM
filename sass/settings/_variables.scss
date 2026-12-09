@@ -143,3 +143,12 @@ h2{
 .ombre{
   filter: drop-shadow(var(--ombre-couleur) var(--ombre-position-x) var(--ombre-position-y) var(--ombre-flou));
 }
+
+/* Variables pour le comité */
+:root {
+  --comite-espace-rangees: clamp(0.75rem, 1.5vw, 1rem);
+  --comite-espace-image: clamp(0.5rem, 1.2vw, 0.75rem);
+  --comite-espace-texte-x: clamp(1rem, 2vw, 1.75rem);
+  --comite-espace-texte-y: clamp(0.75rem, 1.5vw, 1.25rem);
+  --comite-largeur-image: 20%;
+}
