@@ -53,9 +53,9 @@ $types_liens = array( 'linkedin', 'portfolio' );
 	<section class="credits-intro">
 		<h1 class="credits-titre">L'équipe DORS</h1>
 		<p class="credits-contexte">
-			La refonte du site du SPPCM a été réalisée à l'automne 2026 par quatre étudiantes et
+			La refonte du site du SPPCM a été réalisée à l'automne 2026 par quatre
 			étudiants en Techniques d'intégration multimédia du Collège de Maisonneuve, dans le
-			cadre du cours de Conception.
+			cadre du cours de projet web en équipe.
 		</p>
 	</section>
 
@@ -99,7 +99,7 @@ $types_liens = array( 'linkedin', 'portfolio' );
 	<section class="credits-remerciements" aria-labelledby="credits-titre-merci">
 		<h2 id="credits-titre-merci" class="credits-sous-titre">Remerciements</h2>
 		<p>
-			Merci au comité exécutif du SPPCM pour sa confiance et sa disponibilité tout au long
+			Merci au comité exécutif du SPPCM pour sa confiance tout au long
 			du projet, ainsi qu'aux enseignantes et enseignants qui ont pris le temps de
 			participer à nos tests d'utilisabilité.
 		</p>
