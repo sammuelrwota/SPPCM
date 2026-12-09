@@ -44,7 +44,7 @@
                 aria-expanded="false"
                 aria-label="Ouvrir le menu">
             <img
-                src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/menu.png'); ?>"
+                src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/menu1.png'); ?>"
                 alt="" />
         </button>
 

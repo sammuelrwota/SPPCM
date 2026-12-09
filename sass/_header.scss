@@ -69,7 +69,7 @@
     padding: 4.5rem 1.25rem 1rem;
     overflow-y: auto;
     background: var(--couleur-neutre-pale);
-    
+
     border-top: none;
     border-radius: 0 0 2.5rem 2.5rem;
     visibility: hidden;
@@ -81,17 +81,17 @@
       transform 250ms ease,
       visibility 250ms;
 
-      ::before {
-        position: absolute;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        content: "";
-        box-shadow: 0 134px 164px rgba(0, 0, 0, 0.5);
-        pointer-events: none;
-        // filter: drop-shadow(var(--ombre-couleur) var(--ombre-position-x) var(--ombre-position-y) var(--ombre-flou));
-        // mix-blend-mode: multiply;
-      }
+    ::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      content: "";
+      box-shadow: 0 134px 164px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+      // filter: drop-shadow(var(--ombre-couleur) var(--ombre-position-x) var(--ombre-position-y) var(--ombre-flou));
+      // mix-blend-mode: multiply;
+    }
     .menu {
       display: flex;
       flex-direction: column;
@@ -217,6 +217,8 @@
         display: block;
         width: 10vw;
         max-width: 2.25rem;
+        z-index: 75;
+        position: relative;
       }
     }
 
@@ -533,7 +535,7 @@ body.recherche-ouverte {
   list-style: none;
   background: #f1f1f1;
   border-left: 3.5px var(--couleur-item-fonce) solid;
-  border-radius: 0;
+  border-radius: 0 0 1rem 0;
   box-shadow: none;
 }
 
@@ -700,7 +702,7 @@ body.recherche-ouverte {
 }
 
 /* *** SOUS-MENU MOBILE *** */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   @keyframes apparaitre-sous-menu-mobile {
     from {
       clip-path: inset(0 100% 0 0);
@@ -715,8 +717,14 @@ body.recherche-ouverte {
 
   .site-header .main-navigation .menu-item-has-children.sous-menu-ouvert > a,
   .site-header .main-navigation .page_item_has_children.sous-menu-ouvert > a,
-  .site-header .main-navigation .menu-item-has-children.sous-menu-ouvert > .sub-menu,
-  .site-header .main-navigation .page_item_has_children.sous-menu-ouvert > .sub-menu {
+  .site-header
+    .main-navigation
+    .menu-item-has-children.sous-menu-ouvert
+    > .sub-menu,
+  .site-header
+    .main-navigation
+    .page_item_has_children.sous-menu-ouvert
+    > .sub-menu {
     transform-origin: left center;
     animation: apparaitre-sous-menu-mobile 350ms ease-out;
   }
@@ -726,7 +734,6 @@ body.recherche-ouverte {
     background: var(--couleur-item-fonce);
     color: var(--couleur-texte-pale);
     border-radius: 0 1rem 0 0;
-
 
     &:hover,
     &:focus-visible {
@@ -750,7 +757,11 @@ body.recherche-ouverte {
 @media (min-width: 1024px) and (max-width: 1279px) {
   .site-header {
     .entete {
-      grid-template-columns: clamp(9rem, 11vw, 11rem) minmax(0, 1fr) clamp(2.75rem, 3vw, 3rem);
+      grid-template-columns: clamp(9rem, 11vw, 11rem) minmax(0, 1fr) clamp(
+          2.75rem,
+          3vw,
+          3rem
+        );
       gap: clamp(1.1rem, 2.25vw, 2.5rem);
     }
 
