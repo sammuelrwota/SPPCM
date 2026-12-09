@@ -1705,6 +1705,14 @@ section {
   display: flex;
   flex-direction: column;
 }
+@media screen and (max-width: 768px) {
+  .avantages_sociaux_section {
+    width: 80%;
+  }
+}
+.avantages_sociaux_section table {
+  height: 0;
+}
 .avantages_sociaux h1 {
   font-size: 1.8rem;
   text-align: left;
@@ -1712,16 +1720,17 @@ section {
   color: black;
   margin: 0;
 }
-.avantages_sociaux h3 {
-  font-size: 1.3rem;
+.avantages_sociaux h2 {
+  font-size: 1.7rem;
   font-weight: bold;
   padding: 15px 0;
   border-bottom: 2px solid rgba(41, 41, 41, 0.175);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  cursor: pointer;
 }
-.avantages_sociaux h3::after {
+.avantages_sociaux h2::after {
   content: "";
   background-image: url("../images/icone-avantages.png");
   background-size: contain;
@@ -1729,8 +1738,11 @@ section {
   background-position: center;
   width: 25px;
   height: 25px;
-  cursor: pointer;
   margin-right: 20px;
+  transition: transform 0.3s ease;
+}
+.avantages_sociaux h2.actif::after {
+  transform: rotate(180deg);
 }
 .avantages_sociaux p, .avantages_sociaux span {
   font-weight: 500;
@@ -1775,6 +1787,180 @@ section {
   height: 20px;
 }
 
+.avantages_titre {
+  cursor: pointer;
+}
+
+.avantages_contenu {
+  display: none;
+}
+
+.avantages_contenu2,
+.avantages_contenu3 {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.5s ease, opacity 0.4s ease;
+}
+.avantages_contenu2.ouvert,
+.avantages_contenu3.ouvert {
+  max-height: 1000px;
+  opacity: 1;
+}
+
+.avantages_contenu {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.5s ease, opacity 0.4s ease;
+}
+.avantages_contenu.ouvert {
+  max-height: 1000px;
+  opacity: 1;
+}
+@media screen and (max-width: 768px) {
+  .avantages_contenu.ouvert {
+    max-height: 1700px !important;
+  }
+}
+
+.avantages_annees {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+}
+.avantages_annees_titre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 12px 15px;
+  background: white;
+  border: 1px solid black;
+  border-radius: 12px;
+  font-family: var(--titre-police);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.avantages_annees_titre img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+.avantages_annees_titre.actif img {
+  transform: rotate(180deg);
+}
+.avantages_annees_menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 5px 0;
+  margin: 5px 0 0;
+  list-style: none;
+  background: white;
+  border: 1px solid black;
+  border-radius: 12px;
+  z-index: 20;
+}
+.avantages_annees_menu.ouvert {
+  display: block;
+}
+.avantages_annees_menu li button {
+  width: 100%;
+  padding: 12px 15px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-family: var(--titre-police);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.avantages_annees_menu li button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+.avantages_annees_menu li button.selectionne {
+  font-weight: bold;
+}
+
+.avantages_documents a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.avantages_documents a img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.avantages_documents a span {
+  font-size: 1.1rem !important;
+}
+.avantages_documents p {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.avantages_documents p.disparition {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+.avantages_documents p.apparition {
+  animation: apparitionDocument 0.4s ease forwards;
+}
+.avantages_documents p[hidden] {
+  display: none !important;
+}
+
+@keyframes apparitionDocument {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media screen and (max-width: 768px) {
+  .avantages_sociaux {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .avantages_sociaux_section {
+    width: 100%;
+  }
+  .avantages_sociaux table {
+    width: 100% !important;
+    max-width: 100%;
+    table-layout: fixed;
+  }
+  .avantages_sociaux tbody,
+  .avantages_sociaux tr {
+    display: block;
+    width: 100%;
+    height: auto !important;
+  }
+  .avantages_sociaux td {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+  .avantages_annees,
+  .avantages_documents {
+    width: 100%;
+  }
+}
 /**
  * main.scss — Point d'entrée principal de la compilation Sass.
  *
@@ -1938,4 +2124,6 @@ section {
   .carte-membre:focus-within {
     transform: none;
   }
-}/*# sourceMappingURL=main.css.map */
+}
+
+/*# sourceMappingURL=main.css.map */

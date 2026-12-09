@@ -8,8 +8,10 @@
  * mapping HTML → classe JS.
  */
 import { Test } from "./Test.js";
+import { avantages } from "./avantages.js";
 
 new Test();
+new avantages();
 
 /**
  * [ALTERNATIVE — désactivée] Instanciation automatique des composants via data-attribute.
