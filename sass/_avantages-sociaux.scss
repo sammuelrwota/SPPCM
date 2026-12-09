@@ -11,32 +11,17 @@
     &_bloc1 {
         display: flex;
         justify-content: flex-start;
-        // margin-bottom: 60px;
     }
     &_section {
        width: 55%;
         display: flex;
         flex-direction: column;
-        // gap: 40px;
-
-        //  table {
-        // width: 100%;
-        // border-collapse: collapse;
-        // display: flex;
-        // flex-direction: column;
-        // justify-content: flex-start;
-
-        // // th {
-        // //     background-color: #006d77;
-        // //     color: white;
-        // // }
-
-        // td {
-        //     padding: 1rem;
-        //     &:first-child {
-        //         width: 65% !important;
-        //     }
-         
+        @media screen and (max-width: 768px) {
+            width: 80%;
+        }
+        table {
+            height: 0;
+        }
     }
     
     h1 {
@@ -46,14 +31,15 @@
         color: black;
         margin: 0;
     }
-    h3 {
-        font-size: 1.3rem;
+    h2 {
+        font-size: 1.7rem;
         font-weight: bold;
         padding: 15px 0;
          border-bottom: 2px solid rgba(41, 41, 41, 0.175);
         display: flex;
         justify-content: space-between;
         align-items: center;
+         cursor: pointer;
         &::after {
             content: "";
             background-image: url('../images/icone-avantages.png');
@@ -62,31 +48,24 @@
             background-position: center;
             width: 25px;
             height: 25px;
-            cursor: pointer;
             margin-right: 20px;
+            transition: transform 0.3s ease;
+        }
+        &.actif::after {
+             transform: rotate(180deg);
         }
     }
     p, span {
-        //  font-family: var(  --titre-police) !important;
-            font-weight: 500;
-           font-family: var(  --titre-police) !important;
-        //    font-weight: 500;
+         font-weight: 500;
+         font-family: var(  --titre-police) !important;
         line-height: 1.5;
         font-size: 1.15rem !important;
-        // margin: 0;
-    //     color: black !important;
-    // 
     }
-// Documents connexes
-// .wp-block-columns {
-//     .wp-block-column:nth-child(2) {
-
         p:has(a) {
-            // margin-bottom: 12px;
         }
         p:has(> br:only-child) {
-    display: none;
-}
+        display: none;
+    }
         .avantages_sociaux p:has(> br:only-child) {
             display: none;
         }
@@ -127,60 +106,208 @@
                 width: 20px;
                 height: 20px;
             }
-            // &::before {
-          
-            // content: "";
-            // display: block;
-            // flex-shrink: 0;
-            // width: 18px;
-            // height: 18px;
-
-            // background-size: contain;
-            // background-repeat: no-repeat;
-            // background-position: center;
-         }
-
-        // &:nth-of-type(1)::before {
-        //     background-image: url('../images/icone-bouclier.png');
-        // }
-
-        // &:nth-of-type(2)::before {
-        //     background-image: url('../images/icone-calculatrice.png');
-        // }
-
-        // &:nth-of-type(3)::before {
-        //     background-image: url('../images/icone-document.png');
-        // }
-           
         }
-//     }
-// }
-//     .wp-block-columns {
-//     .wp-block-column:nth-child(2) {
+}
+.avantages_titre {
+    cursor: pointer;
 
-//         a::before {
-//             content: "";
-//             display: block;
-//             flex-shrink: 0;
-//             width: 18px;
-//             height: 18px;
+    
+}
+.avantages_contenu {
+    display: none;
+}
 
-//             background-size: contain;
-//             background-repeat: no-repeat;
-//             background-position: center;
-//         }
+.avantages_contenu2,
+.avantages_contenu3 {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
 
-//         a:nth-of-type(1)::before {
-//             background-image: url('../images/icone-bouclier.png');
-//         }
+    transition:
+        max-height 0.5s ease,
+        opacity 0.4s ease;
+    
+    &.ouvert {
+        max-height: 1000px;
+        opacity: 1;
+        
+    }
+}
 
-//         a:nth-of-type(2)::before {
-//             background-image: url('../images/icone-calculatrice.png');
-//         }
+.avantages_contenu {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
 
-//         a:nth-of-type(3)::before {
-//             background-image: url('../images/icone-document.png');
-//         }
-//     }
-// }
+    transition:
+        max-height 0.5s ease,
+        opacity 0.4s ease;
+    
+    &.ouvert {
+        max-height: 1000px;
+        opacity: 1;
+        @media screen and (max-width: 768px) {
+            max-height: 1700px !important;
+        }
+        
+    }
+}
 
+.avantages_annees {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+    &_titre {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 12px 15px;
+        background: white;
+        border: 1px solid black;
+        border-radius: 12px;
+        font-family: var(--titre-police);
+        font-size: 1.1rem;
+        cursor: pointer;
+        img {
+            display: block;
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        &.actif img {
+            transform: rotate(180deg);
+        }
+    }
+
+    &_menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 5px 0;
+        margin: 5px 0 0;
+        list-style: none;
+        background: white;
+        border: 1px solid black;
+        border-radius: 12px;
+        z-index: 20;
+
+        &.ouvert {
+            display: block;
+        }
+
+        li button {
+            width: 100%;
+            padding: 12px 15px;
+            background: transparent;
+            border: none;
+            text-align: left;
+            font-family: var(--titre-police);
+            font-size: 1rem;
+            cursor: pointer;
+
+            &:hover {
+                background-color: rgba(0, 0, 0, 0.05);
+            }
+
+            &.selectionne {
+                font-weight: bold;
+            }
+        }
+    }
+}
+
+.avantages_documents {
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+
+        img {
+            display: block;
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        span {
+            font-size: 1.1rem !important;
+        }
+    }
+
+    p {
+        opacity: 1;
+        transform: translateY(0);
+        transition:
+            opacity 0.3s ease,
+            transform 0.3s ease;
+
+        &.disparition {
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+
+        &.apparition {
+            animation: apparitionDocument 0.4s ease forwards;
+        }
+    }
+
+    p[hidden] {
+        display: none !important;
+    }
+}
+
+@keyframes apparitionDocument {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    .avantages_sociaux {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        &_section {
+            width: 100%;
+        }
+        table {
+            width: 100% !important;
+            max-width: 100%;
+            table-layout: fixed;
+        }
+        tbody,
+        tr {
+            display: block;
+            width: 100%;
+            height: auto !important;
+        }
+        td {
+            display: block;
+            width: 100% !important;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .avantages_annees,
+    .avantages_documents {
+        width: 100%;
+    }
+}

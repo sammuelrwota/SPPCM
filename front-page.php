@@ -3,11 +3,10 @@ get_header();
 
 $images   = get_stylesheet_directory_uri() . '/images/';
 ?>
-<div class="page-accueil">
+<main class="page-accueil">
     <h1 class="titre-principal" id="mobile-titre">
         Syndicat des professeures et professeurs de Maisonneuve
     </h1>
-
     <div class="banniere">
         <!-- IMAGE EN VEDETTE -->
         <img class="image-front ombre" src="<?php echo esc_url($images . 'image_accueil.jpg'); ?>" alt="">
@@ -25,26 +24,58 @@ $images   = get_stylesheet_directory_uri() . '/images/';
         <h2>Infolettres</h2>
 
         <?php
-        $actualites = new WP_Query(array(
-            'category_name'  => 'actualite',
-            'posts_per_page' => 3,
-        ));
+        $infolettres_page_recente = get_page_by_path('infolettre-accueil', OBJECT, 'page');
 
-        while ($actualites->have_posts()) {
-            $actualites->the_post(); ?>
+        if ($infolettres_page_recente) :
+            $infolettres_enfants = get_posts(array(
+                'post_type'      => 'page',
+                'post_status'    => 'publish',
+                'post_parent'    => $infolettres_page_recente->ID,
+                'posts_per_page' => 1,
+                'orderby'        => array(
+                    'menu_order' => 'DESC',
+                ),
+            ));
 
-            <div class="infolettre-single">
-                <div class="infos-infolettre">
-                    <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+            if ($infolettres_enfants) :
+                $document = new DOMDocument();
+                $previous_libxml_state = libxml_use_internal_errors(true);
+                $html_loaded = $document->loadHTML(
+                    '<?xml encoding="UTF-8">' . $infolettres_enfants[0]->post_content,
+                    LIBXML_NONET
+                );
+                libxml_clear_errors();
+                libxml_use_internal_errors($previous_libxml_state);
 
-                    <div class="infolettre-contenu">
-                        <?php the_excerpt(); ?>
-                    </div>
-                </div>
-            </div>
+                if ($html_loaded) :
+                    $link_count = 0;
+                    foreach ($document->getElementsByTagName('a') as $link) :
+                        $href = esc_url($link->getAttribute('href'));
+                        if ($href === '') {
+                            continue;
+                        }
 
-        <?php }
-        wp_reset_postdata(); ?>
+                        $label = trim($link->textContent);
+                        if ($label === '') {
+                            $label = $link->getAttribute('href');
+                        }
+        ?>
+                        <div class="infolettre-single">
+                            <div class="infos-infolettre">
+                                <h3><a href="<?php echo $href; ?>" target="_blank" rel="noopener"><?php echo esc_html($label); ?></a></h3>
+                            </div>
+                        </div>
+        <?php
+                        $link_count++;
+                        if ($link_count === 3) {
+                            break;
+                        }
+                    endforeach;
+                else :
+                    error_log('Aucun line trouvé dans la page infolettres la plus récente');
+                endif;
+            endif;
+        endif; ?>
 
         <a class="bouton bouton-voir-tout" href="<?php echo esc_url(home_url('/infolettre-accueil/')); ?>">
             Toutes les infolettres
@@ -88,7 +119,7 @@ $images   = get_stylesheet_directory_uri() . '/images/';
             <?php }
             wp_reset_postdata(); ?>
         </div>
-        <a class="bouton bouton-voir-tout" href="<?php echo esc_url(get_category_link(get_category_by_slug('actualite'))); ?>">
+        <a class="bouton bouton-voir-tout" href="<?php echo esc_url(get_category_link(get_category_by_slug('nouvelles'))); ?>">
             Toutes les actualités
         </a>
     </section>
@@ -118,7 +149,7 @@ $images   = get_stylesheet_directory_uri() . '/images/';
                 ?>
                     <article class="comite-single ombre">
                         <?php if ($nom_comite !== '') : ?>
-                            <h4><?php echo esc_html($nom_comite); ?></h4>
+                            <h3><?php echo esc_html($nom_comite); ?></h3>
                         <?php endif; ?>
 
                         <?php if ($responsable_comite !== '') : ?>
@@ -170,11 +201,11 @@ $images   = get_stylesheet_directory_uri() . '/images/';
                 wp_reset_postdata(); ?>
             </div>
         </div>
-        <a class="bouton bouton-voir-tout" href="<?php echo esc_url(home_url('/URL DE LA PAGE VIDE SYNDICALE/')); ?>">
+        <a class="bouton bouton-voir-tout" href="<?php echo esc_url(home_url('/vie-syndicale/')); ?>">
             Tous les comités
         </a>
     </section>
-</div>
+</main>
 
 <?php
 get_footer();
