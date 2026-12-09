@@ -19,6 +19,7 @@ h1{
   font-size: var(--titre1);
   font-weight: var(--titre-black);
   line-height: var(--titre-interligne);
+  text-align: center;
 }
 
 h2{
@@ -59,7 +60,6 @@ p{
 }
 
 .titre-principal{
-  text-align: center;
   color: var(--couleur-texte-fonce);
 }
 
@@ -152,7 +152,7 @@ a{
   flex-wrap: nowrap;
   justify-content: center;
   background: var(--degrade-neutre);
-  h4{
+  h3{
     line-height: clamp(20px, 1.4rem, 26px);
     margin-bottom: -1vh;
   }
@@ -163,7 +163,7 @@ a{
   a{
     font-family: var(--texte-police);
     font-weight: var(--texte-regulier);
-    color: white;
+    color: var(--couleur-texte-pale);
     text-decoration: underline;
   }
 }

@@ -118,7 +118,7 @@ $images   = get_stylesheet_directory_uri() . '/images/';
                 ?>
                     <article class="comite-single ombre">
                         <?php if ($nom_comite !== '') : ?>
-                            <h4><?php echo esc_html($nom_comite); ?></h4>
+                            <h3><?php echo esc_html($nom_comite); ?></h3>
                         <?php endif; ?>
 
                         <?php if ($responsable_comite !== '') : ?>

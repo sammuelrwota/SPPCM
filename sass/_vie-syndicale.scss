@@ -1,0 +1,35 @@
+@use "./settings/colors" as *;
+@use "./settings/variables" as *;
+
+.page-vie-syndicale{
+  margin: 0 var(--marge-mobile);
+}
+
+.comite-vie{
+  margin-bottom: 4rem;
+}
+
+.comite-description::before{
+    content: "➤";
+}
+
+a{
+    font-family: var(--texte-police);
+    font-weight: var(--texte-regulier);
+    color: var(--couleur-texte-fonce);
+    text-decoration: underline;
+}
+
+/* TABLETTE */
+@media (min-width: 768px) {
+  .page-vie-syndicale{
+    margin: 0 var(--marge-tablette);
+  }
+}
+
+/* LAPTOP */
+@media (min-width: 1024px) {
+  .page-vie-syndicale{
+    margin: 0 var(--marge-desktop);
+  }
+}

@@ -1169,6 +1169,7 @@ h1 {
   font-size: var(--titre1);
   font-weight: var(--titre-black);
   line-height: var(--titre-interligne);
+  text-align: center;
 }
 
 h2 {
@@ -1209,7 +1210,6 @@ p {
 }
 
 .titre-principal {
-  text-align: center;
   color: var(--couleur-texte-fonce);
 }
 
@@ -1295,7 +1295,7 @@ a {
   justify-content: center;
   background: var(--degrade-neutre);
 }
-.comite-single h4 {
+.comite-single h3 {
   line-height: clamp(20px, 1.4rem, 26px);
   margin-bottom: -1vh;
 }
@@ -1306,7 +1306,7 @@ a {
 .comite-single a {
   font-family: var(--texte-police);
   font-weight: var(--texte-regulier);
-  color: white;
+  color: var(--couleur-texte-pale);
   text-decoration: underline;
 }
 
@@ -1920,5 +1920,59 @@ section {
   .carte-membre:hover,
   .carte-membre:focus-within {
     transform: none;
+  }
+}
+/**
+ * main.scss — Point d'entrée principal de la compilation Sass.
+ *
+ * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
+ * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
+ * uniquement des imports.
+ *
+ * Utiliser @use (pas @import, qui est déprécié) :
+ *   @use 'chemin/vers/nom-du-fichier';
+ *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
+ *     l'extension ni le underscore dans l'import)
+ *
+ * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
+ * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
+ * d'accumuler tous les fichiers .scss dans un seul dossier.
+ *
+ * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
+ * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
+ * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
+ *
+ * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
+ * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
+ */
+.page-vie-syndicale {
+  margin: 0 var(--marge-mobile);
+}
+
+.comite-vie {
+  margin-bottom: 4rem;
+}
+
+.comite-description::before {
+  content: "➤";
+}
+
+a {
+  font-family: var(--texte-police);
+  font-weight: var(--texte-regulier);
+  color: var(--couleur-texte-fonce);
+  text-decoration: underline;
+}
+
+/* TABLETTE */
+@media (min-width: 768px) {
+  .page-vie-syndicale {
+    margin: 0 var(--marge-tablette);
+  }
+}
+/* LAPTOP */
+@media (min-width: 1024px) {
+  .page-vie-syndicale {
+    margin: 0 var(--marge-desktop);
   }
 }/*# sourceMappingURL=main.css.map */
