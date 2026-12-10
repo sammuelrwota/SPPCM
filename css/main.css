@@ -166,29 +166,6 @@ h2 {
   filter: drop-shadow(var(--ombre-couleur) var(--ombre-position-x) var(--ombre-position-y) var(--ombre-flou));
 }
 
-/**
- * main.scss — Point d'entrée principal de la compilation Sass.
- *
- * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
- * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
- * uniquement des imports.
- *
- * Utiliser @use (pas @import, qui est déprécié) :
- *   @use 'chemin/vers/nom-du-fichier';
- *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
- *     l'extension ni le underscore dans l'import)
- *
- * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
- * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
- * d'accumuler tous les fichiers .scss dans un seul dossier.
- *
- * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
- * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
- * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
- *
- * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
- * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
- */
 .entete {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -863,29 +840,6 @@ body.recherche-ouverte {
     height: clamp(1.35rem, 2vw, 1.6rem);
   }
 }
-/**
- * main.scss — Point d'entrée principal de la compilation Sass.
- *
- * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
- * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
- * uniquement des imports.
- *
- * Utiliser @use (pas @import, qui est déprécié) :
- *   @use 'chemin/vers/nom-du-fichier';
- *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
- *     l'extension ni le underscore dans l'import)
- *
- * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
- * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
- * d'accumuler tous les fichiers .scss dans un seul dossier.
- *
- * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
- * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
- * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
- *
- * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
- * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
- */
 .section_general {
   display: flex;
   flex-direction: column;
@@ -969,29 +923,6 @@ body.recherche-ouverte {
   outline-offset: 3px;
 }
 
-/**
- * main.scss — Point d'entrée principal de la compilation Sass.
- *
- * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
- * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
- * uniquement des imports.
- *
- * Utiliser @use (pas @import, qui est déprécié) :
- *   @use 'chemin/vers/nom-du-fichier';
- *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
- *     l'extension ni le underscore dans l'import)
- *
- * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
- * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
- * d'accumuler tous les fichiers .scss dans un seul dossier.
- *
- * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
- * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
- * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
- *
- * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
- * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
- */
 .site-footer {
   background-color: var(--footer-couleur-fond);
   color: var(--footer-couleur-contenu);
@@ -1126,29 +1057,6 @@ body.recherche-ouverte {
     transform: none;
   }
 }
-/**
- * main.scss — Point d'entrée principal de la compilation Sass.
- *
- * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
- * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
- * uniquement des imports.
- *
- * Utiliser @use (pas @import, qui est déprécié) :
- *   @use 'chemin/vers/nom-du-fichier';
- *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
- *     l'extension ni le underscore dans l'import)
- *
- * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
- * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
- * d'accumuler tous les fichiers .scss dans un seul dossier.
- *
- * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
- * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
- * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
- *
- * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
- * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
- */
 body {
   background-color: var(--couleur-de-fond);
   overflow-x: hidden;
@@ -1415,29 +1323,6 @@ section {
   display: none !important;
 }
 
-/**
- * main.scss — Point d'entrée principal de la compilation Sass.
- *
- * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
- * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
- * uniquement des imports.
- *
- * Utiliser @use (pas @import, qui est déprécié) :
- *   @use 'chemin/vers/nom-du-fichier';
- *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
- *     l'extension ni le underscore dans l'import)
- *
- * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
- * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
- * d'accumuler tous les fichiers .scss dans un seul dossier.
- *
- * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
- * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
- * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
- *
- * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
- * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
- */
 .convention_collective {
   width: 100%;
   min-height: 30vh;
@@ -1645,29 +1530,6 @@ section {
     transform: translateX(35px) translateY(4px) !important;
   }
 }
-/**
- * main.scss — Point d'entrée principal de la compilation Sass.
- *
- * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
- * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
- * uniquement des imports.
- *
- * Utiliser @use (pas @import, qui est déprécié) :
- *   @use 'chemin/vers/nom-du-fichier';
- *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
- *     l'extension ni le underscore dans l'import)
- *
- * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
- * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
- * d'accumuler tous les fichiers .scss dans un seul dossier.
- *
- * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
- * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
- * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
- *
- * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
- * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
- */
 .avantages_sociaux {
   display: flex;
   flex-direction: column;
@@ -1755,29 +1617,6 @@ section {
   height: 20px;
 }
 
-/**
- * main.scss — Point d'entrée principal de la compilation Sass.
- *
- * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
- * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
- * uniquement des imports.
- *
- * Utiliser @use (pas @import, qui est déprécié) :
- *   @use 'chemin/vers/nom-du-fichier';
- *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
- *     l'extension ni le underscore dans l'import)
- *
- * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
- * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
- * d'accumuler tous les fichiers .scss dans un seul dossier.
- *
- * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
- * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
- * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
- *
- * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
- * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
- */
 .credits {
   --credits-accent: var(--footer-couleur-fond, #e8483b);
   --credits-texte: #1a1a1a;
@@ -1917,6 +1756,44 @@ section {
   .carte-membre:hover,
   .carte-membre:focus-within {
     transform: none;
+  }
+}
+.page-actualites__grille {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: var(--gap-grid-desktop);
+}
+
+.carte-actualite {
+  width: 290px;
+  height: 350px;
+  border-radius: 20px 0;
+  border: 0 solid #000;
+  background: #be3434;
+}
+
+/*tablette*/
+@media (min-width: 768px) {
+  .page-actualites__grille {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--gap-grid-desktop);
+  }
+}
+/* LAPTOP */
+@media (min-width: 1024px) {
+  .page-actualites__grille {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap-grid-desktop);
+  }
+}
+/* DESKTOP */
+@media (min-width: 1600px) {
+  .page-actualites__grille {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap-grid-desktop);
   }
 }
 

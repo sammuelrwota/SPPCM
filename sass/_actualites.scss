@@ -1,0 +1,49 @@
+@use './settings/colors' as *;
+@use './settings/variables' as *;
+.page-actualites__grille {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: var(--gap-grid-desktop);
+}
+
+.carte-actualite {
+
+width: 290px;
+height: 350px;
+border-radius: 20px 0;
+border: 0 solid #000;
+background: #be3434;
+}
+
+
+
+
+
+/*tablette*/
+@media (min-width: 768px) {
+.page-actualites__grille {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap-grid-desktop);
+}
+}
+
+
+/* LAPTOP */
+@media (min-width: 1024px) {
+.page-actualites__grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-grid-desktop);
+}
+}
+
+
+/* DESKTOP */
+@media (min-width: 1600px) {
+.page-actualites__grille {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap-grid-desktop);
+}
+}
