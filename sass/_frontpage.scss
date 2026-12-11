@@ -117,6 +117,10 @@ a{
 .actualite-single:hover, .comite-single:hover{
   scale: 1.01;
 }
+//rend les hover plus smooth
+.actualite-single, .comite-single{
+  transition: scale 0.2s ease;
+}
 
 .actualite-single{
   background: var(--degrade-couleur);

@@ -1169,6 +1169,10 @@ a {
   scale: 1.01;
 }
 
+.actualite-single, .comite-single {
+  transition: scale 0.2s ease;
+}
+
 .actualite-single {
   background: var(--degrade-couleur);
   padding: 10px 20px;
@@ -1758,6 +1762,14 @@ section {
     transform: none;
   }
 }
+.page-actualites {
+  padding: 2rem var(--marge-desktop);
+}
+.page-actualites h1 {
+  font-family: var(--titre-police);
+  font-size: var(--titre1);
+}
+
 .page-actualites__grille {
   display: grid;
   grid-template-columns: repeat(1, 1fr);
@@ -1767,10 +1779,42 @@ section {
 .carte-actualite {
   display: block;
   background: var(--degrade-couleur);
-  border-radius: var(--corner-radius);
+  border-radius: 40px 0 40px 0;
   overflow: hidden;
   text-decoration: none;
   color: var(--forme-radius);
+}
+.carte-actualite img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.carte-actualite h2 {
+  font-family: var(--titre-police);
+  font-size: var(--titre4);
+  padding: 1rem 1rem 0;
+}
+.carte-actualite p {
+  font-family: var(--texte-police);
+  font-size: var(--texte4);
+  padding: 0 1rem 1rem;
+}
+
+.carte-actualite:hover {
+  scale: 1.01;
+}
+
+.carte-actualite {
+  transition: scale 0.2s ease;
+}
+
+.page-numbers {
+  padding: 0.5rem;
+  color: var(--couleur-texte-fonce);
+}
+.page-numbers.current {
+  font-weight: var(--titre-gras);
+  color: var(--couleur-item-fonce);
 }
 
 /*tablette*/
@@ -1788,6 +1832,10 @@ section {
     grid-template-columns: repeat(3, 1fr);
     gap: var(--gap-grid-desktop);
   }
+  .actualite-single {
+    grid-row: 1/2;
+    height: 100%;
+  }
 }
 /* DESKTOP */
 @media (min-width: 1600px) {
@@ -1795,6 +1843,22 @@ section {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: var(--gap-grid-desktop);
+  }
+}
+scss .page-actualites {
+  margin: 0 var(--marge-mobile);
+}
+scss .page-actualites .actualite-single {
+  grid-row: auto;
+}
+@media (min-width: 768px) {
+  scss .page-actualites {
+    margin: 0 var(--marge-tablette);
+  }
+}
+@media (min-width: 1024px) {
+  scss .page-actualites {
+    margin: 0 var(--marge-desktop);
   }
 }
 
