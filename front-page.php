@@ -4,18 +4,18 @@ get_header();
 $images   = get_stylesheet_directory_uri() . '/images/';
 ?>
 <div class="page-accueil">
-    <h1 class="titre-principal" id="mobile-titre">
-        Syndicat des professeures et professeurs de Maisonneuve
-    </h1>
-
+    <div class="titre-mobile">
+        <h1 class="titre-principal" id="mobile-titre">
+            Syndicat des professeures et professeurs de Maisonneuve
+        </h1>
+    </div>
     <div class="banniere">
         <!-- IMAGE EN VEDETTE -->
         <img class="image-front ombre" src="<?php echo esc_url($images . 'image_accueil.jpg'); ?>" alt="">
 
         <div class="infos-syndicat ombre">
-            <h1 class="titre-principal" id="desktop-titre">
-                Syndicat des professeures et professeurs de Maisonneuve
-            </h1>
+            <div class="titre-desktop">
+            </div>
             <p>Le syndicat des professeures et professeurs du Collège de Maisonneuve (SPPCM) a pour objectifs l’étude, la défense et la promotion des intérêts et des objectifs professionnels, syndicaux, économiques et sociaux de ses membres. Il vise également la promotion de la recherche et de la qualité du travail en éducation.</p>
             <p>Le SPPCM regroupe plus de 630 membres. Fondé le 7 mars 1968, il est affilié à la fédération nationale des enseignantes et enseignants du Québec (FNEEQ), elle-même membre (ou filiale) de la Confédération des syndicats nationaux (CSN).</p>
         </div>

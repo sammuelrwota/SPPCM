@@ -255,28 +255,27 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-const titreMobile = document.getElementById("mobile-titre");
-const titreDesktop = document.getElementById("desktop-titre");
+/********** AFFICHAGE DU H1 SELON TAILLE DE LA FENÊTRE *************/
+const titreDesktop = document.querySelector(".titre-desktop");
+const titreMobile = document.querySelector(".titre-mobile");
 
-if (titreDesktop && titreMobile) {
-  titreDesktop.addEventListener("click", function () {
-    console.log("desktop");
-  });
-
-  function gererAffichageTitre() {
-    if (window.innerWidth >= 1024) {
-      titreDesktop.classList.remove("hidden");
-      titreMobile.classList.add("hidden");
-    } else {
-      titreDesktop.classList.add("hidden");
-      titreMobile.classList.remove("hidden");
-    }
+function gererAffichageTitre() {
+  if (window.innerWidth < 1024) {
+    titreDesktop.innerHTML = "";
+    titreMobile.innerHTML = `        <h1 class="titre-principal" id="mobile-titre">
+            Syndicat des professeures et professeurs de Maisonneuve
+        </h1>`;
+  } else {
+    titreMobile.innerHTML = "";
+    titreDesktop.innerHTML = `            <h1 class="titre-principal" id="desktop-titre">
+                Syndicat des professeures et professeurs de Maisonneuve
+            </h1>`;
   }
-
-  // Exécuter au chargement et à chaque redimensionnement
-  gererAffichageTitre();
-  window.addEventListener("resize", gererAffichageTitre);
 }
+
+// Exécuter au chargement et à chaque redimensionnement
+gererAffichageTitre();
+window.addEventListener("resize", gererAffichageTitre);
 
 // Défiler vers le haut lorsque la flèche est cliquée
 
