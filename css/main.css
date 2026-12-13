@@ -58,13 +58,13 @@
   --titre-police: "Raleway", sans-serif;
   --titre-black: 800;
   --titre-gras: 700;
-  --titre1: clamp(24px, 2.2vw, 40px);
+  --titre1: clamp(28px, 2.4vw, 40px);
   --titre2: clamp(24px, 2vw, 30px);
   --titre3: clamp(20px, 1.7vw, 26px);
   --titre3-2: clamp(13px, 1.5vw, 24px);
   --titre4: clamp(13px, 1.5vw, 24px);
   --titre5: clamp(12px, 1vw, 16px);
-  --titre-interligne: clamp(36px, 3vh, 54px);
+  --titre-interligne: clamp(36px, 3vw, 54px);
 }
 
 /* ---------------Styles des polices de contenu-------------- */
@@ -72,8 +72,8 @@
   --texte-police: "Geologica" , sans-serif;
   --texte1: clamp(18px, 1.5vw, 24px);
   --texte2: clamp(16px, 1.7vw, 20px);
-  --texte3: clamp(16px, 1.3vw, 20px);
-  --texte4: clamp(14px, 1.1vw, 18px);
+  --texte3: clamp(14px, 1.3vw, 18px);
+  --texte4: clamp(12px, 1.1vw, 16px);
   --texte5: clamp(10px, 0.7vw, 14px);
   --texte-gras: 700;
   --texte-regulier: 200;
@@ -166,6 +166,38 @@ h2 {
   filter: drop-shadow(var(--ombre-couleur) var(--ombre-position-x) var(--ombre-position-y) var(--ombre-flou));
 }
 
+/* Variables pour le comité */
+:root {
+  --comite-espace-rangees: clamp(0.75rem, 1.5vw, 1rem);
+  --comite-espace-image: clamp(0.5rem, 1.2vw, 0.75rem);
+  --comite-espace-texte-x: clamp(1rem, 2vw, 1.75rem);
+  --comite-espace-texte-y: clamp(0.75rem, 1.5vw, 1.25rem);
+  --comite-largeur-image: 20%;
+}
+
+/**
+ * main.scss — Point d'entrée principal de la compilation Sass.
+ *
+ * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
+ * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
+ * uniquement des imports.
+ *
+ * Utiliser @use (pas @import, qui est déprécié) :
+ *   @use 'chemin/vers/nom-du-fichier';
+ *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
+ *     l'extension ni le underscore dans l'import)
+ *
+ * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
+ * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
+ * d'accumuler tous les fichiers .scss dans un seul dossier.
+ *
+ * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
+ * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
+ * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
+ *
+ * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
+ * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
+ */
 .entete {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -355,6 +387,8 @@ h2 {
   display: block;
   width: 10vw;
   max-width: 2.25rem;
+  z-index: 75;
+  position: relative;
 }
 .site-header .recherche-entete input {
   flex: 1;
@@ -638,7 +672,7 @@ body.recherche-ouverte {
   list-style: none;
   background: #f1f1f1;
   border-left: 3.5px var(--couleur-item-fonce) solid;
-  border-radius: 0;
+  border-radius: 0 0 1rem 0;
   box-shadow: none;
 }
 
@@ -686,6 +720,7 @@ body.recherche-ouverte {
   background: transparent;
   border: 0;
   border-radius: 0;
+  transform: translateX(0.35rem);
 }
 
 .site-header .main-navigation .sub-menu a::after {
@@ -769,20 +804,22 @@ body.recherche-ouverte {
     text-transform: none;
     white-space: normal;
     font-weight: 400;
+    transition: color 180ms ease, transform 180ms ease;
   }
   .site-header .main-navigation .sub-menu > .menu-item > a:hover,
   .site-header .main-navigation .sub-menu > .menu-item > a:focus-visible {
     background: transparent;
-    color: #000;
+    color: #9e0000;
     border: none;
     border-radius: 0;
+    transform: translateX(0.35rem);
   }
   .site-header .main-navigation .sub-menu > .menu-item:last-child > a {
     border-bottom: none;
   }
 }
 /* *** SOUS-MENU MOBILE *** */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   @keyframes apparaitre-sous-menu-mobile {
     from {
       clip-path: inset(0 100% 0 0);
@@ -840,6 +877,29 @@ body.recherche-ouverte {
     height: clamp(1.35rem, 2vw, 1.6rem);
   }
 }
+/**
+ * main.scss — Point d'entrée principal de la compilation Sass.
+ *
+ * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
+ * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
+ * uniquement des imports.
+ *
+ * Utiliser @use (pas @import, qui est déprécié) :
+ *   @use 'chemin/vers/nom-du-fichier';
+ *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
+ *     l'extension ni le underscore dans l'import)
+ *
+ * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
+ * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
+ * d'accumuler tous les fichiers .scss dans un seul dossier.
+ *
+ * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
+ * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
+ * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
+ *
+ * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
+ * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
+ */
 .section_general {
   display: flex;
   flex-direction: column;
@@ -923,6 +983,29 @@ body.recherche-ouverte {
   outline-offset: 3px;
 }
 
+/**
+ * main.scss — Point d'entrée principal de la compilation Sass.
+ *
+ * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
+ * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
+ * uniquement des imports.
+ *
+ * Utiliser @use (pas @import, qui est déprécié) :
+ *   @use 'chemin/vers/nom-du-fichier';
+ *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
+ *     l'extension ni le underscore dans l'import)
+ *
+ * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
+ * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
+ * d'accumuler tous les fichiers .scss dans un seul dossier.
+ *
+ * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
+ * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
+ * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
+ *
+ * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
+ * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
+ */
 .site-footer {
   background-color: var(--footer-couleur-fond);
   color: var(--footer-couleur-contenu);
@@ -1057,6 +1140,29 @@ body.recherche-ouverte {
     transform: none;
   }
 }
+/**
+ * main.scss — Point d'entrée principal de la compilation Sass.
+ *
+ * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
+ * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
+ * uniquement des imports.
+ *
+ * Utiliser @use (pas @import, qui est déprécié) :
+ *   @use 'chemin/vers/nom-du-fichier';
+ *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
+ *     l'extension ni le underscore dans l'import)
+ *
+ * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
+ * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
+ * d'accumuler tous les fichiers .scss dans un seul dossier.
+ *
+ * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
+ * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
+ * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
+ *
+ * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
+ * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
+ */
 body {
   background-color: var(--couleur-de-fond);
   overflow-x: hidden;
@@ -1082,6 +1188,7 @@ h2 {
   font-size: var(--titre2);
   font-weight: var(--titre-gras);
   line-height: var(--titre-interligne);
+  padding-bottom: 1rem;
 }
 
 h3 {
@@ -1152,25 +1259,34 @@ a {
 .infolettre-single .infos-infolettre p {
   margin: 0;
 }
+.infolettre-single {
+  border-bottom: var(--couleur-neutre-pale) 2px solid;
+  padding-bottom: 10px;
+}
+
+.infolettre-single:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.bouton-voir-tout {
+  font-size: var(--texte2);
+}
 
 .bouton-voir-tout:hover,
 .bouton-voir-tout:focus-visible {
-  background-color: #ff0000;
+  background-color: var(--couleur-item-fonce);
 }
 
 .actualite-single, .comite-single {
   color: var(--couleur-texte-pale);
-  padding: 2px 40px 20px 40px;
   border-radius: var(--corner-radius) 0 var(--corner-radius) 0;
   margin: 20px 0px;
+  transition: all 300ms;
 }
 
 .actualite-single:hover, .comite-single:hover {
   scale: 1.01;
-}
-
-.actualite-single, .comite-single {
-  transition: scale 0.2s ease;
 }
 
 .actualite-single {
@@ -1203,9 +1319,10 @@ a {
   flex-wrap: nowrap;
   justify-content: center;
   background: var(--degrade-neutre);
+  padding: 2px 40px 20px 20px;
 }
-.comite-single h4 {
-  line-height: clamp(20px, 1.4rem, 26px);
+.comite-single h3 {
+  line-height: clamp(22px, 1.6rem, 28px);
   margin-bottom: -1vh;
 }
 .comite-single p {
@@ -1217,6 +1334,9 @@ a {
   font-weight: var(--texte-regulier);
   color: white;
   text-decoration: underline;
+}
+.comite-single p, .comite-single a {
+  font-size: var(--texte3);
 }
 
 .comite-single:hover {
@@ -1320,13 +1440,36 @@ section {
     margin-left: var(--marge-desktop);
   }
   .comite-single {
-    width: 20vw;
+    width: 25vw;
   }
 }
 .hidden {
   display: none !important;
 }
 
+/**
+ * main.scss — Point d'entrée principal de la compilation Sass.
+ *
+ * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
+ * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
+ * uniquement des imports.
+ *
+ * Utiliser @use (pas @import, qui est déprécié) :
+ *   @use 'chemin/vers/nom-du-fichier';
+ *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
+ *     l'extension ni le underscore dans l'import)
+ *
+ * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
+ * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
+ * d'accumuler tous les fichiers .scss dans un seul dossier.
+ *
+ * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
+ * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
+ * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
+ *
+ * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
+ * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
+ */
 .convention_collective {
   width: 100%;
   min-height: 30vh;
@@ -1534,6 +1677,29 @@ section {
     transform: translateX(35px) translateY(4px) !important;
   }
 }
+/**
+ * main.scss — Point d'entrée principal de la compilation Sass.
+ *
+ * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
+ * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
+ * uniquement des imports.
+ *
+ * Utiliser @use (pas @import, qui est déprécié) :
+ *   @use 'chemin/vers/nom-du-fichier';
+ *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
+ *     l'extension ni le underscore dans l'import)
+ *
+ * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
+ * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
+ * d'accumuler tous les fichiers .scss dans un seul dossier.
+ *
+ * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
+ * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
+ * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
+ *
+ * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
+ * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
+ */
 .avantages_sociaux {
   display: flex;
   flex-direction: column;
@@ -1551,6 +1717,14 @@ section {
   display: flex;
   flex-direction: column;
 }
+@media screen and (max-width: 768px) {
+  .avantages_sociaux_section {
+    width: 80%;
+  }
+}
+.avantages_sociaux_section table {
+  height: 0;
+}
 .avantages_sociaux h1 {
   font-size: 1.8rem;
   text-align: left;
@@ -1558,16 +1732,17 @@ section {
   color: black;
   margin: 0;
 }
-.avantages_sociaux h3 {
-  font-size: 1.3rem;
+.avantages_sociaux h2 {
+  font-size: 1.7rem;
   font-weight: bold;
   padding: 15px 0;
   border-bottom: 2px solid rgba(41, 41, 41, 0.175);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  cursor: pointer;
 }
-.avantages_sociaux h3::after {
+.avantages_sociaux h2::after {
   content: "";
   background-image: url("../images/icone-avantages.png");
   background-size: contain;
@@ -1575,8 +1750,11 @@ section {
   background-position: center;
   width: 25px;
   height: 25px;
-  cursor: pointer;
   margin-right: 20px;
+  transition: transform 0.3s ease;
+}
+.avantages_sociaux h2.actif::after {
+  transform: rotate(180deg);
 }
 .avantages_sociaux p, .avantages_sociaux span {
   font-weight: 500;
@@ -1621,6 +1799,203 @@ section {
   height: 20px;
 }
 
+.avantages_titre {
+  cursor: pointer;
+}
+
+.avantages_contenu {
+  display: none;
+}
+
+.avantages_contenu2,
+.avantages_contenu3 {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.5s ease, opacity 0.4s ease;
+}
+.avantages_contenu2.ouvert,
+.avantages_contenu3.ouvert {
+  max-height: 1000px;
+  opacity: 1;
+}
+
+.avantages_contenu {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.5s ease, opacity 0.4s ease;
+}
+.avantages_contenu.ouvert {
+  max-height: 1000px;
+  opacity: 1;
+}
+@media screen and (max-width: 768px) {
+  .avantages_contenu.ouvert {
+    max-height: 1700px !important;
+  }
+}
+
+.avantages_annees {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+}
+.avantages_annees_titre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 12px 15px;
+  background: white;
+  border: 1px solid black;
+  border-radius: 12px;
+  font-family: var(--titre-police);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.avantages_annees_titre img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+.avantages_annees_titre.actif img {
+  transform: rotate(180deg);
+}
+.avantages_annees_menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 5px 0;
+  margin: 5px 0 0;
+  list-style: none;
+  background: white;
+  border: 1px solid black;
+  border-radius: 12px;
+  z-index: 20;
+}
+.avantages_annees_menu.ouvert {
+  display: block;
+}
+.avantages_annees_menu li button {
+  width: 100%;
+  padding: 12px 15px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-family: var(--titre-police);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.avantages_annees_menu li button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+.avantages_annees_menu li button.selectionne {
+  font-weight: bold;
+}
+
+.avantages_documents a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.avantages_documents a img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.avantages_documents a span {
+  font-size: 1.1rem !important;
+}
+.avantages_documents p {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.avantages_documents p.disparition {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+.avantages_documents p.apparition {
+  animation: apparitionDocument 0.4s ease forwards;
+}
+.avantages_documents p[hidden] {
+  display: none !important;
+}
+
+@keyframes apparitionDocument {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media screen and (max-width: 768px) {
+  .avantages_sociaux {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .avantages_sociaux_section {
+    width: 100%;
+  }
+  .avantages_sociaux table {
+    width: 100% !important;
+    max-width: 100%;
+    table-layout: fixed;
+  }
+  .avantages_sociaux tbody,
+  .avantages_sociaux tr {
+    display: block;
+    width: 100%;
+    height: auto !important;
+  }
+  .avantages_sociaux td {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+  .avantages_annees,
+  .avantages_documents {
+    width: 100%;
+  }
+}
+/**
+ * main.scss — Point d'entrée principal de la compilation Sass.
+ *
+ * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
+ * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
+ * uniquement des imports.
+ *
+ * Utiliser @use (pas @import, qui est déprécié) :
+ *   @use 'chemin/vers/nom-du-fichier';
+ *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
+ *     l'extension ni le underscore dans l'import)
+ *
+ * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
+ * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
+ * d'accumuler tous les fichiers .scss dans un seul dossier.
+ *
+ * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
+ * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
+ * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
+ *
+ * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
+ * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
+ */
 .credits {
   --credits-accent: var(--footer-couleur-fond, #e8483b);
   --credits-texte: #1a1a1a;
@@ -1762,141 +2137,113 @@ section {
     transform: none;
   }
 }
-.page-actualites {
-  padding: 2rem var(--marge-desktop);
-}
-.page-actualites h1 {
-  font-family: var(--titre-police);
-  font-size: var(--titre1);
+h1.comite_executif_titre {
+  text-align: center;
 }
 
-.page-actualites__grille {
-  display: grid;
-  grid-template-columns: repeat(1, 1fr);
-  gap: var(--gap-grid-desktop);
-}
-
-.carte-actualite {
-  display: block;
-  background: var(--degrade-couleur);
-  border-radius: 40px 0 40px 0;
-  overflow: hidden;
-  text-decoration: none;
-  color: var(--forme-radius);
-}
-.carte-actualite img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-}
-.carte-actualite h2 {
-  font-family: var(--titre-police);
-  font-size: var(--titre4);
-  padding: 1rem 1rem 0;
-}
-.carte-actualite p {
-  font-family: var(--texte-police);
-  font-size: var(--texte4);
-  padding: 0 1rem 1rem;
-}
-
-.carte-actualite:hover {
-  scale: 1.01;
-}
-
-.carte-actualite {
-  transition: scale 0.2s ease;
-}
-
-.page-numbers {
-  padding: 0.5rem;
-  color: var(--couleur-texte-fonce);
-}
-.page-numbers.current {
-  font-weight: var(--titre-gras);
-  color: var(--couleur-item-fonce);
-}
-
-.page-actualites .article a {
-  display: block;
-}
-.page-actualites .actualite-single {
-  width: 100%;
-  box-sizing: border-box;
-}
-.page-actualites .infos-article {
-  min-width: 0;
-}
-.page-actualites .infos-article h3 {
-  overflow-wrap: break-word;
-  line-height: 1.3;
-}
-
-/*tablette*/
-@media (min-width: 768px) {
-  .page-actualites__grille {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--gap-grid-desktop);
-  }
-}
-/* LAPTOP */
-@media (min-width: 1024px) {
-  .page-actualites__grille {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--gap-grid-desktop);
-  }
-  .actualite-single {
-    grid-row: 1/2;
-    height: 100%;
-  }
-}
-/* DESKTOP */
-@media (min-width: 1600px) {
-  .page-actualites__grille {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--gap-grid-desktop);
-  }
-}
-scss .page-actualites {
-  margin: 0 var(--marge-mobile);
-}
-scss .page-actualites .actualite-single {
-  grid-row: auto;
-}
-@media (min-width: 768px) {
-  scss .page-actualites {
-    margin: 0 var(--marge-tablette);
-  }
-}
-@media (min-width: 1024px) {
-  scss .page-actualites {
-    margin: 0 var(--marge-desktop);
-  }
-}
-
-/* ----- EMPLACEMENT IMAGE (page Actualités) ----- */
-.page-actualites .actualite-single {
+.comite_executif_section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   flex-direction: column;
-  align-items: flex-start;
-}
-.page-actualites .image-article {
-  width: 100%;
-  margin: 10px 0 15px 0;
-}
-.page-actualites .image-article img,
-.page-actualites .image-article .image-placeholder {
-  width: 100%;
-  aspect-ratio: 1/1;
-  object-fit: cover;
-  display: block;
-}
-.page-actualites .image-article .image-placeholder {
-  background-color: var(--couleur-neutre-moyenne);
 }
 
-/* ----- FIN EMPLACEMENT IMAGE ----- */
+.comite-executif-table {
+  width: 80vw;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 var(--comite-espace-rangees);
+}
+
+.comite-executif-table tr {
+  display: grid;
+  grid-template-columns: var(--comite-largeur-image) minmax(0, 1fr);
+  background: var(--degrade-couleur);
+  background-color: var(--couleur-item-fonce);
+  color: var(--couleur-texte-pale);
+  overflow: hidden;
+  border-radius: 20px 0 20px 0;
+}
+
+.section1 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: var(--comite-espace-texte-y) var(--comite-espace-texte-x);
+}
+
+.comite-executif-table tr td {
+  vertical-align: middle;
+}
+
+.comite-executif-table tr td:first-child {
+  grid-column: 1;
+  grid-row: 1;
+  width: var(--comite-largeur-image);
+  padding: var(--comite-espace-image);
+}
+
+.comite-executif-table tr td:last-child {
+  display: contents;
+  padding: 0;
+}
+
+.comite-executif-table tr td:last-child .section1 {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  padding: var(--comite-espace-texte-y) var(--comite-espace-texte-x);
+}
+
+.comite-executif-table tr td:last-child .section2 {
+  grid-column: 1/-1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  padding: var(--comite-espace-texte-y) var(--comite-espace-texte-x);
+}
+
+.comite-executif-table tr p {
+  margin: 0.6em 0;
+  word-wrap: break-word;
+}
+
+.comite-executif-table tr h3 {
+  margin-top: 0;
+}
+
+.comite-executif-table td img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 6px 0 6px 0;
+}
+
+@media (max-width: 768px) {
+  .comite-executif-table {
+    border-spacing: 0 var(--comite-espace-rangees);
+  }
+  .comite-executif-table tr {
+    grid-template-columns: 30% minmax(0, 1fr);
+  }
+  .comite-executif-table tr td:first-child {
+    width: 100%;
+  }
+  .comite-executif-table tr td:last-child {
+    padding: var(--comite-espace-texte-y) var(--comite-espace-texte-x);
+  }
+  .comite-executif-table tr td:last-child .section1 {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
 
 /*# sourceMappingURL=main.css.map */
