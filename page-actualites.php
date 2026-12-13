@@ -18,9 +18,15 @@ $actualites = new WP_Query(array(
         <a href="<?php the_permalink(); ?>">
             <div class="actualite-single ombre">
                 <?php if (has_post_thumbnail()) : ?>
+                    <!-- DÉBUT EMPLACEMENT IMAGE -->
                     <div class="image-article">
-                        <?php the_post_thumbnail('thumbnail'); ?>
+                        <?php if (has_post_thumbnail()) : ?>
+                            <?php the_post_thumbnail('medium'); ?>
+                        <?php else : ?>
+                            <div class="image-placeholder"></div>
+                        <?php endif; ?>
                     </div>
+                    <!-- FIN EMPLACEMENT IMAGE -->
                 <?php endif; ?>
                 <div class="infos-article">
                     <h3><?php the_title(); ?></h3>
