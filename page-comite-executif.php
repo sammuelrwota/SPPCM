@@ -4,7 +4,7 @@ get_header();
 
 <main class="comite_executif">
 
-    <h1>
+    <h1 class="comite_executif_titre">
         Comité exécutif
     </h1>
 
