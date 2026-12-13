@@ -98,6 +98,82 @@ document.addEventListener('DOMContentLoaded', () => {
     actualiserEntete();
   }
 
+  window.addEventListener("scroll", actualiserEnteteAuDefilement, {
+    passive: true,
+  });
+  requeteEcranLarge.addEventListener("change", actualiserEnteteAuDefilement);
+  actualiserEnteteAuDefilement();
+
+  boutonMenu.addEventListener("click", () => {
+    const vaOuvrir = !menuNavigation.classList.contains("ouvert");
+    menuNavigation.classList.toggle("ouvert", vaOuvrir);
+    boutonMenu.setAttribute("aria-expanded", String(vaOuvrir));
+    if (vaOuvrir) boutonFermerMenu.focus();
+  });
+
+  boutonFermerMenu.addEventListener("click", () => {
+    fermerMenu();
+    boutonMenu.focus();
+  });
+
+  menuNavigation.addEventListener(
+    "click",
+    (event) => {
+      const lien = event.target.closest("a");
+      if (!lien) return;
+
+      const itemParent = lien.closest(
+        ".menu-item-has-children, .page_item_has_children",
+      );
+
+      if (itemParent && lien.parentElement === itemParent) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        if (!requeteEcranLarge.matches) {
+          const sousMenu = itemParent.querySelector(":scope > .sub-menu");
+          const vaOuvrir = !itemParent.classList.contains("sous-menu-ouvert");
+
+          menuNavigation
+            .querySelectorAll(
+              ".menu-item-has-children.sous-menu-ouvert, .page_item_has_children.sous-menu-ouvert",
+            )
+            .forEach((item) => {
+              if (item !== itemParent) {
+                item.classList.remove("sous-menu-ouvert");
+                item
+                  .querySelector(":scope > .sub-menu")
+                  ?.classList.remove("ouvert");
+                item
+                  .querySelector(":scope > a")
+                  ?.setAttribute("aria-expanded", "false");
+              }
+            });
+
+          itemParent.classList.toggle("sous-menu-ouvert", vaOuvrir);
+          sousMenu?.classList.toggle("ouvert", vaOuvrir);
+          lien.setAttribute("aria-expanded", String(vaOuvrir));
+        }
+        return;
+      }
+
+      if (!lien.closest(".sub-menu")) {
+        fermerMenu();
+      }
+    },
+    true,
+  );
+
+  menuNavigation
+    .querySelectorAll(
+      ".menu-item-has-children > a, .page_item_has_children > a",
+    )
+    .forEach((lien) => {
+      lien.removeAttribute("href");
+      lien.setAttribute("role", "button");
+      lien.setAttribute("tabindex", "0");
+      lien.setAttribute("aria-haspopup", "true");
+      lien.setAttribute("aria-disabled", "true");
   function initialiserMenu() {
     if (!boutonMenu || !menuNavigation || !boutonFermerMenu) return;
 
@@ -259,25 +335,35 @@ document.addEventListener('DOMContentLoaded', () => {
   initialiserRecherche(fermerMenu);
 });
 
+/********** AFFICHAGE DU H1 SELON TAILLE DE LA FENÊTRE *************/
+const titreDesktop = document.querySelector(".titre-desktop");
+const titreMobile = document.querySelector(".titre-mobile");
 
-const titreMobile = document.getElementById("mobile-titre");
-const titreDesktop = document.getElementById("desktop-titre");
+function gererAffichageTitre() {
+  if (window.innerWidth < 1024) {
+    titreDesktop.innerHTML = "";
+    titreMobile.innerHTML = `        <h1 class="titre-principal" id="mobile-titre">
+            Syndicat des professeures et professeurs de Maisonneuve
+        </h1>`;
+  } else {
+    titreMobile.innerHTML = "";
+    titreDesktop.innerHTML = `            <h1 class="titre-principal" id="desktop-titre">
+                Syndicat des professeures et professeurs de Maisonneuve
+            </h1>`;
+  }
+}
 
+// Exécuter au chargement et à chaque redimensionnement
+gererAffichageTitre();
+window.addEventListener("resize", gererAffichageTitre);
+
+// Défiler vers le haut lorsque la flèche est cliquée
 if (titreDesktop && titreMobile) {
   titreDesktop.addEventListener("click", function () {
   });
 
-  function gererAffichageTitre() {
-    if (window.innerWidth >= 1024) {
-      titreDesktop.classList.remove("hidden");
-      titreMobile.classList.add("hidden");
-    } else {
-      titreDesktop.classList.add("hidden");
-      titreMobile.classList.remove("hidden");
-    }
-  }
+let boutonRetourHaut = document.querySelector(".bouton-retour-haut");
 
-  // Exécuter au chargement et à chaque redimensionnement
-  gererAffichageTitre();
-  window.addEventListener("resize", gererAffichageTitre);
-}
+boutonRetourHaut.addEventListener("click", function () {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});

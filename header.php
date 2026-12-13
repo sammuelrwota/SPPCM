@@ -145,3 +145,8 @@
         </button>
       </form>
     </div>
+
+    <div class="bouton-retour-haut">
+        <img src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/chevron-down.png'); ?>">
+    </div>
+    <div class="bouton-ombre ombre"></div>
