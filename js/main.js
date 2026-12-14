@@ -8,333 +8,311 @@
  * mapping HTML → classe JS.
  */
 import { Test } from "./Test.js";
-import { avantages } from "./avantages.js";
+import { Avantages } from "./avantages.js";
 
 new Test();
-new avantages();
+new Avantages();
 
-
-
-/**
- * [ALTERNATIVE — désactivée] Instanciation automatique des composants via data-attribute.
- *
- * Plutôt que d'importer et instancier chaque classe manuellement, ce pattern scanne le DOM
- * à la recherche de tout élément portant un attribut data-js-component (ex.
- * <div data-js-component="Carrousel">), puis instancie automatiquement la classe JS correspondante
- * en consultant classesMapping — un objet qui associe le nom utilisé dans le HTML (ex. "Carrousel")
- * à la classe JS importée (ex. { Carrousel: Carrousel, Accordion: Accordion }), défini dans
- * classMapping.js.
- *
- * Avantage : ajouter un composant ne demande plus qu'une entrée dans classesMapping,
- * pas une ligne d'instanciation manuelle par composant utilisé sur la page.
- *
- * IIFE (fonction auto-invoquée) : isole ce bloc de code dans son propre scope, pour éviter
- * de polluer le scope global avec les variables temporaires.
- */
-/*
-import { classesMapping } from './classMapping.js';
-
-
-(function() {
-    
-    let elComponents = document.querySelectorAll('[data-js-component]');
-
-    for (let i = 0, l = elComponents.length; i < l; i++) {
-
-        let datasetComponent = elComponents[i].dataset.jsComponent, 			// => string
-            elComponent = elComponents[i];
-
-        for (let key in classesMapping) {
-            if (datasetComponent == key) new classesMapping[datasetComponent](elComponent);
-        }
-    }
-    
-})();
-*/
-
-/**
- * [ALTERNATIVE — désactivée] Point d'entrée pour les équipes qui n'utilisent pas
- * l'approche orientée objet (classes ES6) plus haut dans ce fichier.
- *
- * Pattern classique : attend que le DOM soit entièrement chargé et parsé (DOMContentLoaded)
- * avant d'exécuter le code, puis tout le JS de la page peut être écrit directement dans ce
- * callback (fonctions, manipulation du DOM, etc.) sans passer par des classes ni des imports
- * de modules séparés.
- *
- * À utiliser comme solution de repli au bloc d'import/instanciation de classe ci-dessus — pas en plus.
- */
-document.addEventListener('DOMContentLoaded', () => {
-
-    console.log('main.js');
-
+function initialiserEntete() {
   const entete = document.querySelector(".site-header");
+  const requeteDesktop = window.matchMedia("(min-width: 1024px)");
+  if (!entete) return;
 
-  const boutonMenu = document.querySelector(".bouton-menu");
-  const menuNavigation = document.querySelector(".main-navigation");
-  const boutonFermerMenu = document.querySelector(".fermer-menu");
+  const actualiser = () => {
+    entete.classList.toggle("defile", requeteDesktop.matches && window.scrollY > 40);
+  };
 
-  const formulaireRecherche = document.querySelector("#recherche-entete");
-  const boutonRecherche = document.querySelector(".bouton-recherche");
-  const boutonFermerRecherche = document.querySelector(".fermer-recherche-entete");
-  const champRecherche = document.querySelector("#champ-recherche-entete");
+  window.addEventListener("scroll", actualiser, { passive: true });
+  requeteDesktop.addEventListener("change", actualiser);
+  actualiser();
+}
 
-  const superpositionRecherche = document.querySelector("#superposition-recherche");
-  const fondRecherche = document.querySelector(".fond-recherche");
-  const panneauRecherche = document.querySelector(".panneau-recherche");
-  const champRechercheOverlay = document.querySelector("#champ-recherche");
-  const boutonFermerRechercheOverlay = document.querySelector(".fermer-recherche");
+function initialiserMenu() {
+  const bouton = document.querySelector(".bouton-menu");
+  const navigation = document.querySelector(".main-navigation");
+  const boutonFermer = document.querySelector(".fermer-menu");
+  const requeteDesktop = window.matchMedia("(min-width: 1024px)");
 
-  function initialiserEntete() {
-    if (!entete) return;
+  if (!bouton || !navigation || !boutonFermer) return () => {};
 
-    function actualiserEntete() {
-      entete.classList.toggle(
-        "defile",
-        requeteEcranLarge.matches && window.scrollY > 40,
-      );
-    }
+  const fermer = () => {
+    navigation.classList.remove("ouvert");
+    bouton.setAttribute("aria-expanded", "false");
+    bouton.setAttribute("aria-label", "Ouvrir le menu");
+    navigation.querySelectorAll(".sous-menu-ouvert").forEach((item) => item.classList.remove("sous-menu-ouvert"));
+  };
 
-    window.addEventListener("scroll", actualiserEntete, { passive: true });
-    requeteEcranLarge.addEventListener("change", actualiserEntete);
-    actualiserEntete();
-  }
+  const fermerSousMenusSauf = (actif) => {
+    navigation
+      .querySelectorAll(".menu-item-has-children.sous-menu-ouvert, .page_item_has_children.sous-menu-ouvert")
+      .forEach((item) => {
+        if (item === actif) return;
+        item.classList.remove("sous-menu-ouvert");
+        item.querySelector(':scope > .sub-menu')?.classList.remove("ouvert");
+        item.querySelector(':scope > a')?.setAttribute("aria-expanded", "false");
+      });
+  };
 
-  window.addEventListener("scroll", actualiserEnteteAuDefilement, {
-    passive: true,
-  });
-  requeteEcranLarge.addEventListener("change", actualiserEnteteAuDefilement);
-  actualiserEnteteAuDefilement();
-
-  boutonMenu.addEventListener("click", () => {
-    const vaOuvrir = !menuNavigation.classList.contains("ouvert");
-    menuNavigation.classList.toggle("ouvert", vaOuvrir);
-    boutonMenu.setAttribute("aria-expanded", String(vaOuvrir));
-    if (vaOuvrir) boutonFermerMenu.focus();
-  });
-
-  boutonFermerMenu.addEventListener("click", () => {
-    fermerMenu();
-    boutonMenu.focus();
-  });
-
-  menuNavigation.addEventListener(
-    "click",
-    (event) => {
-      const lien = event.target.closest("a");
-      if (!lien) return;
-
-      const itemParent = lien.closest(
-        ".menu-item-has-children, .page_item_has_children",
-      );
-
-      if (itemParent && lien.parentElement === itemParent) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-
-        if (!requeteEcranLarge.matches) {
-          const sousMenu = itemParent.querySelector(":scope > .sub-menu");
-          const vaOuvrir = !itemParent.classList.contains("sous-menu-ouvert");
-
-          menuNavigation
-            .querySelectorAll(
-              ".menu-item-has-children.sous-menu-ouvert, .page_item_has_children.sous-menu-ouvert",
-            )
-            .forEach((item) => {
-              if (item !== itemParent) {
-                item.classList.remove("sous-menu-ouvert");
-                item
-                  .querySelector(":scope > .sub-menu")
-                  ?.classList.remove("ouvert");
-                item
-                  .querySelector(":scope > a")
-                  ?.setAttribute("aria-expanded", "false");
-              }
-            });
-
-          itemParent.classList.toggle("sous-menu-ouvert", vaOuvrir);
-          sousMenu?.classList.toggle("ouvert", vaOuvrir);
-          lien.setAttribute("aria-expanded", String(vaOuvrir));
-        }
-        return;
-      }
-
-      if (!lien.closest(".sub-menu")) {
-        fermerMenu();
-      }
-    },
-    true,
-  );
-
-  menuNavigation
-    .querySelectorAll(
-      ".menu-item-has-children > a, .page_item_has_children > a",
-    )
-    .forEach((lien) => {
-      lien.removeAttribute("href");
-      lien.setAttribute("role", "button");
-      lien.setAttribute("tabindex", "0");
-      lien.setAttribute("aria-haspopup", "true");
-      lien.setAttribute("aria-disabled", "true");
-  function initialiserMenu() {
-    if (!boutonMenu || !menuNavigation || !boutonFermerMenu) return;
-
-    function fermerMenu() {
-      menuNavigation.classList.remove("ouvert");
-      boutonMenu.setAttribute("aria-expanded", "false");
-    }
-
-    function fermerSousMenusSauf(itemActif) {
-      menuNavigation
-        .querySelectorAll(
-          ".menu-item-has-children.sous-menu-ouvert, .page_item_has_children.sous-menu-ouvert",
-        )
-        .forEach((item) => {
-          if (item === itemActif) return;
-
-          item.classList.remove("sous-menu-ouvert");
-          item.querySelector(":scope > .sub-menu")?.classList.remove("ouvert");
-          item.querySelector(":scope > a")?.setAttribute("aria-expanded", "false");
-        });
-    }
-
-    boutonMenu.addEventListener("click", () => {
-      const ouvrir = !menuNavigation.classList.contains("ouvert");
-
-      menuNavigation.classList.toggle("ouvert", ouvrir);
-      boutonMenu.setAttribute("aria-expanded", String(ouvrir));
-
-      if (ouvrir) boutonFermerMenu.focus();
-    });
-
-    boutonFermerMenu.addEventListener("click", () => {
-      fermerMenu();
-      boutonMenu.focus();
-    });
-
-    menuNavigation
-      .querySelectorAll(
-        ".menu-item-has-children > a, .page_item_has_children > a",
-      )
+  const synchroniserLiens = () => {
+    navigation
+      .querySelectorAll(".menu-item-has-children > a, .page_item_has_children > a")
       .forEach((lien) => {
-        lien.removeAttribute("href");
-        lien.setAttribute("role", "button");
-        lien.setAttribute("tabindex", "0");
-        lien.setAttribute("aria-haspopup", "true");
-        lien.setAttribute("aria-disabled", "true");
+        if (requeteDesktop.matches) {
+          if (lien.dataset.hrefOriginal) {
+            lien.setAttribute("href", lien.dataset.hrefOriginal);
+            delete lien.dataset.hrefOriginal;
+          }
+          lien.removeAttribute("role");
+          lien.removeAttribute("aria-haspopup");
+          lien.removeAttribute("aria-expanded");
+          lien.removeAttribute("aria-disabled");
+          lien.removeAttribute("tabindex");
+        } else {
+          if (!lien.dataset.hrefOriginal) lien.dataset.hrefOriginal = lien.getAttribute("href") || "";
+          lien.removeAttribute("href");
+          lien.setAttribute("role", "button");
+          lien.setAttribute("tabindex", "0");
+          lien.setAttribute("aria-haspopup", "true");
+          lien.setAttribute("aria-expanded", "false");
+          lien.setAttribute("aria-disabled", "true");
+        }
       });
 
-    menuNavigation.addEventListener(
-      "click",
-      (event) => {
-        const lien = event.target.closest("a");
-        if (!lien) return;
+    if (requeteDesktop.matches) fermer();
+  };
 
-        const itemParent = lien.closest(
-          ".menu-item-has-children, .page_item_has_children",
-        );
+  bouton.addEventListener("click", () => {
+    const ouvrir = !navigation.classList.contains("ouvert");
+    navigation.classList.toggle("ouvert", ouvrir);
+    bouton.setAttribute("aria-expanded", String(ouvrir));
+    bouton.setAttribute("aria-label", ouvrir ? "Fermer le menu" : "Ouvrir le menu");
+    if (ouvrir) boutonFermer.focus();
+  });
 
-        if (itemParent && lien.parentElement === itemParent) {
-          event.preventEvent?.();
-          event.preventDefault();
-          event.stopImmediatePropagation();
+  boutonFermer.addEventListener("click", () => {
+    fermer();
+    bouton.focus();
+  });
 
-          if (!requeteEcranLarge.matches) {
-            const sousMenu = itemParent.querySelector(":scope > .sub-menu");
-            const ouvrir = !itemParent.classList.contains("sous-menu-ouvert");
+  navigation.addEventListener("click", (event) => {
+    const lien = event.target.closest("a");
+    if (!lien) return;
 
-            fermerSousMenusSauf(itemParent);
-            itemParent.classList.toggle("sous-menu-ouvert", ouvrir);
-            sousMenu?.classList.toggle("ouvert", ouvrir);
-            lien.setAttribute("aria-expanded", String(ouvrir));
-          }
+    const parent = lien.closest(".menu-item-has-children, .page_item_has_children");
+    if (parent && lien.parentElement === parent && !requeteDesktop.matches) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
 
-          return;
-        }
-
-        if (!lien.closest(".sub-menu")) fermerMenu();
-      },
-      true,
-    );
-
-    return fermerMenu;
-  }
-
-  function initialiserRecherche(fermerMenu) {
-    if (
-      !formulaireRecherche ||
-      !boutonRecherche ||
-      !boutonFermerRecherche ||
-      !champRecherche
-    ) {
+      const sousMenu = parent.querySelector(':scope > .sub-menu');
+      const ouvrir = !parent.classList.contains("sous-menu-ouvert");
+      fermerSousMenusSauf(parent);
+      parent.classList.toggle("sous-menu-ouvert", ouvrir);
+      sousMenu?.classList.toggle("ouvert", ouvrir);
+      lien.setAttribute("aria-expanded", String(ouvrir));
       return;
     }
 
-    function basculerRecherche(ouvrir) {
-      if (requeteEcranMobile.matches && superpositionRecherche) {
-        superpositionRecherche.classList.toggle("ouverte", ouvrir);
-        superpositionRecherche.setAttribute("aria-hidden", String(!ouvrir));
-        document.body.classList.toggle("recherche-ouverte", ouvrir);
+    if (!requeteDesktop.matches && !lien.closest(".sub-menu")) fermer();
+  }, true);
 
-        if (ouvrir) {
-          fermerMenu?.();
-          champRechercheOverlay?.focus();
-        }
+  navigation.addEventListener("keydown", (event) => {
+    if (requeteDesktop.matches || (event.key !== "Enter" && event.key !== " ")) return;
+    const lien = event.target.closest(".menu-item-has-children > a, .page_item_has_children > a");
+    if (!lien) return;
+    event.preventDefault();
+    lien.click();
+  });
 
-        return;
-      }
+  requeteDesktop.addEventListener("change", synchroniserLiens);
+  synchroniserLiens();
+  return fermer;
+}
 
-      formulaireRecherche.classList.toggle("est-ouverte", ouvrir);
-      document.body.classList.remove("recherche-ouverte");
+function initialiserRecherche(fermerMenu) {
+  const requeteDesktop = window.matchMedia("(min-width: 1024px)");
+  const formulaire = document.querySelector("#recherche-entete");
+  const bouton = document.querySelector(".bouton-recherche");
+  const champ = document.querySelector("#champ-recherche-entete");
+  const fermer = document.querySelector(".fermer-recherche-entete");
+  const superposition = document.querySelector("#superposition-recherche");
+  const fond = document.querySelector(".fond-recherche");
+  const panneau = document.querySelector(".panneau-recherche");
+  const champMobile = document.querySelector("#champ-recherche");
+  const fermerMobile = document.querySelector(".fermer-recherche");
 
-      boutonRecherche.setAttribute("aria-expanded", String(ouvrir));
-      boutonRecherche.setAttribute(
-        "aria-label",
-        ouvrir ? "Lancer la recherche" : "Ouvrir la recherche",
-      );
+  if (!bouton) return;
 
-      if (ouvrir) {
-        fermerMenu?.();
-        champRecherche.focus();
-      }
+  const basculer = (ouvrir) => {
+    if (!requeteDesktop.matches && superposition) {
+      superposition.classList.toggle("ouverte", ouvrir);
+      superposition.setAttribute("aria-hidden", String(!ouvrir));
+      document.body.classList.toggle("recherche-ouverte", ouvrir);
+      fermerMenu();
+      if (ouvrir) champMobile?.focus();
+      else bouton.focus();
+      return;
     }
 
-    boutonRecherche.addEventListener("click", () => {
-      if (requeteEcranMobile.matches) {
-        basculerRecherche(true);
+    if (!formulaire || !champ) return;
+    formulaire.classList.toggle("est-ouverte", ouvrir);
+    bouton.setAttribute("aria-expanded", String(ouvrir));
+    bouton.setAttribute("aria-label", ouvrir ? "Lancer la recherche" : "Ouvrir la recherche");
+    if (ouvrir) {
+      fermerMenu();
+      champ.focus();
+    }
+  };
+
+  bouton.addEventListener("click", () => {
+    if (!requeteDesktop.matches) {
+      basculer(true);
+    } else if (!formulaire?.classList.contains("est-ouverte")) {
+      basculer(true);
+    } else if (champ?.value.trim()) {
+      formulaire.requestSubmit();
+    } else {
+      champ?.focus();
+    }
+  });
+
+  fermer?.addEventListener("click", () => basculer(false));
+  fond?.addEventListener("click", () => basculer(false));
+  fermerMobile?.addEventListener("click", () => basculer(false));
+
+  panneau?.addEventListener("submit", (event) => {
+    if (!champMobile?.value.trim()) {
+      event.preventDefault();
+      champMobile.focus();
+    }
+  });
+
+  requeteDesktop.addEventListener("change", () => {
+    if (requeteDesktop.matches) {
+      superposition?.classList.remove("ouverte");
+      superposition?.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("recherche-ouverte");
+    } else {
+      formulaire?.classList.remove("est-ouverte");
+    }
+  });
+}
+
+function initialiserTitre() {
+  const requisDesktop = window.matchMedia("(min-width: 1024px)");
+  const desktop = document.querySelector(".titre-desktop");
+  const mobile = document.querySelector(".titre-mobile");
+  if (!desktop || !mobile) return;
+
+  const texte = "Syndicat des professeures et professeurs de Maisonneuve";
+
+  const gerer = () => {
+    if (requisDesktop.matches) {
+      mobile.hidden = true;
+      desktop.hidden = false;
+      let titre = desktop.querySelector("h1");
+      if (!titre) {
+        titre = document.createElement("h1");
+        titre.className = "titre-principal";
+        desktop.appendChild(titre);
+      }
+      titre.id = "desktop-titre";
+      titre.textContent = texte;
+    } else {
+      desktop.hidden = true;
+      mobile.hidden = false;
+      let titre = mobile.querySelector("h1");
+      if (!titre) {
+        titre = document.createElement("h1");
+        titre.className = "titre-principal";
+        mobile.appendChild(titre);
+      }
+      titre.id = "mobile-titre";
+      titre.textContent = texte;
+    }
+  };
+
+  requisDesktop.addEventListener("change", gerer);
+  gerer();
+}
+
+function initialiserRetourHaut() {
+  const bouton = document.querySelector(".bouton-retour-haut");
+  if (!bouton) return;
+  bouton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+}
+
+function initialiserComiteExecutif() {
+  const table = document.querySelector(".comite-executif-table");
+  if (!table) return;
+
+  const requeteMobile = window.matchMedia("(max-width: 768px)");
+
+  const mettreAJour = () => {
+    table.querySelectorAll("tbody tr").forEach((membre) => {
+      const texte = membre.querySelector(".section2");
+      if (!texte) return;
+
+      texte.style.removeProperty("height");
+      texte.style.removeProperty("max-height");
+      texte.style.removeProperty("overflow");
+      texte.style.removeProperty("width");
+      membre.style.removeProperty("height");
+
+      const nombreMots = texte.textContent.trim().split(/\s+/).filter(Boolean).length;
+      const texteDeborde = requeteMobile.matches
+        ? texte.scrollHeight > (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) * 17
+        : nombreMots > 50;
+
+      membre.classList.toggle("comite-mobile-repliable", texteDeborde);
+
+      let bouton = membre.querySelector(".comite-membre-toggle");
+      if (!texteDeborde) {
+        membre.classList.remove("est-ouvert");
+        bouton?.remove();
         return;
       }
 
-      if (!formulaireRecherche.classList.contains("est-ouverte")) {
-        basculerRecherche(true);
-      } else if (champRecherche.value.trim() !== "") {
-        formulaireRecherche.requestSubmit();
-      } else {
-        champRecherche.focus();
+      if (!bouton) {
+        bouton = document.createElement("button");
+        bouton.type = "button";
+        bouton.className = "comite-membre-toggle";
+        bouton.innerHTML = '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
+        bouton.addEventListener("click", () => {
+          const ouvert = membre.classList.toggle("est-ouvert");
+          bouton.setAttribute("aria-expanded", String(ouvert));
+          bouton.setAttribute("aria-label", ouvert ? "Réduire le texte" : "Afficher tout le texte");
+        });
+        membre.querySelector("td:last-child")?.appendChild(bouton);
       }
+
+      bouton.setAttribute("aria-expanded", String(membre.classList.contains("est-ouvert")));
+      bouton.setAttribute("aria-label", membre.classList.contains("est-ouvert") ? "Réduire le texte" : "Afficher tout le texte");
     });
+  };
 
-    boutonFermerRecherche.addEventListener("click", () => {
-      basculerRecherche(false);
-      boutonRecherche.focus();
-    });
+  requeteMobile.addEventListener("change", mettreAJour);
+  window.addEventListener("resize", () => window.requestAnimationFrame(mettreAJour));
+  window.addEventListener("load", mettreAJour);
+  document.fonts?.ready.then(mettreAJour);
+  mettreAJour();
+}
 
-    fondRecherche?.addEventListener("click", () => basculerRecherche(false));
-    boutonFermerRechercheOverlay?.addEventListener("click", () =>
-      basculerRecherche(false),
-    );
-
-    panneauRecherche?.addEventListener("submit", (event) => {
-      if (!champRechercheOverlay?.value.trim()) {
-        event.preventDefault();
-        champRechercheOverlay.focus();
-      }
-    });
-  }
-
+function initialiserSite() {
   initialiserEntete();
   const fermerMenu = initialiserMenu();
   initialiserRecherche(fermerMenu);
-});
+  initialiserTitre();
+  initialiserRetourHaut();
+  initialiserComiteExecutif();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initialiserSite);
+} else {
+  initialiserSite();
+}
+
+/* Ancien code temporairement désactivé.
 
 /********** AFFICHAGE DU H1 SELON TAILLE DE LA FENÊTRE *************/
 const titreDesktop = document.querySelector(".titre-desktop");
@@ -537,6 +515,113 @@ if (document.readyState === "loading") {
 } else {
   initialiserComiteMobile();
 }
+
+let boutonRetourHaut = document.querySelector(".bouton-retour-haut");
 boutonRetourHaut.addEventListener("click", function () {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
+
+(function initialiserComiteExecutif() {
+  const table = document.querySelector(".comite-executif-table");
+  if (!table) return;
+
+  const requeteMobile = window.matchMedia("(max-width: 768px)");
+
+  function mettreAJourMembres() {
+    table.querySelectorAll("tbody tr").forEach((membre) => {
+      const texte = membre.querySelector(".section2");
+      if (!texte) return;
+
+      membre.style.removeProperty("height");
+      texte.style.removeProperty("height");
+      texte.style.removeProperty("max-height");
+      texte.style.removeProperty("overflow");
+      texte.style.removeProperty("width");
+
+      if (!requeteMobile.matches) {
+        const nombreMots = texte.textContent.trim().split(/\s+/).filter(Boolean).length;
+        const texteDeborde = nombreMots > 50;
+
+        membre.classList.toggle("comite-mobile-repliable", texteDeborde);
+        membre.classList.remove("est-ouvert");
+
+        let bouton = membre.querySelector(".comite-membre-toggle");
+        if (!texteDeborde) {
+          bouton?.remove();
+          return;
+        }
+
+        if (!bouton) {
+          bouton = document.createElement("button");
+          bouton.type = "button";
+          bouton.className = "comite-membre-toggle";
+          bouton.setAttribute("aria-expanded", "false");
+          bouton.setAttribute("aria-label", "Afficher tout le texte");
+          bouton.innerHTML = '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
+
+          bouton.addEventListener("click", () => {
+            const estOuvert = membre.classList.toggle("est-ouvert");
+            bouton.setAttribute("aria-expanded", String(estOuvert));
+            bouton.setAttribute("aria-label", estOuvert ? "Réduire le texte" : "Afficher tout le texte");
+
+            if (estOuvert) {
+              texte.style.height = "auto";
+              texte.style.maxHeight = "none";
+              texte.style.overflow = "visible";
+            } else {
+              texte.style.height = "5.25rem";
+              texte.style.maxHeight = "5.25rem";
+              texte.style.overflow = "hidden";
+            }
+          });
+
+          membre.querySelector("td:last-child")?.appendChild(bouton);
+        }
+        return;
+      }
+
+      texte.classList.add("mesure-comite-mobile");
+      const hauteurNaturelle = texte.scrollHeight;
+      texte.classList.remove("mesure-comite-mobile");
+
+      const tailleRacine = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const hauteurPliee = 17 * (Number.isFinite(tailleRacine) ? tailleRacine : 16);
+      const texteDeborde = hauteurNaturelle > hauteurPliee + 1;
+      membre.classList.toggle("comite-mobile-repliable", texteDeborde);
+
+      if (!texteDeborde) {
+        membre.classList.remove("est-ouvert");
+        membre.querySelector(".comite-membre-toggle")?.remove();
+        return;
+      }
+
+      let bouton = membre.querySelector(".comite-membre-toggle");
+      if (!bouton) {
+        bouton = document.createElement("button");
+        bouton.type = "button";
+        bouton.className = "comite-membre-toggle";
+        bouton.setAttribute("aria-expanded", "false");
+        bouton.setAttribute("aria-label", "Afficher tout le texte");
+        bouton.innerHTML = '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
+
+        bouton.addEventListener("click", () => {
+          const estOuvert = membre.classList.toggle("est-ouvert");
+          bouton.setAttribute("aria-expanded", String(estOuvert));
+          bouton.setAttribute("aria-label", estOuvert ? "Réduire le texte" : "Afficher tout le texte");
+        });
+
+        membre.querySelector("td:last-child")?.appendChild(bouton);
+      }
+
+      bouton.setAttribute("aria-expanded", String(membre.classList.contains("est-ouvert")));
+    });
+  }
+
+  mettreAJourMembres();
+  requeteMobile.addEventListener("change", mettreAJourMembres);
+  window.addEventListener("resize", () => {
+    window.requestAnimationFrame(mettreAJourMembres);
+  });
+  window.addEventListener("load", mettreAJourMembres);
+  document.fonts?.ready.then(mettreAJourMembres);
+})();

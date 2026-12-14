@@ -3,16 +3,13 @@ get_header();
 
 $images   = get_stylesheet_directory_uri() . '/images/';
 ?>
-<div class="page-accueil">
+
+<main class="page-accueil">
     <div class="titre-mobile">
         <h1 class="titre-principal" id="mobile-titre">
             Syndicat des professeures et professeurs de Maisonneuve
         </h1>
     </div>
-<main class="page-accueil">
-    <h1 class="titre-principal" id="mobile-titre">
-        Syndicat des professeures et professeurs de Maisonneuve
-    </h1>
     <div class="banniere">
         <!-- IMAGE EN VEDETTE -->
         <img class="image-front ombre" src="<?php echo esc_url($images . 'image_accueil.jpg'); ?>" alt="">
@@ -77,7 +74,7 @@ $images   = get_stylesheet_directory_uri() . '/images/';
                         }
                     endforeach;
                 else :
-                    error_log('Aucun line trouvé dans la page infolettres la plus récente');
+                    error_log('Aucun lien trouvé dans la page infolettres la plus récente');
                 endif;
             endif;
         endif; ?>
