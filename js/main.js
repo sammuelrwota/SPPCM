@@ -297,10 +297,51 @@ function initialiserComiteMobile() {
       if (!texte) return;
 
       if (!requeteMobile.matches) {
-        membre.classList.remove("comite-mobile-repliable", "est-ouvert");
-        membre.querySelector(".comite-membre-toggle")?.remove();
+        texte.classList.remove("mesure-comite-mobile");
+        texte.style.removeProperty("height");
         texte.style.removeProperty("max-height");
         texte.style.removeProperty("overflow");
+
+        const nombreMots = texte.textContent.trim().split(/\s+/).filter(Boolean).length;
+        const texteDeborde = nombreMots > 50;
+        membre.classList.toggle("comite-mobile-repliable", texteDeborde);
+
+        if (texteDeborde) {
+          let bouton = membre.querySelector(".comite-membre-toggle");
+          if (!bouton) {
+            bouton = document.createElement("button");
+            bouton.type = "button";
+            bouton.className = "comite-membre-toggle";
+            bouton.setAttribute("aria-expanded", "false");
+            bouton.setAttribute("aria-label", "Afficher tout le texte");
+            bouton.innerHTML =
+              '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
+
+            bouton.addEventListener("click", () => {
+              const estOuvert = membre.classList.toggle("est-ouvert");
+              bouton.setAttribute("aria-expanded", String(estOuvert));
+              bouton.setAttribute(
+                "aria-label",
+                estOuvert ? "Réduire le texte" : "Afficher tout le texte",
+              );
+
+              if (estOuvert) {
+                texte.style.height = "auto";
+                texte.style.maxHeight = "none";
+                texte.style.overflow = "visible";
+              } else {
+                texte.style.height = "5.25rem";
+                texte.style.maxHeight = "5.25rem";
+                texte.style.overflow = "hidden";
+              }
+            });
+
+            membre.querySelector("td:last-child")?.appendChild(bouton);
+          }
+        } else {
+          membre.classList.remove("est-ouvert");
+          membre.querySelector(".comite-membre-toggle")?.remove();
+        }
         return;
       }
 
