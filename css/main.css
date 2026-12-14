@@ -2142,7 +2142,7 @@ h1.comite_executif_titre {
 }
 
 .comite_executif_section {
-  display: flex;
+  display: block;
   justify-content: center;
   align-items: center;
   flex-direction: column;
@@ -2165,12 +2165,9 @@ h1.comite_executif_titre {
   border-radius: 20px 0 20px 0;
 }
 
-.section1 {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  padding: var(--comite-espace-texte-y) var(--comite-espace-texte-x);
+.comite-executif-table tr .section1,
+.comite-executif-table tr .section2 {
+  margin: 0;
 }
 
 .comite-executif-table tr td {
@@ -2228,21 +2225,210 @@ h1.comite_executif_titre {
 
 @media (max-width: 768px) {
   .comite-executif-table {
+    display: block;
     border-spacing: 0 var(--comite-espace-rangees);
+    width: 92vw;
+    margin-inline: auto;
+  }
+  .comite-executif-table tbody {
+    display: block;
+    width: 100%;
+    margin: 0 auto;
   }
   .comite-executif-table tr {
+    position: relative;
+    width: 100% !important;
+    max-width: 100%;
+    justify-self: center;
+    box-sizing: border-box;
+    height: auto;
+    min-height: 28.5rem;
+    margin-bottom: clamp(1.75rem, 5vw, 2rem);
     grid-template-columns: 30% minmax(0, 1fr);
+    grid-template-rows: 11.5rem 17rem;
+    transition: height 400ms cubic-bezier(0.4, 0, 0.2, 1), min-height 400ms cubic-bezier(0.4, 0, 0.2, 1);
   }
   .comite-executif-table tr td:first-child {
     width: 100%;
+    grid-row: 1;
   }
   .comite-executif-table tr td:last-child {
-    padding: var(--comite-espace-texte-y) var(--comite-espace-texte-x);
+    padding: 0;
   }
   .comite-executif-table tr td:last-child .section1 {
+    box-sizing: border-box;
+    min-width: 0;
+    height: 11.5rem;
+    min-height: 11.5rem;
+    max-height: 11.5rem;
     align-items: flex-start;
+    justify-content: flex-start;
     flex-direction: column;
     gap: 0.25rem;
+    width: 100%;
+    text-align: left;
+  }
+  .comite-executif-table tr td:last-child .section2 {
+    box-sizing: border-box;
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    text-align: left !important;
+    direction: ltr !important;
+    max-height: none;
+    overflow: visible;
+    transition: height 400ms cubic-bezier(0.4, 0, 0.2, 1), max-height 400ms cubic-bezier(0.4, 0, 0.2, 1), opacity 400ms ease, box-shadow 400ms ease;
+  }
+  .comite-executif-table tr td:last-child .section1 h3,
+  .comite-executif-table tr td:last-child .section1 p,
+  .comite-executif-table tr td:last-child .section2 p {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left !important;
+    direction: ltr !important;
+  }
+  .comite-executif-table tr.comite-mobile-repliable:not(.est-ouvert) td:last-child .section2 {
+    max-height: 17rem !important;
+    height: 17rem !important;
+    overflow: hidden !important;
+  }
+  .comite-executif-table tr.comite-mobile-repliable:not(.est-ouvert) td:last-child .section2::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 5.25rem;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 1;
+    background: linear-gradient(to bottom, rgba(45, 62, 96, 0), var(--couleur-item-fonce) 72%);
+    transition: opacity 400ms ease;
+    box-shadow: inset 0 -5.25rem 2.5rem -2.5rem rgb(158, 0, 0);
+  }
+  .comite-membre-toggle {
+    display: none;
+    place-items: center;
+    position: absolute;
+    z-index: 2;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: var(--couleur-item-fonce);
+    color: var(--couleur-texte-pale);
+    cursor: pointer;
+  }
+  .comite-executif-table tr.comite-mobile-repliable .comite-membre-toggle {
+    display: grid;
+  }
+  .comite-membre-toggle__chevron {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-0.15rem) rotate(45deg);
+    transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .comite-executif-table tr.est-ouvert {
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    grid-template-rows: 11.5rem minmax(0, auto);
+    transition: height 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .comite-executif-table tr.est-ouvert td:last-child .section2 {
+    height: auto;
+    min-height: max-content;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+  }
+  .comite-executif-table tr.est-ouvert td:last-child .section2::after {
+    opacity: 0;
+  }
+  .comite-executif-table tr.est-ouvert .comite-membre-toggle__chevron {
+    transform: translateY(0.15rem) rotate(225deg);
+  }
+}
+@media (min-width: 769px) {
+  .comite_executif_section {
+    width: 100%;
+  }
+  .comite-executif-table {
+    display: block;
+    width: min(88vw, 1200px);
+    margin-inline: auto;
+  }
+  .comite-executif-table tbody {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2vw, 2rem);
+  }
+  .comite-executif-table tr {
+    min-height: 33rem;
+    grid-template-columns: 1fr;
+    grid-template-rows: 16rem auto auto;
+    border-radius: 1.25rem 0 1.25rem 0;
+  }
+  .comite-executif-table tr td:first-child {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    height: 16rem;
+    box-sizing: border-box;
+    padding: 1rem 1rem 0.75rem;
+  }
+  .comite-executif-table td img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0.75rem 0 0.75rem 0;
+  }
+  .comite-executif-table tr td:last-child .section1 {
+    grid-column: 1;
+    grid-row: 2;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    min-height: 7.5rem;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 1.25rem 0.75rem;
+  }
+  .comite-executif-table tr td:last-child .section1 h3 {
+    margin: 0;
+    font-size: clamp(1rem, 1.25vw, 1.25rem);
+  }
+  .comite-executif-table tr td:last-child .section1 p {
+    margin: 0;
+    font-size: clamp(0.75rem, 0.85vw, 0.875rem);
+  }
+  .comite-executif-table tr td:last-child .section2 {
+    grid-column: 1;
+    grid-row: 3;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    padding: 0.5rem 1.25rem 1.25rem;
+    font-size: clamp(0.75rem, 0.85vw, 0.875rem);
+    line-height: 1.45;
+  }
+  .comite-executif-table tr td:last-child .section2 p {
+    margin: 0.35em 0;
   }
 }
 

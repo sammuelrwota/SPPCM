@@ -13,6 +13,8 @@ import { avantages } from "./avantages.js";
 new Test();
 new avantages();
 
+
+
 /**
  * [ALTERNATIVE — désactivée] Instanciation automatique des composants via data-attribute.
  *
@@ -61,7 +63,6 @@ import { classesMapping } from './classMapping.js';
  *
  * À utiliser comme solution de repli au bloc d'import/instanciation de classe ci-dessus — pas en plus.
  */
-/*
 document.addEventListener('DOMContentLoaded', () => {
 
     console.log('main.js');
@@ -280,4 +281,131 @@ if (titreDesktop && titreMobile) {
   // Exécuter au chargement et à chaque redimensionnement
   gererAffichageTitre();
   window.addEventListener("resize", gererAffichageTitre);
+}
+
+
+/******* TEXTE DÉROULANT COMITÉ ÉXÉCUTIF MOBILE ********** */
+function initialiserComiteMobile() {
+  const table = document.querySelector(".comite-executif-table");
+  if (!table) return;
+
+  const requeteMobile = window.matchMedia("(max-width: 768px)");
+
+  function mettreAJourMembres() {
+    table.querySelectorAll("tbody tr").forEach((membre) => {
+      const texte = membre.querySelector(".section2");
+      if (!texte) return;
+
+      if (!requeteMobile.matches) {
+        membre.classList.remove("comite-mobile-repliable", "est-ouvert");
+        membre.querySelector(".comite-membre-toggle")?.remove();
+        texte.style.removeProperty("max-height");
+        texte.style.removeProperty("overflow");
+        return;
+      }
+
+      texte.classList.add("mesure-comite-mobile");
+      const hauteurNaturelle = texte.scrollHeight;
+      texte.classList.remove("mesure-comite-mobile");
+
+      const tailleRacine = parseFloat(
+        getComputedStyle(document.documentElement).fontSize,
+      );
+      const hauteurPliee =
+        17 * (Number.isFinite(tailleRacine) ? tailleRacine : 16);
+      const texteDeborde = hauteurNaturelle > hauteurPliee + 1;
+      membre.classList.toggle("comite-mobile-repliable", texteDeborde);
+
+      if (texteDeborde) {
+        let bouton = membre.querySelector(".comite-membre-toggle");
+        if (!bouton) {
+          bouton = document.createElement("button");
+          bouton.type = "button";
+          bouton.className = "comite-membre-toggle";
+          bouton.setAttribute("aria-expanded", "false");
+          bouton.setAttribute("aria-label", "Afficher tout le texte");
+          bouton.innerHTML =
+            '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
+
+          bouton.addEventListener("click", () => {
+            const estOuvertActuel = membre.classList.contains("est-ouvert");
+            const estOuvert = !estOuvertActuel;
+            const hauteurInitiale = membre.getBoundingClientRect().height;
+
+            if (estOuvert) {
+              texte.style.maxHeight = "17rem";
+              texte.style.height = "17rem";
+              texte.style.overflow = "hidden";
+              membre.style.height = `${hauteurInitiale}px`;
+            }
+
+            membre.classList.toggle("est-ouvert", estOuvert);
+            bouton.setAttribute("aria-expanded", String(estOuvert));
+            bouton.setAttribute(
+              "aria-label",
+              estOuvert ? "Réduire le texte" : "Afficher tout le texte",
+            );
+
+            if (estOuvert) {
+              membre.getBoundingClientRect();
+              requestAnimationFrame(() => {
+                texte.style.maxHeight = "none";
+                texte.style.height = "auto";
+                texte.style.overflow = "visible";
+                texte.style.width = "100%";
+
+                const hauteurFinale =
+                  membre.querySelector(".section1").offsetHeight +
+                  texte.offsetHeight;
+
+                membre.style.height = `${hauteurFinale}px`;
+              });
+            } else {
+              const hauteurInitiale = membre.getBoundingClientRect().height;
+              membre.style.height = `${hauteurInitiale}px`;
+
+              const tailleRacine = parseFloat(
+                getComputedStyle(document.documentElement).fontSize,
+              );
+              const hauteurFinale =
+                28.5 * (Number.isFinite(tailleRacine) ? tailleRacine : 16);
+
+              texte.style.removeProperty("max-height");
+              texte.style.removeProperty("height");
+              texte.style.removeProperty("overflow");
+              texte.style.removeProperty("width");
+
+              membre.getBoundingClientRect();
+              requestAnimationFrame(() => {
+                membre.style.height = `${hauteurFinale}px`;
+              });
+            }
+          });
+
+          membre.querySelector("td:last-child")?.appendChild(bouton);
+        }
+      } else {
+        membre.classList.remove("est-ouvert");
+        membre.querySelector(".comite-membre-toggle")?.remove();
+        texte.style.removeProperty("max-height");
+        texte.style.removeProperty("overflow");
+      }
+    });
+  }
+
+  mettreAJourMembres();
+  requeteMobile.addEventListener("change", mettreAJourMembres);
+  let animationRedimensionnement;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(animationRedimensionnement);
+    animationRedimensionnement = requestAnimationFrame(mettreAJourMembres);
+  });
+  window.addEventListener("load", mettreAJourMembres);
+  document.fonts?.ready.then(mettreAJourMembres);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initialiserComiteMobile);
+} else {
+  initialiserComiteMobile();
 }
