@@ -1,6 +1,4 @@
-avantages.js 
-
-export class avantages {
+export class Avantages {
     // masquer le contenu par défaut, et à l'ouverture de la flèche comme un accordéon, on affiche le contenu. - fait
     // lorsqu'il est fermé le contenu table row, la classe ayant le nom "alignLeft" sa hauteur devient 0 et quand il est ouvert il revient à 615
     // puis la flèche du h3 quand on y clique son image est depuis son after donc quand on clique sur ce after, on affiche le contenu comme un arcodéon - fait
