@@ -19,6 +19,7 @@ h1{
   font-size: var(--titre1);
   font-weight: var(--titre-black);
   line-height: var(--titre-interligne);
+  text-align: center;
 }
 
 h2{
@@ -60,7 +61,6 @@ p{
 }
 
 .titre-principal{
-  text-align: center;
   color: var(--couleur-texte-fonce);
 }
 
@@ -138,6 +138,10 @@ a{
 .actualite-single:hover, .comite-single:hover{
   scale: 1.01;
 }
+//rend les hover plus smooth
+.actualite-single, .comite-single{
+  transition: scale 0.2s ease;
+}
 
 .actualite-single{
   background: var(--degrade-couleur);
@@ -187,7 +191,7 @@ a{
   a{
     font-family: var(--texte-police);
     font-weight: var(--texte-regulier);
-    color: white;
+    color: var(--couleur-texte-pale);
     text-decoration: underline;
   }
     p, a{

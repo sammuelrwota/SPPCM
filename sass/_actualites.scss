@@ -1,0 +1,159 @@
+@use './settings/colors' as *;
+@use './settings/variables' as *;
+
+.page-actualites {
+  padding: 2rem var(--marge-desktop);
+
+  h1 {
+    font-family: var(--titre-police);
+    font-size: var(--titre1);
+  }
+
+}
+.page-actualites__grille {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: var(--gap-grid-desktop);
+}
+
+.carte-actualite {
+  display: block;
+  background: var(--degrade-couleur);
+  border-radius: 40px 0 40px 0;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--forme-radius);
+  img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+    h2 {
+    font-family: var(--titre-police);
+    font-size: var(--titre4);
+    padding: 1rem 1rem 0;
+  }
+
+  p {
+    font-family: var(--texte-police);
+    font-size: var(--texte4);
+    padding: 0 1rem 1rem;
+  }
+}
+
+.carte-actualite:hover{
+  scale: 1.01;
+}
+.carte-actualite{
+  transition: scale 0.2s ease;
+}
+
+.page-numbers {
+  padding: 0.5rem;
+  color: var(--couleur-texte-fonce);
+
+  &.current {
+    font-weight: var(--titre-gras);
+    color: var(--couleur-item-fonce);
+  }
+}
+
+.page-actualites {
+  .article a {
+    display: block;
+  }
+
+  .actualite-single {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .infos-article {
+    min-width: 0;
+  }
+
+  .infos-article h3 {
+    overflow-wrap: break-word;
+    line-height: 1.3;
+  }
+}
+
+
+
+
+/*tablette*/
+@media (min-width: 768px) {
+.page-actualites__grille {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap-grid-desktop);
+}
+}
+
+
+/* LAPTOP */
+@media (min-width: 1024px) {
+.page-actualites__grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-grid-desktop);
+}
+.actualite-single{
+  grid-row: 1/2;
+  height: 100%;
+}
+}
+
+
+/* DESKTOP */
+@media (min-width: 1600px) {
+.page-actualites__grille {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap-grid-desktop);
+}
+}
+
+scss
+.page-actualites {
+  margin: 0 var(--marge-mobile);
+
+  .actualite-single {
+    grid-row: auto;
+  }
+
+  @media (min-width: 768px) {
+    margin: 0 var(--marge-tablette);
+  }
+
+  @media (min-width: 1024px) {
+    margin: 0 var(--marge-desktop);
+  }
+}
+
+
+/* ----- EMPLACEMENT IMAGE (page Actualités) ----- */
+.page-actualites {
+  .actualite-single {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .image-article {
+    width: 100%;
+    margin: 10px 0 15px 0;
+
+    img,
+    .image-placeholder {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .image-placeholder {
+      background-color: var(--couleur-neutre-moyenne);
+    }
+  }
+}
+/* ----- FIN EMPLACEMENT IMAGE ----- */
