@@ -151,6 +151,6 @@ h2{
   --comite-espace-texte-x: clamp(1rem, 2vw, 1.75rem);
   --comite-espace-texte-y: clamp(0.75rem, 1.5vw, 1.25rem);
   --comite-largeur-image: 20%;
-  --comite-description-taille: clamp(8px, 0.55vw, 10px);
+  --comite-description-taille: var(--texte3);
   --comite-profession-taille: var(--texte4);
 }
