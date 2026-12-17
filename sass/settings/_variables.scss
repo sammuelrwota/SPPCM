@@ -39,7 +39,7 @@
   --titre2: clamp(24px, 2vw, 30px);
   --titre3: clamp(20px, 1.7vw, 26px);
   --titre3-2: clamp(13px, 1.5vw, 24px);
-  --titre4: clamp(13px, 1.5vw, 24px);
+  --titre4: clamp(13px, 1.35vw, 21px);
   --titre5: clamp(12px, 1vw, 16px);
   --titre-interligne: clamp(36px, 3vw, 54px);
 }
@@ -138,6 +138,13 @@ h1{
 h2{
   font-family: var(--titre2);
   line-height: var(--titre-interligne);
+}
+
+body, textarea {
+  font-family: var(--texte-police);
+  font-size: var(--texte3);
+  line-height: var(--texte2-interligne);
+  font-weight: var(--texte-regulier);
 }
 
 .ombre{
