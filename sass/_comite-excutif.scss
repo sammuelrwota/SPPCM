@@ -1,339 +1,327 @@
-h1.comite_executif_titre {
-  text-align: center;
+/* ==========================================================================
+   1. CONFIGURATION GLOBALE & SECTION
+   ========================================================================== */
+
+:root {
+  interpolate-size: allow-keywords;
+}
+
+.comite_executif_section,
+.comite_executif_section * {
+  box-sizing: border-box;
 }
 
 .comite_executif_section {
   display: block;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+h1.comite_executif_titre {
+  text-align: center;
+}
+
+/* ==========================================================================
+   2. STRUCTURE DE BASE (COMMUNE MOBILE & DESKTOP)
+   ========================================================================== */
+
+.comite-executif-table {
+  display: block;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.comite-executif-table tbody {
   width: 100%;
 }
 
-.comite-executif-table {
-  width: 80vw;
-  table-layout: fixed;
-  border-collapse: separate;
-  border-spacing: 0 var(--comite-espace-rangees);
-}
-
+/* --- Carte individuelle --- */
 .comite-executif-table tr {
+  position: relative;
   display: grid;
-  grid-template-columns: var(--comite-largeur-image) minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
   background: var(--degrade-couleur);
   background-color: var(--couleur-item-fonce);
   color: var(--couleur-texte-pale);
   overflow: hidden;
-  border-radius: 20px 0 20px 0;
+  border-radius: var(--corner-radius, 20px) 0 var(--corner-radius, 20px) 0;
+  box-shadow: var(--ombre-position-x, 0) var(--ombre-position-y, 8px)
+    var(--ombre-flou, 20px) var(--ombre-couleur, rgba(0, 0, 0, 0.25));
+  transition:
+    height 400ms cubic-bezier(0.4, 0, 0.2, 1),
+    min-height 400ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.comite-executif-table tr .section1,
-.comite-executif-table tr .section2 {
-  margin: 0;
-}
-
-.comite-executif-table tr td {
-  vertical-align: middle;
-}
-
+/* --- Cellules & Photos --- */
 .comite-executif-table tr td:first-child {
   grid-column: 1;
   grid-row: 1;
-  width: var(--comite-largeur-image);
   padding: var(--comite-espace-image);
 }
 
 .comite-executif-table tr td:last-child {
   display: contents;
-  padding: 0;
-}
-
-.comite-executif-table tr td:last-child .section1 {
-  grid-column: 2;
-  grid-row: 1;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: clamp(1rem, 2vw, 2rem);
-  padding: var(--comite-espace-texte-y) var(--comite-espace-texte-x);
-}
-
-.comite-executif-table tr td:last-child .section2 {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  display: flex;
-  flex-direction: column;
-  padding: var(--comite-espace-texte-y) var(--comite-espace-texte-x);
-}
-
-.comite-executif-table tr p {
-  margin: 0.6em 0;
-  word-wrap: break-word;
-}
-
-.comite-executif-table tr h3 {
-  margin-top: 0;
 }
 
 .comite-executif-table td img {
   display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 3;
   object-fit: cover;
-  object-position: center;
-  border-radius: 6px 0 6px 0;
+  object-position: center 22%;
+  border-radius: var(--corner-radius-interne, 6px) 0 var(--corner-radius-interne, 6px) 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
+/* --- Textes (Titres & Descriptions) --- */
+.comite-executif-table tr td:last-child .section1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  margin: 0;
+  text-align: left;
+}
+
+.comite-executif-table tr td:last-child .section1 h3 {
+  width: 100%;
+  margin: 0;
+  font-family: var(--titre-police);
+  font-weight: var(--titre-gras);
+  line-height: 1.2;
+}
+
+.comite-executif-table tr td:last-child .section2 {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  text-align: left;
+  overflow: hidden;
+}
+
+.comite-executif-table tr p {
+  word-wrap: break-word;
+}
+
+/* --- Dégradé de fondu (Carte fermée) --- */
+.comite-executif-table tr.comite-mobile-repliable:not(.est-ouvert) td:last-child .section2::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 5.25rem;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 350ms ease;
+}
+
+.comite-executif-table tr.comite-mobile-repliable.est-ouvert td:last-child .section2::after {
+  opacity: 0;
+}
+
+/* --- Bouton d'ouverture (Chevron) --- */
+.comite-membre-toggle {
+  display: none;
+  place-items: center;
+  position: absolute;
+  z-index: 3;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1.75px solid rgb(255 255 255 / 65%);
+  border-radius: var(--corner-radius-interne) 5% var(--corner-radius-interne) 5%;
+  background: color-mix(in srgb, var(--couleur-item-fonce) 30%, transparent);
+  backdrop-filter: blur(1.25px);
+  color: var(--couleur-texte-pale);
+  cursor: pointer;
+}
+
+.comite-executif-table tr.comite-mobile-repliable .comite-membre-toggle {
+  display: grid;
+}
+
+.comite-membre-toggle__chevron {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.15rem) rotate(45deg);
+  transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.comite-executif-table tr.est-ouvert .comite-membre-toggle__chevron {
+  transform: translateY(0.15rem) rotate(225deg);
+}
+
+/* ==========================================================================
+   3. VERSION MOBILE (max-width: 768px)
+   ========================================================================== */
+
 @media (max-width: 768px) {
-  .comite-executif-table {
-    display: block;
-    border-spacing: 0 var(--comite-espace-rangees);
-    width: 92vw;
-    margin-inline: auto;
+  .comite_executif_section {
+    padding-inline: 1rem;
   }
 
   .comite-executif-table tbody {
     display: block;
-    width: 100%;
-    margin: 0 auto;
   }
 
+  /* --- Carte Mobile --- */
   .comite-executif-table tr {
-    position: relative;
-    width: 100% !important;
-    max-width: 100%;
-    justify-self: center;
-    box-sizing: border-box;
-    height: auto;
-    min-height: 28.5rem;
+    min-height: 0 ;
     margin-bottom: clamp(1.75rem, 5vw, 2rem);
-    grid-template-columns: 30% minmax(0, 1fr);
-    grid-template-rows: 11.5rem 17rem;
-    transition:
-      height 400ms cubic-bezier(0.4, 0, 0.2, 1),
-      min-height 400ms cubic-bezier(0.4, 0, 0.2, 1);
+    grid-template-columns: clamp(7.5rem, 38%, 12rem) minmax(0, 1fr);
+    grid-template-rows: auto 17rem;
+    transition: none;
   }
 
+  /* --- Photo Mobile --- */
   .comite-executif-table tr td:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    grid-row: 1;
+    min-width: 0;
   }
 
-  .comite-executif-table tr td:last-child {
-    padding: 0;
+  .comite-executif-table td img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.75 / 3;
+    margin: 0;
   }
 
+  /* --- Textes Mobile --- */
   .comite-executif-table tr td:last-child .section1 {
-    box-sizing: border-box;
+    grid-column: 2;
+    grid-row: 1;
     min-width: 0;
-    height: 11.5rem;
     min-height: 11.5rem;
-    max-height: 11.5rem;
-    align-items: flex-start;
-    justify-content: flex-start;
-    flex-direction: column;
     gap: 0.25rem;
-    width: 100%;
-    text-align: left;
+    padding: var(--comite-espace-texte-y) var(--comite-espace-texte-x);
   }
 
-  .comite-executif-table tr td:last-child .section2 {
-    box-sizing: border-box;
-    grid-column: 1 / -1;
-    grid-row: 2;
-    display: block;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    text-align: left !important;
-    direction: ltr !important;
-    max-height: none;
-    overflow: visible;
-    transition:
-      height 400ms cubic-bezier(0.4, 0, 0.2, 1),
-      max-height 400ms cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 400ms ease,
-      box-shadow 400ms ease;
+  .comite-executif-table tr td:last-child .section1 h3 {
+    font-size: clamp(1rem, 4.2vw, 1.35rem);
   }
 
   .comite-executif-table tr td:last-child .section1 h3,
   .comite-executif-table tr td:last-child .section1 p,
-  .comite-executif-table tr td:last-child .section2 p {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-    text-align: left !important;
-    direction: ltr !important;
+  .comite-executif-table tr td:last-child .section2 {
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
+  .comite-executif-table tr td:last-child .section2 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: auto;
+    max-height: 17rem;
+    padding: var(--comite-espace-texte-y) var(--comite-espace-texte-x);
+    transition:
+      max-height 500ms cubic-bezier(0.4, 0, 0.2, 1),
+      padding-bottom 450ms cubic-bezier(0.4, 0, 0.2, 1);  
+  }
+
+  .comite-executif-table tr p {
+    margin: 0.6em 0;
+  }
+
+  /* --- États Fermé / Ouvert Mobile --- */
   .comite-executif-table tr.comite-mobile-repliable:not(.est-ouvert) td:last-child .section2 {
-    max-height: 17rem !important;
-    height: 17rem !important;
-    overflow: hidden !important;
+    max-height: 17rem;
   }
 
   .comite-executif-table tr.comite-mobile-repliable:not(.est-ouvert) td:last-child .section2::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 5.25rem;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 1;
     background: linear-gradient(
       to bottom,
       rgba(45, 62, 96, 0),
       var(--couleur-item-fonce) 72%
     );
-    transition: opacity 400ms ease;
     box-shadow: inset 0 -5.25rem 2.5rem -2.5rem rgb(158, 0, 0);
   }
 
-  .comite-membre-toggle {
-    display: none;
-    place-items: center;
-    position: absolute;
-    z-index: 2;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    background: var(--couleur-item-fonce);
-    color: var(--couleur-texte-pale);
-    cursor: pointer;
-  }
-
-  .comite-executif-table tr.comite-mobile-repliable .comite-membre-toggle {
-    display: grid;
-  }
-
-  .comite-membre-toggle__chevron {
-    width: 0.65rem;
-    height: 0.65rem;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: translateY(-0.15rem) rotate(45deg);
-    transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
   .comite-executif-table tr.est-ouvert {
-    height: auto;
     min-height: 0;
-    overflow: hidden;
-    grid-template-rows: 11.5rem minmax(0, auto);
-    transition: height 400ms cubic-bezier(0.4, 0, 0.2, 1);
+    grid-template-rows: auto minmax(0, auto);
   }
 
   .comite-executif-table tr.est-ouvert td:last-child .section2 {
-    height: auto;
-    min-height: max-content;
-    max-height: none;
-    overflow: visible;
-    box-shadow: none;
-  }
-
-  .comite-executif-table tr.est-ouvert td:last-child .section2::after {
-    opacity: 0;
-  }
-
-  .comite-executif-table tr.est-ouvert .comite-membre-toggle__chevron {
-    transform: translateY(0.15rem) rotate(225deg);
+    max-height: 55rem;
+    padding-bottom: 4.5rem;
   }
 }
 
+/* ==========================================================================
+   4. VERSION DESKTOP / TABLETTE (min-width: 769px)
+   ========================================================================== */
+
 @media (min-width: 769px) {
   .comite_executif_section {
-     
+    margin: 5vh auto;
+    padding-inline: clamp(1rem, 2vw, 2rem);
   }
 
   .comite-executif-table {
-    display: block;
-    width: min(88vw, 1200px);
-    margin-inline: auto;
+    max-width: 1200px;
   }
 
   .comite-executif-table tbody {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.5rem, 2vw, 2rem);
+    gap: clamp(1rem, 5vw, 4rem);
     align-items: start;
   }
 
+  /* --- Carte Desktop (Hauteur fixe fermée pour aligner le bas) --- */
   .comite-executif-table tr {
-    width: 100%;
-    position: relative;
-    height: 31.5rem;
-    min-height: 31.5rem;
-    margin-bottom: 0;
+    height: 40rem;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 12.25rem 6.25rem minmax(0, 1fr);
+    grid-template-rows: 20rem auto minmax(0, 1fr);
     align-self: start;
-    overflow: hidden;
-    border-radius: var(--corner-radius) 0 var(--corner-radius) 0;
-    background: var(--degrade-couleur);
-    transition: height 400ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
+   /* --- Photo Desktop --- */
   .comite-executif-table tr td:first-child {
-    grid-column: 1;
-    grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    height: 12.25rem;
-    box-sizing: border-box;
-    padding: var(--comite-espace-image);
+    height: 20rem;
   }
 
   .comite-executif-table td img {
-    display: block;
-    width: 100%;
-    max-width: none;
-    height: 100%;
-    aspect-ratio: auto;
+    width: auto;
+    max-width: 100%;
+    height: clamp(13.5rem, 21.5vw, 16.5rem);
+    aspect-ratio: 3 / 4;
     margin: 0;
-    object-fit: cover;
-    object-position: center 22%;
-    border-radius: var(--corner-radius-interne) 0 var(--corner-radius-interne) 0;
   }
 
+  /* --- Textes Desktop --- */
   .comite-executif-table tr td:last-child .section1 {
     grid-column: 1;
     grid-row: 2;
-    box-sizing: border-box;
     width: 100%;
-    height: 6.25rem;
-    min-height: 6.25rem;
-    max-height: 6.25rem;
-    align-items: flex-start;
-    justify-content: center;
-    flex-direction: column;
     gap: 0.35rem;
-    padding: 0.75rem var(--comite-espace-texte-x) 0.5rem;
+    padding: 0.75rem var(--comite-espace-texte-x);
   }
 
   .comite-executif-table tr td:last-child .section1 h3 {
-    width: 100%;
-    margin: 0;
-    text-align: left;
-    font-family: var(--titre-police);
-    font-size: var(--titre4);
-    font-weight: var(--titre-gras);
-    line-height: 1.12;
+    font-size: clamp(1.05rem, 1.35vw, 1.35rem);
   }
 
   .comite-executif-table tr td:last-child .section1 p {
     width: 100%;
     margin: 0;
-    text-align: left;
     font-family: var(--texte-police);
-    font-size: var(--comite-profession-taille);
+    font-size: var(--description-taille);
     line-height: 1.25;
     color: var(--couleur-texte-pale);
   }
@@ -345,16 +333,12 @@ h1.comite_executif_titre {
   .comite-executif-table tr td:last-child .section2 {
     grid-column: 1;
     grid-row: 3;
-    display: block;
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    max-width: none;
-    margin: 0;
+    height: 100%;
     padding: 0.25rem var(--comite-espace-texte-x) 4.25rem;
     font-family: var(--texte-police);
-    font-size: var(--comite-description-taille);
-    line-height: 1.45;
+    font-size: var(--texte3);
+    line-height: var(--texte2-interligne);
+    transition: max-height 450ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .comite-executif-table tr td:last-child .section2 p {
@@ -365,29 +349,8 @@ h1.comite_executif_titre {
     margin-top: 0.65rem;
   }
 
-  .comite-executif-table tr.comite-mobile-repliable:not(.est-ouvert) td:last-child .section2 {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 12.75rem;
-    max-height: 12.75rem;
-    overflow: hidden;
-  }
-
-  .comite-executif-table tr.comite-mobile-repliable:not(.est-ouvert) td:last-child .section2 p {
-    margin: 0;
-  }
-
+  /* --- États Fermé / Ouvert Desktop --- */
   .comite-executif-table tr.comite-mobile-repliable:not(.est-ouvert) td:last-child .section2::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 5.25rem;
-    pointer-events: none;
-    z-index: 1;
     background: linear-gradient(
       to bottom,
       rgba(158, 0, 0, 0),
@@ -395,58 +358,19 @@ h1.comite_executif_titre {
     );
   }
 
-  .comite-executif-table tr.comite-mobile-repliable.est-ouvert {
+  .comite-executif-table tr.est-ouvert {
     height: auto;
-    min-height: 31.5rem;
   }
 
   .comite-executif-table tr.comite-mobile-repliable.est-ouvert td:last-child .section2 {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    left: auto;
     height: auto;
-    min-height: 0;
     max-height: none;
     overflow: visible;
   }
 
-  .comite-executif-table tr.comite-mobile-repliable.est-ouvert td:last-child .section2::after {
-    display: none;
-  }
-
   .comite-membre-toggle {
-    display: none;
-    place-items: center;
-    position: absolute;
-    z-index: 3;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    border: 1px solid var(--couleur-texte-pale);
-    border-radius: 50%;
-    background: var(--couleur-item-fonce);
-    color: var(--couleur-texte-pale);
-    box-shadow: var(--ombre-position-x) var(--ombre-position-y) var(--ombre-flou) var(--ombre-couleur);
-    cursor: pointer;
-  }
-
-  .comite-executif-table tr.comite-mobile-repliable .comite-membre-toggle {
-    display: grid;
-  }
-
-  .comite-membre-toggle__chevron {
-    width: 0.65rem;
-    height: 0.65rem;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: translateY(-0.15rem) rotate(45deg);
-    transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .comite-executif-table tr.est-ouvert .comite-membre-toggle__chevron {
-    transform: translateY(0.15rem) rotate(225deg);
+    box-shadow: var(--ombre-position-x) var(--ombre-position-y)
+      var(--ombre-flou) var(--ombre-couleur) (--ombre-flou);
   }
 }
+
