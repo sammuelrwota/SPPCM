@@ -10,7 +10,7 @@ $equipe = array(
 		'nom'             => 'Deniz Hamal',
 		'role'            => 'Directeur artistique',
 		'photo'           => 'deniz.jpg',
-		'linkedin'        => 'https://',
+		'linkedin'        => 'https://www.linkedin.com/in/deniz-hamal-657a433b3/',
 		'linkedin_texte'  => 'LinkedIn',
 		'portfolio'       => 'https://www.behance.net/denizzchr',
 		'portfolio_texte' => 'Portfolio',
@@ -19,33 +19,33 @@ $equipe = array(
 		'nom'             => 'Olivier Beauregard',
 		'role'            => 'Chargé de projet',
 		'photo'           => 'olivier.jpg',
-		'linkedin'        => 'https://',
+		'linkedin'        => 'https://www.linkedin.com/in/olivier-beauregard-45817443a/',
 		'linkedin_texte'  => 'LinkedIn',
-		'portfolio'       => 'https://',
+		'portfolio'       => 'https://www.behance.net/olivierbeaureg',
 		'portfolio_texte' => 'Portfolio',
 	),
 	array(
 		'nom'             => 'Ramy Aissiouane',
 		'role'            => 'Multi-tâches',
 		'photo'           => 'ramy.jpg',
-		'linkedin'        => 'https://',
+		'linkedin'        => 'https://www.linkedin.com/in/ramy-aissiouane-388085359/',
 		'linkedin_texte'  => 'LinkedIn',
-		'portfolio'       => 'https://',
+		'portfolio'       => 'https://www.behance.net/ooramy',
 		'portfolio_texte' => 'Portfolio',
 	),
 	array(
 		'nom'             => 'Sammuel Rwota',
 		'role'            => 'Directeur technique',
 		'photo'           => 'samuel.jpg',
-		'linkedin'        => 'https://',
+		'linkedin'        => 'https://www.linkedin.com/in/sammuel-rwota/',
 		'linkedin_texte'  => 'LinkedIn',
-		'portfolio'       => 'https://',
+		'portfolio'       => 'https://www.behance.net/profilsammuel',
 		'portfolio_texte' => 'Portfolio',
 	),
 );
 
 // Un lien s'affiche seulement s'il est rempli (pas juste « https:// »).
-$types_liens = array( 'linkedin', 'portfolio' );
+$types_liens = array('linkedin', 'portfolio');
 ?>
 
 <main id="primary" class="site-main credits">
@@ -63,30 +63,28 @@ $types_liens = array( 'linkedin', 'portfolio' );
 		<h2 id="credits-titre-equipe" class="credits-sous-titre">Qui a fait quoi</h2>
 
 		<ul class="credits-grille">
-			<?php foreach ( $equipe as $membre ) : ?>
+			<?php foreach ($equipe as $membre) : ?>
 				<li class="carte-membre">
 					<img
 						class="carte-membre__photo"
-						src="<?php echo esc_url( $dossier_photos . $membre['photo'] ); ?>"
-						alt="<?php echo esc_attr( 'Photo de ' . $membre['nom'] ); ?>"
+						src="<?php echo esc_url($dossier_photos . $membre['photo']); ?>"
+						alt="<?php echo esc_attr('Photo de ' . $membre['nom']); ?>"
 						width="240"
 						height="240"
-						loading="lazy"
-					>
-					<h3 class="carte-membre__nom"><?php echo esc_html( $membre['nom'] ); ?></h3>
-					<p class="carte-membre__role"><?php echo esc_html( $membre['role'] ); ?></p>
+						loading="lazy">
+					<h3 class="carte-membre__nom"><?php echo esc_html($membre['nom']); ?></h3>
+					<p class="carte-membre__role"><?php echo esc_html($membre['role']); ?></p>
 
 					<div class="carte-membre__liens">
-						<?php foreach ( $types_liens as $type ) : ?>
-							<?php if ( ! empty( $membre[ $type ] ) && 'https://' !== $membre[ $type ] ) : ?>
+						<?php foreach ($types_liens as $type) : ?>
+							<?php if (! empty($membre[$type]) && 'https://' !== $membre[$type]) : ?>
 								<a
 									class="carte-membre__lien"
-									href="<?php echo esc_url( $membre[ $type ] ); ?>"
+									href="<?php echo esc_url($membre[$type]); ?>"
 									target="_blank"
-									rel="noopener"
-								>
-									<?php echo esc_html( $membre[ $type . '_texte' ] ); ?>
-									<span class="screen-reader-text"><?php echo esc_html( 'de ' . $membre['nom'] . ' (nouvel onglet)' ); ?></span>
+									rel="noopener">
+									<?php echo esc_html($membre[$type . '_texte']); ?>
+									<span class="screen-reader-text"><?php echo esc_html('de ' . $membre['nom'] . ' (nouvel onglet)'); ?></span>
 								</a>
 							<?php endif; ?>
 						<?php endforeach; ?>
