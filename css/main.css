@@ -2790,4 +2790,24 @@ h1.comite_executif_titre {
   .comite-executif-table tr.est-ouvert .comite-membre-toggle__chevron {
     transform: translateY(0.15rem) rotate(225deg);
   }
+}
+.error-404 {
+  margin-left: var(--marge-mobile);
+  margin-right: var(--marge-mobile);
+}
+.error-404 .error-404_options a {
+  margin-bottom: var(--marge-mobile);
+}
+
+@media (min-width: 768px) {
+  .error-404 {
+    margin-left: var(--marge-tablette);
+    margin-right: var(--marge-tablette);
+  }
+}
+@media (min-width: 1024px) {
+  .error-404 {
+    margin-left: var(--marge-desktop);
+    margin-right: var(--marge-desktop);
+  }
 }/*# sourceMappingURL=main.css.map */
