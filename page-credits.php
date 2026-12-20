@@ -36,7 +36,7 @@ $equipe = array(
 	array(
 		'nom'             => 'Sammuel Rwota',
 		'role'            => 'Directeur technique',
-		'photo'           => 'samuel.jpg',
+		'photo'           => 'sammuel.jpg',
 		'linkedin'        => 'https://www.linkedin.com/in/sammuel-rwota/',
 		'linkedin_texte'  => 'LinkedIn',
 		'portfolio'       => 'https://www.behance.net/profilsammuel',
