@@ -28,7 +28,7 @@
 :root {
   --couleur-de-fond: rgba(234, 235, 235, 1);
   --couleur-item-pale: rgba(255, 60, 46, 1);
-  --couleur-item-fonce: rgba(158, 0, 0, 1);
+  --couleur-item-fonce: rgb(158, 0, 0);
   --couleur-neutre-foncee:rgba(64, 64, 64, 1);
   --couleur-neutre-moyenne: rgba(128, 128, 128, 1);
   --couleur-neutre-pale: rgb(217, 213, 213);
@@ -58,8 +58,8 @@
   --titre-police: "Raleway", sans-serif;
   --titre-black: 800;
   --titre-gras: 700;
-  --titre1: clamp(28px, 2.4vw, 40px);
-  --titre2: clamp(24px, 2vw, 30px);
+  --titre1: clamp(32px, 2.8vw, 44px);
+  --titre2: clamp(28px, 2.6vw, 36px);
   --titre3: clamp(20px, 1.7vw, 26px);
   --titre3-2: clamp(13px, 1.5vw, 24px);
   --titre4: clamp(13px, 1.35vw, 21px);
@@ -229,6 +229,10 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--couleur-neutre-pale);
 }
 .site-header .bouton-menu {
   display: flex;
@@ -402,6 +406,10 @@ body {
   max-width: 2.25rem;
   z-index: 75;
   position: relative;
+  transition: all 100ms;
+}
+.site-header .recherche-entete .bouton-recherche:hover img {
+  filter: brightness(0) saturate(100%) invert(8%) sepia(93%) saturate(4424%) hue-rotate(14deg) brightness(115%) contrast(126%);
 }
 .site-header .recherche-entete input {
   flex: 1;
@@ -3309,5 +3317,23 @@ h1.comite_executif_titre {
     transition: none !important;
   }
 }
+.error-404 {
+  margin-left: var(--marge-mobile);
+  margin-right: var(--marge-mobile);
+}
+.error-404 .error-404_options a {
+  margin-bottom: var(--marge-mobile);
+}
 
-/*# sourceMappingURL=main.css.map */
+@media (min-width: 768px) {
+  .error-404 {
+    margin-left: var(--marge-tablette);
+    margin-right: var(--marge-tablette);
+  }
+}
+@media (min-width: 1024px) {
+  .error-404 {
+    margin-left: var(--marge-desktop);
+    margin-right: var(--marge-desktop);
+  }
+}/*# sourceMappingURL=main.css.map */

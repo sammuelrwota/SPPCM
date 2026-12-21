@@ -5,7 +5,7 @@
 :root {
   --couleur-de-fond: rgba(234, 235, 235, 1);
   --couleur-item-pale: rgba(255, 60, 46, 1);
-  --couleur-item-fonce: rgba(158, 0, 0, 1);
+  --couleur-item-fonce: rgb(158, 0, 0);
   --couleur-neutre-foncee:rgba(64, 64, 64, 1);
   --couleur-neutre-moyenne: rgba(128, 128, 128, 1);
   --couleur-neutre-pale: rgb(217, 213, 213);
@@ -35,8 +35,8 @@
   --titre-police: "Raleway", sans-serif;
   --titre-black: 800;
   --titre-gras: 700;
-  --titre1: clamp(28px, 2.4vw, 40px); 
-  --titre2: clamp(24px, 2vw, 30px);
+  --titre1: clamp(32px, 2.8vw, 44px); 
+  --titre2: clamp(28px, 2.6vw, 36px);
   --titre3: clamp(20px, 1.7vw, 26px);
   --titre3-2: clamp(13px, 1.5vw, 24px);
   --titre4: clamp(13px, 1.35vw, 21px);

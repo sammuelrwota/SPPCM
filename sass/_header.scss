@@ -23,6 +23,10 @@ body{
   align-items: center;
   justify-content: space-between;
   padding: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--couleur-neutre-pale);
 
   .bouton-menu {
     display: flex;
@@ -216,13 +220,21 @@ body{
       border: none;
       cursor: pointer;
       padding: 0;
-
+  
       img {
         display: block;
         width: 10vw;
         max-width: 2.25rem;
         z-index: 75;
         position: relative;
+        transition: all 100ms;
+
+      }
+    }
+
+    .bouton-recherche:hover{
+      img{
+        filter: brightness(0) saturate(100%) invert(8%) sepia(93%) saturate(4424%) hue-rotate(14deg) brightness(115%) contrast(126%);
       }
     }
 
