@@ -1,3 +1,4 @@
+
 @use './settings/colors' as *;
 @use './settings/variables' as *;
 
@@ -9,7 +10,6 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 30px;
 
     h1 {
         font-size: 1.8rem;
@@ -24,223 +24,109 @@
 
         display: flex;
         flex-direction: column;
-        gap: 20px;
-       
+        margin: 0 !important;
+
         ul {
-            display: flex; 
+            display: flex;
             flex-direction: column;
-            justify-content: center;
-            gap:25px;
+            gap: 25px;
 
             list-style: none;
             padding: 0;
             margin: 0;
 
-            span,
             li {
-                
-                font-family: var(  --titre-police) !important;
-            
+                font-family: var(--titre-police) !important;
+
                 h3 {
-                    border-bottom: 2px solid rgba(41, 41, 41, 0.175);
-                    
+                    border-bottom: 1px solid #cccccc;
+                    padding-bottom: 8px;
                 }
-               
+
                 a {
-                    display: block;
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+
+                    width: 100%;
+                    box-sizing: border-box;
+
                     padding: 18px 24px;
+
                     background-color: #f7f7f7;
-                    border: 1px solid rgba(0, 0, 0, 0.5);
                     border-top-left-radius: 8px;
                     border-bottom-right-radius: 8px;
-                    -webkit-box-shadow: 0px 3px 6px 3px rgba(0,0,0,0.24); 
-                    box-shadow: 0px 3px 6px 3px rgba(0,0,0,0.24);
+
+                    box-shadow: 0px 3px 6px 3px rgba(0, 0, 0, 0.24);
+
                     color: #222;
                     text-decoration: none;
-                    border: 0;
-                    transition: background-color 0.2s ease;
                     font-weight: 600;
 
+                    transition:
+                        background-color 0.25s ease,
+                        box-shadow 0.25s ease;
+
+
                     img {
-                        transform: translateX(-10px) translateY(4px); 
+                        width: 20px;
+                        height: 20px;
+                        object-fit: contain;
+                        flex-shrink: 0;
+                        margin: 0;
+                        transform: none;
                     }
-                   &::after {
+
+                    &::after {
                         content: "";
-                        display: inline-block;
+                        display: block;
+
+                        width: 19px;
+                        height: 19px;
+
+                        flex-shrink: 0;
+                        margin-left: auto;
+
                         background-image: url('../images/newtab.png');
                         background-size: contain;
                         background-repeat: no-repeat;
                         background-position: center;
-                        width: 19px;
-                        height: 19px;
-                        transform: translateX(570px) translateY(4px) !important;
-                        // vertical-align: middle;
-
                     }
-                
+
                     &:hover {
                         background-color: #eeeeee;
+                        box-shadow: 0px 4px 9px 3px rgba(0, 0, 0, 0.18);
                     }
 
                     &:focus-visible {
                         outline: 2px solid #222;
                         outline-offset: 3px;
                     }
-                   
                 }
-               
             }
         }
     }
 }
-@media screen and (max-width: 950px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(550px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 930px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(530px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 910px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(515px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 900px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(505px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 880px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(480px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 860px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(450px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 830px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(420px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 800px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(400px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 768px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(380px) translateY(4px) !important;
-                  width: 18px;
-               height: 18px;
-    } 
-}
-@media screen and (max-width: 750px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(340px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 720px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(320px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 705px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(300px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 685px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(270px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 650px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(240px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 625px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(220px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 605px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(200px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 576px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(180px) translateY(4px) !important;
-            width: 17px;
-               height: 17px;
-    } 
-}
-@media screen and (max-width: 560px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(160px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 530px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(130px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 515px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(100px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 480px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(80px) translateY(4px) !important;
-    } 
-}
-@media screen and (max-width: 465px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(55px) translateY(4px) !important;
-               width: 15px;
-               height: 15px;
-    } 
-}
-@media screen and (max-width: 440px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(47px) translateY(4px) !important;
-             
-    } 
-}
-@media screen and (max-width: 415px) { 
-.convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after
-     {
-            transform: translateX(35px) translateY(4px) !important;
-    } 
+
+@media screen and (max-width: 576px) {
+    .convention_collective {
+        padding: 30px 16px;
+
+        .convention-collective_section {
+            ul li a {
+                padding: 16px 18px;
+                font-size: 14px;
+
+                &::after {
+                    width: 17px;
+                    height: 17px;
+                }
+
+                img {
+                    width: 18px;
+                    height: 18px;
+                }
+            }
+        }
+    }
 }

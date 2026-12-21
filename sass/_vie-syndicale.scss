@@ -1,34 +1,375 @@
+
 @use "./settings/colors" as *;
 @use "./settings/variables" as *;
 
-.page-vie-syndicale{
-  margin: 0 var(--marge-mobile);
+.page-vie-syndicale {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 80px 40px 60px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+     h1 {
+        font-size: 1.8rem;
+        text-align: left;
+        font-weight: bold;
+        color: black;
+        margin-bottom: 4rem;
+    }
+}
+   
+
+.vie_syndicale_grille {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+.vie_syndicale_carte {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    margin: 0;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #eae5e3;
+    border-radius: 22px 4px 22px 4px;
+    overflow: hidden;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+
+    transition:
+        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.7s ease;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 55px;
+        height: 4px;
+        background: #9e0000;
+        transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover {
+        transform: translateY(-7px);
+        border-color: rgba(158, 0, 0, 0.22);
+
+        box-shadow:
+            0 8px 18px rgba(158, 0, 0, 0.07),
+            0 20px 45px rgba(158, 0, 0, 0.12);
+
+        &::before {
+            width: 100%;
+        }
+    }
+}
+.vie_syndicale_icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+    background: #f7eeee;
+    border-radius: 15px 4px 15px 4px;
+    flex-shrink: 0;
+
+    img {
+        display: block;
+        width: 25px;
+        height: 25px;
+        object-fit: contain;
+
+        filter: invert(10%) sepia(100%) saturate(6000%)
+            hue-rotate(350deg) brightness(60%) contrast(110%);
+    }
+}
+.comite-vie {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px;
+    margin: 0;
+
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #eae5e3;
+    border-radius: 22px 4px 22px 4px;
+    overflow: hidden;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+
+  transition:
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.7s ease,
+      background-color 0.7s ease;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 55px;
+        height: 4px;
+        background: #9e0000;
+
+        transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover {
+        transform: translateY(-7px);
+        background: #fff;
+        border-color: rgba(158, 0, 0, 0.22);
+
+        box-shadow:
+            0 8px 18px rgba(158, 0, 0, 0.07),
+            0 20px 45px rgba(158, 0, 0, 0.12);
+
+        &::before {
+            width: 100%;
+        }
+    }
+
+    &_entete {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 22px;
+    }
+
+    &_icone {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 52px;
+        height: 52px;
+        background: #f7eeee;
+        border-radius: 15px 4px 15px 4px;
+
+        img {
+            width: 25px;
+            height: 25px;
+            object-fit: contain;
+            filter: invert(10%) sepia(100%) saturate(6000%)
+                hue-rotate(350deg) brightness(60%) contrast(110%);
+        }
+    }
+
+    &_numero {
+        color: #b8b3af;
+        font-family: var(--titre-police);
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    h2 {
+        font-family: var(--titre-police);
+        font-size: 1.55rem;
+        line-height: 1.3;
+        font-weight: 700;
+        color: #252525;
+
+        margin: 0 0 22px;
+        padding: 0;
+        background: none;
+        border-radius: 0;
+        display: block;
+        cursor: default;
+
+        &::after {
+            display: none;
+        }
+    }
+
+    &_responsable {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 16px 18px;
+        margin-bottom: 25px;
+
+        background: #faf8f7;
+        border-left: 3px solid #9e0000;
+        border-radius: 0 10px 10px 0;
+
+        span {
+            font-family: var(--titre-police);
+            font-size: 0.8rem !important;
+            font-weight: 600;
+            color: #777;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        strong {
+            font-family: var(--titre-police);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #252525;
+            margin-bottom: 5px;
+        }
+
+        a {
+            display: inline-block;
+            width: auto;
+            min-height: auto;
+            padding: 0;
+            margin: 0;
+
+            border: none;
+            border-radius: 0;
+            background: none;
+
+            color: #9e0000;
+            font-family: var(--texte-police);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+
+            overflow-wrap: anywhere;
+            transition: color 0.3s ease;
+
+            &:hover {
+                color: #620000;
+                background: none;
+                text-decoration: underline;
+            }
+        }
+    }
+
+    &_description {
+        h3 {
+            font-family: var(--titre-police);
+            font-size: 1rem;
+            font-weight: 700;
+            color: #333;
+
+            margin: 0 0 15px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #dedbd7;
+        }
+
+        ul {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+
+            list-style: none;
+            padding: 0;
+            margin: 0;
+
+            li {
+                position: relative;
+                padding-left: 20px;
+
+                font-family: var(--texte-police);
+                font-size: 0.98rem;
+                line-height: 1.65;
+                font-weight: 400;
+                color: #484848;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    top: 10px;
+                    left: 0;
+
+                    width: 7px;
+                    height: 7px;
+                    background: #9e0000;
+                    border-radius: 50%;
+                }
+            }
+        }
+    }
 }
 
-.comite-vie{
-  margin-bottom: 4rem;
-  a{
-    font-family: var(--texte-police);
-    font-weight: var(--texte-regulier);
-    color: var(--couleur-texte-fonce);
-    text-decoration: underline;
-}
+@media screen and (max-width: 900px) {
+    .page-vie-syndicale {
+        padding: 65px 30px 50px;
+    }
+
+    .vie_syndicale_grille {
+        gap: 20px;
+    }
+
+    .comite-vie {
+        padding: 24px;
+
+        h2 {
+            font-size: 1.4rem;
+        }
+    }
 }
 
-.comite-description::before{
-    content: "➤";
+@media screen and (max-width: 650px) {
+    .page-vie-syndicale {
+        padding: 50px 20px 40px;
+    }
+
+    .vie_syndicale_entete {
+        margin-bottom: 30px;
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        p {
+            font-size: 1rem;
+        }
+    }
+
+    .vie_syndicale_grille {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .comite-vie {
+        padding: 24px 20px;
+
+        &_icone {
+            width: 46px;
+            height: 46px;
+
+            img {
+                width: 23px;
+                height: 23px;
+            }
+        }
+
+        h2 {
+            font-size: 1.4rem;
+        }
+
+        &_description ul li {
+            font-size: 0.95rem;
+        }
+    }
 }
 
-/* TABLETTE */
-@media (min-width: 768px) {
-  .page-vie-syndicale{
-    margin: 0 var(--marge-tablette);
-  }
-}
+@media (prefers-reduced-motion: reduce) {
+    .comite-vie,
+    .comite-vie::before,
+    .comite-vie_responsable a {
+        transition: none;
+    }
 
-/* LAPTOP */
-@media (min-width: 1024px) {
-  .page-vie-syndicale{
-    margin: 0 var(--marge-desktop);
-  }
+    .comite-vie:hover {
+        transform: none;
+    }
 }

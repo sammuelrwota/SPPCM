@@ -8,6 +8,29 @@
     align-items: center;
     padding: 80px 40px 0;
     box-sizing: border-box;
+    p[role="presentation"] {
+        position: relative;
+        padding-bottom: 8px;
+
+        &::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 90%; 
+            border-bottom: 1px solid #CCCCCC;
+        }
+        @media screen and (max-width: 992px) {
+             &::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%; 
+            border-bottom: 1px solid #CCCCCC;
+        }
+        }
+    }
     &_bloc1 {
         display: flex;
         justify-content: flex-start;
@@ -16,7 +39,7 @@
        width: 55%;
         display: flex;
         flex-direction: column;
-        @media screen and (max-width: 768px) {
+        @media screen and (max-width: 992px) {
             width: 80%;
         }
         table {
@@ -149,11 +172,14 @@
         opacity 0.4s ease;
     
     &.ouvert {
-        max-height: 1700px;
+              max-height: fit-content;
         opacity: 1;
-        @media screen and (max-width: 768px) {
-            max-height: 1800px !important;
-        }
+        // @media screen and (max-width: 768px) {
+        //     max-height: 1800px !important;
+        // }
+        //   @media screen and (max-width: 700px) {
+        //     max-height: 2000px !important;
+        // }
         
     }
 }
@@ -164,7 +190,7 @@
     width: 100%;
     margin-bottom: 25px;
 
-    // Bouton principal
+
     &_titre {
     display: grid;
     grid-template-columns: 60px 1fr 55px;
@@ -192,7 +218,7 @@
         background-color 0.3s ease,
         transform 0.3s ease;
 
-    img {
+    .img-annees{
         display: block;
         width: 23px;
         height: 23px;
@@ -221,7 +247,6 @@
         height: 27px;
     }
 
-    // Lorsque le menu est ouvert
     &.actif {
         border-radius: 22px 0 0 0;
 
@@ -262,7 +287,6 @@
 
     z-index: 20;
 
-    // État fermé
     max-height: 0;
     opacity: 0;
     overflow: hidden;
@@ -278,7 +302,6 @@
         transform 0.4s ease,
         visibility 0.4s;
 
-    // État ouvert
     &.ouvert {
         max-height: 300px;
         opacity: 1;
@@ -385,7 +408,7 @@
     }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 992px) {
 
     .avantages_sociaux {
         width: 100%;
@@ -428,7 +451,7 @@
 @media screen and (max-width: 576px) {
 
     .avantages_contenu.ouvert{
-        max-height: 1900px !important;
+       max-height: fit-content;
     }
 
       .avantages_annees_titre {
@@ -450,5 +473,14 @@
     .avantages_annees_menu,
     .avantages_annees_titre img {
         transition: none;
+    }
+}
+
+.avantages_sociaux {
+    .avantages_icone {
+        filter: brightness(0) saturate(100%)
+                invert(10%) sepia(100%)
+                saturate(7000%) hue-rotate(350deg)
+                brightness(60%) contrast(110%);
     }
 }
