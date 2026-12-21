@@ -182,7 +182,7 @@ add_filter( 'body_class', function ( $classes ) {
 	return $classes;
 } );
 
-// 6. redirect le lien de category/actualites/ vers /actualites/
+// 6. redirecte le lien de category/actualites/ vers /actualites/
 add_action( 'template_redirect', function () {
 	if ( is_category( 196 ) ) {
 		wp_redirect( home_url( '/actualites/' ), 301 );
