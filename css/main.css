@@ -1788,16 +1788,18 @@ section {
 .avantages_sociaux h2 {
   font-size: 1.7rem;
   font-weight: bold;
-  padding: 15px 0;
-  border-bottom: 2px solid rgba(41, 41, 41, 0.175);
+  padding: 15px 0 15px 15px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
+  color: #ffffff;
+  background: #b00000;
+  border-radius: 1.5rem 0.25rem 0.25rem 0.25rem;
 }
 .avantages_sociaux h2::after {
   content: "";
-  background-image: url("../images/icone-avantages.png");
+  background-image: url("../images/avantages-sociaux-icone.png");
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -1882,69 +1884,122 @@ section {
   transition: max-height 0.5s ease, opacity 0.4s ease;
 }
 .avantages_contenu.ouvert {
-  max-height: 1000px;
+  max-height: 1700px;
   opacity: 1;
 }
 @media screen and (max-width: 768px) {
   .avantages_contenu.ouvert {
-    max-height: 1700px !important;
+    max-height: 1800px !important;
   }
 }
 
 .avantages_annees {
   position: relative;
   width: 100%;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
 }
 .avantages_annees_titre {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 60px 1fr 55px;
   align-items: center;
   width: 100%;
-  padding: 12px 15px;
-  background: white;
-  border: 1px solid black;
-  border-radius: 12px;
+  min-height: 55px;
+  padding: 0;
+  background: #9e0000;
+  color: white;
+  border: none;
+  border-radius: 22px 0 22px 0;
   font-family: var(--titre-police);
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   cursor: pointer;
+  box-shadow: 0 4px 7px rgba(0, 0, 0, 0.25);
+  transition: border-radius 0.4s ease, box-shadow 0.4s ease, background-color 0.3s ease, transform 0.3s ease;
 }
 .avantages_annees_titre img {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 23px;
+  height: 23px;
   object-fit: contain;
-  transition: transform 0.3s ease;
+  justify-self: center;
+  transition: transform 0.4s ease;
 }
-.avantages_annees_titre.actif img {
+.avantages_annees_titre img:first-child {
+  width: 25px;
+  height: 25px;
+}
+.avantages_annees_titre span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+.avantages_annees_titre img:last-child {
+  width: 27px;
+  height: 27px;
+}
+.avantages_annees_titre.actif {
+  border-radius: 22px 0 0 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+.avantages_annees_titre.actif img:first-child {
   transform: rotate(180deg);
 }
+.avantages_annees_titre:active {
+  transform: scale(0.99);
+}
 .avantages_annees_menu {
-  display: none;
+  display: block;
   position: absolute;
   top: 100%;
   left: 0;
   width: 100%;
-  padding: 5px 0;
-  margin: 5px 0 0;
+  box-sizing: border-box;
+  padding: 5px 15px;
+  margin: 0;
   list-style: none;
   background: white;
-  border: 1px solid black;
-  border-radius: 12px;
+  border: none;
+  border-radius: 0 0 20px 0;
+  box-shadow: 0 5px 9px rgba(0, 0, 0, 0.25);
   z-index: 20;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: max-height 0.4s ease, opacity 0.3s ease, transform 0.4s ease, visibility 0.4s;
 }
 .avantages_annees_menu.ouvert {
-  display: block;
+  max-height: 300px;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.avantages_annees_menu li {
+  margin: 0;
+  padding: 0;
+}
+.avantages_annees_menu li + li {
+  border-top: 1px solid #c9c9c9;
 }
 .avantages_annees_menu li button {
+  display: flex;
+  align-items: center;
   width: 100%;
+  min-height: 60px;
   padding: 12px 15px;
   background: transparent;
   border: none;
   text-align: left;
   font-family: var(--titre-police);
-  font-size: 1rem;
+  font-size: 1.4rem;
+  font-weight: 400;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 .avantages_annees_menu li button:hover {
   background-color: rgba(0, 0, 0, 0.05);
@@ -2024,6 +2079,33 @@ section {
   .avantages_annees,
   .avantages_documents {
     width: 100%;
+  }
+}
+.avantages_annees > p {
+  margin: 0;
+  padding: 0;
+}
+
+@media screen and (max-width: 576px) {
+  .avantages_contenu.ouvert {
+    max-height: 1900px !important;
+  }
+  .avantages_annees_titre {
+    grid-template-columns: 55px 1fr 50px;
+    min-height: 55px;
+  }
+  .avantages_annees_titre span {
+    font-size: 1.1rem;
+  }
+  .avantages_annees_menu li button {
+    font-size: 1.2rem;
+    min-height: 55px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avantages_annees_menu,
+  .avantages_annees_titre img {
+    transition: none;
   }
 }
 /**

@@ -120,12 +120,12 @@ export class Avantages {
                 const selection = documents[annee];
                 if (!selection) return;
 
-            const image = bouton.querySelector("img");
-            bouton.textContent = annee.replace("-", " - ");
+            const texteAnnee = bouton.querySelector("span");
 
-            if (image) {
-                bouton.appendChild(image);
-        }
+            if (texteAnnee) {
+                texteAnnee.textContent = annee.replace("-", " - ");
+            }
+        
 
                 Object.keys(selection).forEach((type) => {
 
