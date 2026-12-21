@@ -61,7 +61,7 @@ get_header();
 
                    <div class="comite-vie_icone">
 
-                    <?php if ($icone === 'feministe') : ?>
+                    <?php if ($icone === 'female') : ?>
 
                         <img
                             src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/female.png'); ?>"

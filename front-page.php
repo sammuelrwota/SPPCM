@@ -159,7 +159,7 @@ $images   = get_stylesheet_directory_uri() . '/images/';
                 if (stripos($nom_comite, 'intelligence artificielle') !== false) {
                     $icone = 'brain-circuit';
                 } elseif (stripos($nom_comite, 'féministe') !== false) {
-                    $icone = 'andrsrxn_hand-fist';
+                    $icone = 'female';
                 } elseif (stripos($nom_comite, 'consultation') !== false) {
                     $icone = 'clipboard-list';
                 } elseif (stripos($nom_comite, 'mobilisation') !== false) {
@@ -176,11 +176,24 @@ $images   = get_stylesheet_directory_uri() . '/images/';
                     <div class="comite-vie_entete">
 
                         <div class="comite-vie_icone">
-                            <img
-                                src="<?php echo esc_url('https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/' . $icone . '.svg'); ?>"
-                                alt=""
-                                loading="lazy"
-                            >
+                          
+                    <?php if ($icone === 'female') : ?>
+
+                        <img
+                            src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/female.png'); ?>"
+                            alt=""
+                            loading="lazy"
+                        >
+
+                    <?php else : ?>
+
+                        <img
+                            src="<?php echo esc_url('https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/' . $icone . '.svg'); ?>"
+                            alt=""
+                            loading="lazy"
+                        >
+
+                    <?php endif; ?>
                         </div>
 
                         <span class="comite-vie_numero">
