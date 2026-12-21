@@ -220,7 +220,7 @@ get_footer();
     let imageAccueil = document.querySelector(".image-front");
     let compteurImage = 0;
 
-    setInterval(changerImagesAccueil, 3000);
+    setInterval(changerImagesAccueil, 10000);
 
     function changerImagesAccueil() {
         if (compteurImage == 0) {
