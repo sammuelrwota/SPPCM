@@ -27,7 +27,7 @@
 /*------------Styles des couleurs utilisées dans la page------------------*/
 :root {
   --couleur-de-fond: rgba(234, 235, 235, 1);
-  --couleur-item-pale: rgba(255, 60, 46, 1);
+  --couleur-item-pale: rgb(255, 60, 46);
   --couleur-item-fonce: rgb(158, 0, 0);
   --couleur-neutre-foncee:rgba(64, 64, 64, 1);
   --couleur-neutre-moyenne: rgba(128, 128, 128, 1);
@@ -224,7 +224,6 @@ body {
 }
 
 .site-header {
-  background-color: var(--couleur-neutre-pale);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -549,10 +548,6 @@ body.recherche-ouverte {
 }
 
 @media (min-width: 1024px) {
-  .site-header {
-    padding: 2vw 0.75vw 3vw 0.75vw;
-    background-color: var(--couleur-de-fond);
-  }
   .site-header .entete {
     grid-template-columns: auto minmax(0, 1fr) auto;
     gap: clamp(1.25rem, 2vw, 2.25rem);
@@ -1285,6 +1280,7 @@ p {
 
 .image-front {
   width: 100%;
+  height: 50vh;
   border-radius: 40px 0 40px 0;
   margin: 20px auto;
 }
@@ -1303,6 +1299,10 @@ a {
 .infolettre-single {
   margin: 20px 0px;
   color: var(--couleur-neutre-foncee);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
 }
 .infolettre-single .infos-infolettre h3 {
   margin: 0 0 5px 0;
@@ -1310,11 +1310,14 @@ a {
 .infolettre-single .infos-infolettre h3 a {
   color: var(--couleur-item-pale);
 }
-.infolettre-single .infos-infolettre h3 a:hover {
-  color: var(--couleur-item-fonce);
-}
 .infolettre-single .infos-infolettre p {
   margin: 0;
+}
+.infolettre-single:hover .infos-infolettre h3 a, .infolettre-single:focus-within .infos-infolettre h3 a {
+  color: var(--couleur-item-fonce);
+}
+.infolettre-single:hover img, .infolettre-single:focus-within img {
+  filter: brightness(61%);
 }
 .infolettre-single {
   border-bottom: var(--couleur-neutre-pale) 2px solid;
@@ -2999,6 +3002,26 @@ h1.comite_executif_titre {
     box-shadow: var(--ombre-position-x) var(--ombre-position-y) var(--ombre-flou) var(--ombre-couleur) --ombre-flou;
   }
 }
+.error-404 {
+  margin-left: var(--marge-mobile);
+  margin-right: var(--marge-mobile);
+}
+.error-404 .error-404_options a {
+  margin-bottom: var(--marge-mobile);
+}
+
+@media (min-width: 768px) {
+  .error-404 {
+    margin-left: var(--marge-tablette);
+    margin-right: var(--marge-tablette);
+  }
+}
+@media (min-width: 1024px) {
+  .error-404 {
+    margin-left: var(--marge-desktop);
+    margin-right: var(--marge-desktop);
+  }
+}
 /**
  * main.scss — Point d'entrée principal de la compilation Sass.
  *
@@ -3315,25 +3338,5 @@ h1.comite_executif_titre {
   .page-regie-interne *::after {
     animation: none !important;
     transition: none !important;
-  }
-}
-.error-404 {
-  margin-left: var(--marge-mobile);
-  margin-right: var(--marge-mobile);
-}
-.error-404 .error-404_options a {
-  margin-bottom: var(--marge-mobile);
-}
-
-@media (min-width: 768px) {
-  .error-404 {
-    margin-left: var(--marge-tablette);
-    margin-right: var(--marge-tablette);
-  }
-}
-@media (min-width: 1024px) {
-  .error-404 {
-    margin-left: var(--marge-desktop);
-    margin-right: var(--marge-desktop);
   }
 }/*# sourceMappingURL=main.css.map */

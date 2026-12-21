@@ -66,6 +66,7 @@ p{
 
 .image-front{
   width: 100%;
+  height: 50vh;
   border-radius: 40px 0 40px 0;
   margin: 20px auto;
 }
@@ -84,29 +85,31 @@ a{
 .infolettre-single{
     margin: 20px 0px;
     color: var(--couleur-neutre-foncee);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
   .infos-infolettre{
     h3{
       margin: 0 0 5px 0;
-      
       a{
-        color: var(--couleur-item-pale); 
+        color: var(--couleur-item-pale);
       }
-      a:hover{
-        color: var(--couleur-item-fonce);
-      }
-
-    // ::after{
-    //   position: relative;
-    //   content: url(../images/arrow-up-right-red.png);
-    //   top: 10px;
-    // }
-    //   a:hover ~ ::after{
-    //     filter: brightness(62%);
-    //   }
     }
 
     p{
       margin: 0;
+    }
+  }
+
+  &:hover,
+  &:focus-within{
+    .infos-infolettre h3 a{
+      color: var(--couleur-item-fonce);
+    }
+
+    img{
+      filter: brightness(61%);
     }
   }
 
