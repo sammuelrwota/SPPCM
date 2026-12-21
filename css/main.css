@@ -207,8 +207,12 @@ body, textarea {
  * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
  * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
  */
+* {
+  box-sizing: border-box;
+ }
 body {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 .entete {
@@ -1504,6 +1508,10 @@ section {
     width: 25vw;
   }
 }
+.comite-single.ombre {
+  width: fit-content;
+}
+
 .hidden {
   display: none !important;
 }
@@ -2324,6 +2332,7 @@ section {
 }
 .comite-vie:hover::before {
   width: 100%;
+  transition: width 0.5s ease-out;
 }
 .comite-vie_entete {
   display: flex;
@@ -2999,6 +3008,26 @@ h1.comite_executif_titre {
     box-shadow: var(--ombre-position-x) var(--ombre-position-y) var(--ombre-flou) var(--ombre-couleur) --ombre-flou;
   }
 }
+.error-404 {
+  margin-left: var(--marge-mobile);
+  margin-right: var(--marge-mobile);
+}
+.error-404 .error-404_options a {
+  margin-bottom: var(--marge-mobile);
+}
+
+@media (min-width: 768px) {
+  .error-404 {
+    margin-left: var(--marge-tablette);
+    margin-right: var(--marge-tablette);
+  }
+}
+@media (min-width: 1024px) {
+  .error-404 {
+    margin-left: var(--marge-desktop);
+    margin-right: var(--marge-desktop);
+  }
+}
 /**
  * main.scss — Point d'entrée principal de la compilation Sass.
  *
@@ -3317,23 +3346,5 @@ h1.comite_executif_titre {
     transition: none !important;
   }
 }
-.error-404 {
-  margin-left: var(--marge-mobile);
-  margin-right: var(--marge-mobile);
-}
-.error-404 .error-404_options a {
-  margin-bottom: var(--marge-mobile);
-}
 
-@media (min-width: 768px) {
-  .error-404 {
-    margin-left: var(--marge-tablette);
-    margin-right: var(--marge-tablette);
-  }
-}
-@media (min-width: 1024px) {
-  .error-404 {
-    margin-left: var(--marge-desktop);
-    margin-right: var(--marge-desktop);
-  }
-}/*# sourceMappingURL=main.css.map */
+/*# sourceMappingURL=main.css.map */

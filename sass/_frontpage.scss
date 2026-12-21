@@ -316,6 +316,11 @@ section{
   width: 25vw;
 }
 }
+.comite-single {
+  &.ombre {
+    width: fit-content;
+  }
+}
 
 .hidden{
   display: none !important;
