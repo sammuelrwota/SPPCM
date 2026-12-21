@@ -12,7 +12,7 @@ $images   = get_stylesheet_directory_uri() . '/images/';
     </div>
     <div class="banniere">
         <!-- IMAGE EN VEDETTE -->
-        <img class="image-front ombre" src="<?php echo esc_url($images . 'image_accueil.jpg'); ?>" alt="">
+        <img class="image-front ombre" src="<?php echo esc_url($images . 'image-accueil.jpg'); ?>" alt="">
 
         <div class="infos-syndicat ombre">
             <div class="titre-desktop">
@@ -188,7 +188,7 @@ $images   = get_stylesheet_directory_uri() . '/images/';
                 ?>
                     <article class="comite-single ombre">
                         <?php if ($nom_comite !== '') : ?>
-                            <h4><?php echo esc_html($nom_comite); ?></h4>
+                            <h3><?php echo esc_html($nom_comite); ?></h4>
                         <?php endif; ?>
 
                         <?php if ($responsable_comite !== '') : ?>

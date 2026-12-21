@@ -28,7 +28,7 @@
 :root {
   --couleur-de-fond: rgba(234, 235, 235, 1);
   --couleur-item-pale: rgba(255, 60, 46, 1);
-  --couleur-item-fonce: rgba(158, 0, 0, 1);
+  --couleur-item-fonce: rgb(158, 0, 0);
   --couleur-neutre-foncee:rgba(64, 64, 64, 1);
   --couleur-neutre-moyenne: rgba(128, 128, 128, 1);
   --couleur-neutre-pale: rgb(217, 213, 213);
@@ -58,8 +58,8 @@
   --titre-police: "Raleway", sans-serif;
   --titre-black: 800;
   --titre-gras: 700;
-  --titre1: clamp(28px, 2.4vw, 40px);
-  --titre2: clamp(24px, 2vw, 30px);
+  --titre1: clamp(32px, 2.8vw, 44px);
+  --titre2: clamp(28px, 2.6vw, 36px);
   --titre3: clamp(20px, 1.7vw, 26px);
   --titre3-2: clamp(13px, 1.5vw, 24px);
   --titre4: clamp(13px, 1.35vw, 21px);
@@ -207,8 +207,12 @@ body, textarea {
  * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
  * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
  */
+* {
+  box-sizing: border-box;
+ }
 body {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 .entete {
@@ -229,6 +233,10 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--couleur-neutre-pale);
 }
 .site-header .bouton-menu {
   display: flex;
@@ -402,6 +410,10 @@ body {
   max-width: 2.25rem;
   z-index: 75;
   position: relative;
+  transition: all 100ms;
+}
+.site-header .recherche-entete .bouton-recherche:hover img {
+  filter: brightness(0) saturate(100%) invert(8%) sepia(93%) saturate(4424%) hue-rotate(14deg) brightness(115%) contrast(126%);
 }
 .site-header .recherche-entete input {
   flex: 1;
@@ -1496,6 +1508,10 @@ section {
     width: 25vw;
   }
 }
+.comite-single.ombre {
+  width: fit-content;
+}
+
 .hidden {
   display: none !important;
 }
@@ -1530,7 +1546,6 @@ section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 30px;
 }
 .convention_collective h1 {
   font-size: 1.8rem;
@@ -1543,191 +1558,83 @@ section {
   max-width: 900px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  margin: 0 !important;
 }
 .convention_collective .convention-collective_section ul {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: 25px;
   list-style: none;
   padding: 0;
   margin: 0;
 }
-.convention_collective .convention-collective_section ul span,
 .convention_collective .convention-collective_section ul li {
   font-family: var(--titre-police) !important;
 }
-.convention_collective .convention-collective_section ul span h3,
 .convention_collective .convention-collective_section ul li h3 {
-  border-bottom: 2px solid rgba(41, 41, 41, 0.175);
+  border-bottom: 1px solid #cccccc;
+  padding-bottom: 8px;
 }
-.convention_collective .convention-collective_section ul span a,
 .convention_collective .convention-collective_section ul li a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
   padding: 18px 24px;
   background-color: #f7f7f7;
-  border: 1px solid rgba(0, 0, 0, 0.5);
   border-top-left-radius: 8px;
   border-bottom-right-radius: 8px;
-  -webkit-box-shadow: 0px 3px 6px 3px rgba(0, 0, 0, 0.24);
   box-shadow: 0px 3px 6px 3px rgba(0, 0, 0, 0.24);
   color: #222;
   text-decoration: none;
-  border: 0;
-  transition: background-color 0.2s ease;
   font-weight: 600;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
-.convention_collective .convention-collective_section ul span a img,
 .convention_collective .convention-collective_section ul li a img {
-  transform: translateX(-10px) translateY(4px);
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin: 0;
+  transform: none;
 }
-.convention_collective .convention-collective_section ul span a::after,
 .convention_collective .convention-collective_section ul li a::after {
   content: "";
-  display: inline-block;
+  display: block;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin-left: auto;
   background-image: url("../images/newtab.png");
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-  width: 19px;
-  height: 19px;
-  transform: translateX(570px) translateY(4px) !important;
 }
-.convention_collective .convention-collective_section ul span a:hover,
 .convention_collective .convention-collective_section ul li a:hover {
   background-color: #eeeeee;
+  box-shadow: 0px 4px 9px 3px rgba(0, 0, 0, 0.18);
 }
-.convention_collective .convention-collective_section ul span a:focus-visible,
 .convention_collective .convention-collective_section ul li a:focus-visible {
   outline: 2px solid #222;
   outline-offset: 3px;
 }
 
-@media screen and (max-width: 950px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(550px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 930px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(530px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 910px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(515px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 900px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(505px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 880px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(480px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 860px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(450px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 830px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(420px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 800px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(400px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 768px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(380px) translateY(4px) !important;
-    width: 18px;
-    height: 18px;
-  }
-}
-@media screen and (max-width: 750px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(340px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 720px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(320px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 705px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(300px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 685px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(270px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 650px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(240px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 625px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(220px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 605px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(200px) translateY(4px) !important;
-  }
-}
 @media screen and (max-width: 576px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(180px) translateY(4px) !important;
+  .convention_collective {
+    padding: 30px 16px;
+  }
+  .convention_collective .convention-collective_section ul li a {
+    padding: 16px 18px;
+    font-size: 14px;
+  }
+  .convention_collective .convention-collective_section ul li a::after {
     width: 17px;
     height: 17px;
   }
-}
-@media screen and (max-width: 560px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(160px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 530px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(130px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 515px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(100px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 480px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(80px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 465px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(55px) translateY(4px) !important;
-    width: 15px;
-    height: 15px;
-  }
-}
-@media screen and (max-width: 440px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(47px) translateY(4px) !important;
-  }
-}
-@media screen and (max-width: 415px) {
-  .convention_collective .convention-collective_section ul span a::after, .convention_collective .convention-collective_section ul li a::after {
-    transform: translateX(35px) translateY(4px) !important;
+  .convention_collective .convention-collective_section ul li a img {
+    width: 18px;
+    height: 18px;
   }
 }
 /**
@@ -1761,6 +1668,28 @@ section {
   padding: 80px 40px 0;
   box-sizing: border-box;
 }
+.avantages_sociaux p[role=presentation] {
+  position: relative;
+  padding-bottom: 8px;
+}
+.avantages_sociaux p[role=presentation]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 90%;
+  border-bottom: 1px solid #CCCCCC;
+}
+@media screen and (max-width: 992px) {
+  .avantages_sociaux p[role=presentation]::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    border-bottom: 1px solid #CCCCCC;
+  }
+}
 .avantages_sociaux_bloc1 {
   display: flex;
   justify-content: flex-start;
@@ -1770,7 +1699,7 @@ section {
   display: flex;
   flex-direction: column;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 992px) {
   .avantages_sociaux_section {
     width: 80%;
   }
@@ -1788,16 +1717,18 @@ section {
 .avantages_sociaux h2 {
   font-size: 1.7rem;
   font-weight: bold;
-  padding: 15px 0;
-  border-bottom: 2px solid rgba(41, 41, 41, 0.175);
+  padding: 15px 0 15px 15px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
+  color: #ffffff;
+  background: #b00000;
+  border-radius: 1.5rem 0.25rem 0.25rem 0.25rem;
 }
 .avantages_sociaux h2::after {
   content: "";
-  background-image: url("../images/icone-avantages.png");
+  background-image: url("../images/avantages-sociaux-icone.png");
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -1882,69 +1813,117 @@ section {
   transition: max-height 0.5s ease, opacity 0.4s ease;
 }
 .avantages_contenu.ouvert {
-  max-height: 1000px;
+  max-height: fit-content;
   opacity: 1;
-}
-@media screen and (max-width: 768px) {
-  .avantages_contenu.ouvert {
-    max-height: 1700px !important;
-  }
 }
 
 .avantages_annees {
   position: relative;
   width: 100%;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
 }
 .avantages_annees_titre {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 60px 1fr 55px;
   align-items: center;
   width: 100%;
-  padding: 12px 15px;
-  background: white;
-  border: 1px solid black;
-  border-radius: 12px;
+  min-height: 55px;
+  padding: 0;
+  background: #9e0000;
+  color: white;
+  border: none;
+  border-radius: 22px 0 22px 0;
   font-family: var(--titre-police);
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   cursor: pointer;
+  box-shadow: 0 4px 7px rgba(0, 0, 0, 0.25);
+  transition: border-radius 0.4s ease, box-shadow 0.4s ease, background-color 0.3s ease, transform 0.3s ease;
 }
-.avantages_annees_titre img {
+.avantages_annees_titre .img-annees {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 23px;
+  height: 23px;
   object-fit: contain;
-  transition: transform 0.3s ease;
+  justify-self: center;
+  transition: transform 0.4s ease;
 }
-.avantages_annees_titre.actif img {
+.avantages_annees_titre img:first-child {
+  width: 25px;
+  height: 25px;
+}
+.avantages_annees_titre span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+.avantages_annees_titre img:last-child {
+  width: 27px;
+  height: 27px;
+}
+.avantages_annees_titre.actif {
+  border-radius: 22px 0 0 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+.avantages_annees_titre.actif img:first-child {
   transform: rotate(180deg);
 }
+.avantages_annees_titre:active {
+  transform: scale(0.99);
+}
 .avantages_annees_menu {
-  display: none;
+  display: block;
   position: absolute;
   top: 100%;
   left: 0;
   width: 100%;
-  padding: 5px 0;
-  margin: 5px 0 0;
+  box-sizing: border-box;
+  padding: 5px 15px;
+  margin: 0;
   list-style: none;
   background: white;
-  border: 1px solid black;
-  border-radius: 12px;
+  border: none;
+  border-radius: 0 0 20px 0;
+  box-shadow: 0 5px 9px rgba(0, 0, 0, 0.25);
   z-index: 20;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: max-height 0.4s ease, opacity 0.3s ease, transform 0.4s ease, visibility 0.4s;
 }
 .avantages_annees_menu.ouvert {
-  display: block;
+  max-height: 300px;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.avantages_annees_menu li {
+  margin: 0;
+  padding: 0;
+}
+.avantages_annees_menu li + li {
+  border-top: 1px solid #c9c9c9;
 }
 .avantages_annees_menu li button {
+  display: flex;
+  align-items: center;
   width: 100%;
+  min-height: 60px;
   padding: 12px 15px;
   background: transparent;
   border: none;
   text-align: left;
   font-family: var(--titre-police);
-  font-size: 1rem;
+  font-size: 1.4rem;
+  font-weight: 400;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 .avantages_annees_menu li button:hover {
   background-color: rgba(0, 0, 0, 0.05);
@@ -1994,7 +1973,7 @@ section {
     transform: translateY(0);
   }
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 992px) {
   .avantages_sociaux {
     width: 100%;
     max-width: 100%;
@@ -2026,6 +2005,37 @@ section {
     width: 100%;
   }
 }
+.avantages_annees > p {
+  margin: 0;
+  padding: 0;
+}
+
+@media screen and (max-width: 576px) {
+  .avantages_contenu.ouvert {
+    max-height: fit-content;
+  }
+  .avantages_annees_titre {
+    grid-template-columns: 55px 1fr 50px;
+    min-height: 55px;
+  }
+  .avantages_annees_titre span {
+    font-size: 1.1rem;
+  }
+  .avantages_annees_menu li button {
+    font-size: 1.2rem;
+    min-height: 55px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avantages_annees_menu,
+  .avantages_annees_titre img {
+    transition: none;
+  }
+}
+.avantages_sociaux .avantages_icone {
+  filter: brightness(0) saturate(100%) invert(10%) sepia(100%) saturate(7000%) hue-rotate(350deg) brightness(60%) contrast(110%);
+}
+
 /**
  * main.scss — Point d'entrée principal de la compilation Sass.
  *
@@ -2214,33 +2224,302 @@ section {
  * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
  */
 .page-vie-syndicale {
-  margin: 0 var(--marge-mobile);
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 80px 40px 60px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.page-vie-syndicale h1 {
+  font-size: 1.8rem;
+  text-align: left;
+  font-weight: bold;
+  color: black;
+  margin-bottom: 4rem;
+}
+
+.vie_syndicale_grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.vie_syndicale_carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  margin: 0;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #eae5e3;
+  border-radius: 22px 4px 22px 4px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.7s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.7s ease;
+}
+.vie_syndicale_carte::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55px;
+  height: 4px;
+  background: #9e0000;
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vie_syndicale_carte:hover {
+  transform: translateY(-7px);
+  border-color: rgba(158, 0, 0, 0.22);
+  box-shadow: 0 8px 18px rgba(158, 0, 0, 0.07), 0 20px 45px rgba(158, 0, 0, 0.12);
+}
+.vie_syndicale_carte:hover::before {
+  width: 100%;
+}
+
+.vie_syndicale_icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: #f7eeee;
+  border-radius: 15px 4px 15px 4px;
+  flex-shrink: 0;
+}
+.vie_syndicale_icone img {
+  display: block;
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+  filter: invert(10%) sepia(100%) saturate(6000%) hue-rotate(350deg) brightness(60%) contrast(110%);
 }
 
 .comite-vie {
-  margin-bottom: 4rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  margin: 0;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #eae5e3;
+  border-radius: 22px 4px 22px 4px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.7s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.7s ease, background-color 0.7s ease;
 }
-.comite-vie a {
+.comite-vie::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55px;
+  height: 4px;
+  background: #9e0000;
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.comite-vie:hover {
+  transform: translateY(-7px);
+  background: #fff;
+  border-color: rgba(158, 0, 0, 0.22);
+  box-shadow: 0 8px 18px rgba(158, 0, 0, 0.07), 0 20px 45px rgba(158, 0, 0, 0.12);
+}
+.comite-vie:hover::before {
+  width: 100%;
+  transition: width 0.5s ease-out;
+}
+.comite-vie_entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.comite-vie_icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: #f7eeee;
+  border-radius: 15px 4px 15px 4px;
+}
+.comite-vie_icone img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+  filter: invert(10%) sepia(100%) saturate(6000%) hue-rotate(350deg) brightness(60%) contrast(110%);
+}
+.comite-vie_numero {
+  color: #b8b3af;
+  font-family: var(--titre-police);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.comite-vie h2 {
+  font-family: var(--titre-police);
+  font-size: 1.55rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #252525;
+  margin: 0 0 22px;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  display: block;
+  cursor: default;
+}
+.comite-vie h2::after {
+  display: none;
+}
+.comite-vie_responsable {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px 18px;
+  margin-bottom: 25px;
+  background: #faf8f7;
+  border-left: 3px solid #9e0000;
+  border-radius: 0 10px 10px 0;
+}
+.comite-vie_responsable span {
+  font-family: var(--titre-police);
+  font-size: 0.8rem !important;
+  font-weight: 600;
+  color: #777;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.comite-vie_responsable strong {
+  font-family: var(--titre-police);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #252525;
+  margin-bottom: 5px;
+}
+.comite-vie_responsable a {
+  display: inline-block;
+  width: auto;
+  min-height: auto;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: #9e0000;
   font-family: var(--texte-police);
-  font-weight: var(--texte-regulier);
-  color: var(--couleur-texte-fonce);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.3s ease;
+}
+.comite-vie_responsable a:hover {
+  color: #620000;
+  background: none;
   text-decoration: underline;
 }
-
-.comite-description::before {
-  content: "➤";
+.comite-vie_description h3 {
+  font-family: var(--titre-police);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 15px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dedbd7;
+}
+.comite-vie_description ul {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.comite-vie_description ul li {
+  position: relative;
+  padding-left: 20px;
+  font-family: var(--texte-police);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  font-weight: 400;
+  color: #484848;
+}
+.comite-vie_description ul li::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  background: #9e0000;
+  border-radius: 50%;
 }
 
-/* TABLETTE */
-@media (min-width: 768px) {
+@media screen and (max-width: 900px) {
   .page-vie-syndicale {
-    margin: 0 var(--marge-tablette);
+    padding: 65px 30px 50px;
+  }
+  .vie_syndicale_grille {
+    gap: 20px;
+  }
+  .comite-vie {
+    padding: 24px;
+  }
+  .comite-vie h2 {
+    font-size: 1.4rem;
   }
 }
-/* LAPTOP */
-@media (min-width: 1024px) {
+@media screen and (max-width: 650px) {
   .page-vie-syndicale {
-    margin: 0 var(--marge-desktop);
+    padding: 50px 20px 40px;
+  }
+  .vie_syndicale_entete {
+    margin-bottom: 30px;
+  }
+  .vie_syndicale_entete h1 {
+    font-size: 2rem;
+  }
+  .vie_syndicale_entete p {
+    font-size: 1rem;
+  }
+  .vie_syndicale_grille {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .comite-vie {
+    padding: 24px 20px;
+  }
+  .comite-vie_icone {
+    width: 46px;
+    height: 46px;
+  }
+  .comite-vie_icone img {
+    width: 23px;
+    height: 23px;
+  }
+  .comite-vie h2 {
+    font-size: 1.4rem;
+  }
+  .comite-vie_description ul li {
+    font-size: 0.95rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .comite-vie,
+  .comite-vie::before,
+  .comite-vie_responsable a {
+    transition: none;
+  }
+  .comite-vie:hover {
+    transform: none;
   }
 }
 /**
@@ -2727,6 +3006,344 @@ h1.comite_executif_titre {
   }
   .comite-membre-toggle {
     box-shadow: var(--ombre-position-x) var(--ombre-position-y) var(--ombre-flou) var(--ombre-couleur) --ombre-flou;
+  }
+}
+.error-404 {
+  margin-left: var(--marge-mobile);
+  margin-right: var(--marge-mobile);
+}
+.error-404 .error-404_options a {
+  margin-bottom: var(--marge-mobile);
+}
+
+@media (min-width: 768px) {
+  .error-404 {
+    margin-left: var(--marge-tablette);
+    margin-right: var(--marge-tablette);
+  }
+}
+@media (min-width: 1024px) {
+  .error-404 {
+    margin-left: var(--marge-desktop);
+    margin-right: var(--marge-desktop);
+  }
+}
+/**
+ * main.scss — Point d'entrée principal de la compilation Sass.
+ *
+ * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
+ * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
+ * uniquement des imports.
+ *
+ * Utiliser @use (pas @import, qui est déprécié) :
+ *   @use 'chemin/vers/nom-du-fichier';
+ *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
+ *     l'extension ni le underscore dans l'import)
+ *
+ * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
+ * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
+ * d'accumuler tous les fichiers .scss dans un seul dossier.
+ *
+ * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
+ * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
+ * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
+ *
+ * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
+ * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
+ */
+.page-regie-interne {
+  --regie-rouge: #9e0000;
+  --regie-rouge-hover: #760000;
+  --regie-noir: #202020;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 40px 0;
+  box-sizing: border-box;
+  color: var(--regie-noir);
+  font-family: var(--titre-police);
+}
+.page-regie-interne .regie_entete {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 30px;
+  padding: 0;
+  background: transparent;
+  box-sizing: border-box;
+}
+.page-regie-interne .regie_entete_contenu {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+.page-regie-interne .regie_entete h1 {
+  margin: 0;
+  color: black;
+  font-size: 1.8rem;
+  font-weight: bold;
+  line-height: 1.3;
+  text-align: center;
+}
+.page-regie-interne .regie_entete_decoration {
+  display: none;
+}
+.page-regie-interne .regie_sur-titre,
+.page-regie-interne .regie_bouton,
+.page-regie-interne .regie_introduction,
+.page-regie-interne .regie_note {
+  display: none;
+}
+.page-regie-interne .regie_conteneur {
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+.page-regie-interne .regie_sections {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+.page-regie-interne .regie_section_entete {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  gap: 15px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: none;
+  box-sizing: border-box;
+}
+.page-regie-interne .regie_section_numero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  border-radius: 13px 0 13px 0;
+  background: var(--regie-rouge);
+  color: white;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+.page-regie-interne .regie_section_information {
+  flex: 1;
+  min-width: 0;
+}
+.page-regie-interne .regie_section_information h2 {
+  margin: 0;
+  color: black;
+  font-size: 1.4rem;
+  font-weight: bold;
+  line-height: 1.3;
+  border-bottom: 1px solid #cccccc;
+}
+.page-regie-interne .regie_section_information p {
+  margin: 4px 0 0;
+  color: #777;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.page-regie-interne .regie_section_compteur {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0 0 0 auto;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #f8eeee;
+  color: var(--regie-rouge);
+  font-size: 0.8rem;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.page-regie-interne .regie_sections > p {
+  display: none;
+}
+.page-regie-interne .regie_section_entete > p {
+  margin: 0;
+}
+.page-regie-interne .regie_documents {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+.page-regie-interne .regie_document {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 18px;
+  box-sizing: border-box;
+  background: var(--regie-rouge);
+  color: white;
+  border: none;
+  border-radius: 22px 0 22px 0;
+  text-decoration: none;
+  opacity: 1;
+  transition: background-color 0.3s ease, transform 0.3s ease, border-radius 0.35s ease, box-shadow 0.3s ease;
+}
+.page-regie-interne .regie_document_icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+}
+.page-regie-interne .regie_document_texte {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+.page-regie-interne .regie_document_titre {
+  display: block;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.page-regie-interne .regie_document_detail {
+  display: block;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.page-regie-interne .regie_document_fleche {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  color: white;
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+.page-regie-interne .regie_document:hover {
+  background: var(--regie-rouge-hover);
+  transform: translateY(-2px);
+  border-radius: 0 22px 0 22px;
+  box-shadow: 0 5px 12px rgba(158, 0, 0, 0.15);
+}
+.page-regie-interne .regie_document:hover .regie_document_icone {
+  transform: scale(1.08);
+}
+.page-regie-interne .regie_document:hover .regie_document_fleche {
+  transform: translateX(4px);
+}
+.page-regie-interne .regie_document:focus-visible {
+  outline: 3px solid var(--regie-rouge);
+  outline-offset: 4px;
+}
+.page-regie-interne .regie_document:active {
+  transform: scale(0.99);
+}
+
+@keyframes regieApparition {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media screen and (max-width: 900px) {
+  .page-regie-interne {
+    padding: 55px 30px 45px;
+  }
+  .page-regie-interne .regie_entete {
+    margin-bottom: 25px;
+  }
+  .page-regie-interne .regie_sections {
+    gap: 22px;
+  }
+}
+@media screen and (max-width: 576px) {
+  .page-regie-interne {
+    padding: 45px 20px 40px;
+  }
+  .page-regie-interne .regie_entete {
+    margin-bottom: 25px;
+  }
+  .page-regie-interne .regie_entete h1 {
+    font-size: 1.8rem;
+  }
+  .page-regie-interne .regie_sections {
+    gap: 22px;
+  }
+  .page-regie-interne .regie_section_entete {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .page-regie-interne .regie_section_numero {
+    width: 38px;
+    height: 38px;
+    font-size: 0.85rem;
+  }
+  .page-regie-interne .regie_section_information {
+    flex: 1 1 calc(100% - 50px);
+  }
+  .page-regie-interne .regie_section_information h2 {
+    font-size: 1.2rem;
+  }
+  .page-regie-interne .regie_section_information p {
+    font-size: 0.85rem;
+  }
+  .page-regie-interne .regie_section_compteur {
+    margin: 0 0 0 48px;
+    font-size: 0.75rem;
+  }
+  .page-regie-interne .regie_documents {
+    gap: 10px;
+  }
+  .page-regie-interne .regie_document {
+    min-height: 58px;
+    padding: 11px 12px;
+    gap: 10px;
+  }
+  .page-regie-interne .regie_document_icone {
+    width: 27px;
+    height: 27px;
+    font-size: 0.65rem;
+  }
+  .page-regie-interne .regie_document_titre {
+    font-size: 0.9rem;
+  }
+  .page-regie-interne .regie_document_detail {
+    font-size: 0.75rem;
+  }
+  .page-regie-interne .regie_document_fleche {
+    width: 23px;
+    height: 23px;
+    font-size: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-regie-interne *,
+  .page-regie-interne *::before,
+  .page-regie-interne *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 

@@ -1,0 +1,24 @@
+.error-404{
+    margin-left: var(--marge-mobile);
+    margin-right: var(--marge-mobile);
+
+    .error-404_options{
+        a{
+            margin-bottom: var(--marge-mobile);
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    .error-404{
+        margin-left: var(--marge-tablette);
+        margin-right: var(--marge-tablette);
+    }
+}
+
+@media (min-width: 1024px) {
+    .error-404{
+        margin-left: var(--marge-desktop);
+        margin-right: var(--marge-desktop);
+    }
+}
