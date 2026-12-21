@@ -78,6 +78,28 @@ add_action( 'wp_enqueue_scripts', 'underscores_child_scripts' );
 */
 
 
+/**
+ * Désactive le script navigation.js du thème parent (Underscores)
+ * pour éviter qu'il intercepte touchstart et ajoute .focus à la place de .sous-menu-ouvert.
+ */
+function sppcm_desactiver_navigation_parent() {
+    global $wp_scripts;
+
+    if ( ! ( $wp_scripts instanceof WP_Scripts ) ) {
+        return;
+    }
+
+    foreach ( $wp_scripts->registered as $handle => $script ) {
+        if ( ! empty( $script->src ) && str_contains( $script->src, '/js/navigation.js' ) ) {
+            wp_dequeue_script( $handle );
+            wp_deregister_script( $handle );
+        }
+    }
+}
+add_action( 'wp_enqueue_scripts', 'sppcm_desactiver_navigation_parent', 999 );
+
+
+
 /* ============================================================
  * PIED DE PAGE (issue #36)
  * ============================================================ */

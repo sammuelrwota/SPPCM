@@ -207,12 +207,8 @@ body, textarea {
  * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
  * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
  */
-* {
-  box-sizing: border-box;
- }
 body {
   scroll-behavior: smooth;
-  overflow-x: hidden;
 }
 
 .entete {
@@ -236,7 +232,6 @@ body {
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: var(--couleur-neutre-pale);
 }
 .site-header .bouton-menu {
   display: flex;
@@ -291,7 +286,7 @@ body {
   transform: translateY(-0.75rem);
   transition: opacity 250ms ease, transform 250ms ease, visibility 250ms;
 }
-.site-header .main-navigation ::before {
+.site-header .main-navigation::before {
   position: absolute;
   top: 0;
   left: 0;
@@ -326,9 +321,10 @@ body {
   font-weight: var(--texte-gras);
   letter-spacing: -0.03em;
   line-height: 1.15;
-  font-size: var(--titre1);
+  font-size: var(--titre2);
   border-left: 4px solid var(--couleur-item-fonce);
   padding: 1.5rem 0 2rem 1.2rem;
+  cursor: pointer;
 }
 .site-header .main-navigation a:hover {
   color: var(--couleur-item-fonce);
@@ -376,8 +372,8 @@ body {
 }
 .site-header .fermer-menu {
   position: absolute;
-  top: 1rem;
-  left: -1rem;
+  top: -1.25rem;
+  left: -0.5rem;
   z-index: 40;
 }
 .site-header .recherche-entete {
