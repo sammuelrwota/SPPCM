@@ -1,0 +1,146 @@
+@use "./settings/colors" as *;
+@use "./settings/variables" as *;
+
+.contact {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 40px 0;
+    box-sizing: border-box;
+
+    h1 {
+        font-size: 1.8rem;
+        text-align: left;
+        font-weight: bold;
+        color: black;
+        margin: 0;
+    }
+
+    &_grille {
+        width: 100%;
+        max-width: 1200px;
+    }
+
+    &_carte {
+        overflow: hidden;
+
+        background: #ffffff;
+        border: 1px solid #e2e2e2;
+        border-radius: 22px 0 22px 0;
+
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+
+        transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+
+        &:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        h2 {
+            display: flex;
+            align-items: center;
+
+            min-height: 65px;
+            margin: 0;
+            padding: 15px 22px;
+
+            box-sizing: border-box;
+
+            background: #9e0000;
+            color: #ffffff;
+
+            font-family: var(--titre-police);
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        h3 {
+            margin: 0 0 20px;
+
+            color: #9e0000;
+
+            font-family: var(--titre-police);
+            font-size: 1.15rem;
+            line-height: 1.5;
+        }
+
+        &_contenu {
+            padding: 25px;
+
+            p {
+                margin: 0 0 18px;
+
+                color: #333333;
+
+                font-family: var(--titre-police);
+                font-size: 1.05rem;
+                font-weight: 400;
+                line-height: 1.7;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+
+            a {
+                color: #9e0000;
+                font-weight: 600;
+                text-decoration: none;
+
+                overflow-wrap: anywhere;
+
+                transition: color 0.2s ease;
+
+                &:hover {
+                    color: #650000;
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .contact {
+        padding: 55px 30px;
+
+        &_grille {
+            gap: 22px;
+        }
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .contact {
+        padding: 40px 20px;
+
+        &_grille {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        &_carte {
+            h2 {
+                min-height: 58px;
+                font-size: 1.25rem;
+            }
+
+            &_contenu {
+                padding: 20px;
+
+                p {
+                    font-size: 1rem;
+                }
+            }
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact_carte {
+        transition: none;
+    }
+}
