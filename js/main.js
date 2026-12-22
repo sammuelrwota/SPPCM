@@ -15,17 +15,16 @@ new Avantages();
 
 function initialiserEntete() {
   const entete = document.querySelector(".site-header");
-  const requeteDesktop = window.matchMedia("(min-width: 1024px)");
   if (!entete) return;
 
   const actualiser = () => {
-    entete.classList.toggle("defile", requeteDesktop.matches && window.scrollY > 40);
+    entete.classList.toggle("defile", window.scrollY > 40);
   };
 
   window.addEventListener("scroll", actualiser, { passive: true });
-  requeteDesktop.addEventListener("change", actualiser);
   actualiser();
 }
+
 
 function initialiserMenu() {
   const bouton = document.querySelector(".bouton-menu");
@@ -53,41 +52,29 @@ function initialiserMenu() {
     fermerSousMenusSauf(null);
   };
 
-  const synchroniserLiens = () => {
+    const synchroniserLiens = () => {
     navigation
       .querySelectorAll(".menu-item-has-children > a, .page_item_has_children > a")
       .forEach((lien) => {
+        lien.setAttribute("href", "#");
+        lien.setAttribute("role", "button");
+        lien.setAttribute("aria-haspopup", "true");
+        lien.removeAttribute("aria-disabled");
+        lien.removeAttribute("tabindex");
+
         if (requeteDesktop.matches) {
-          if (lien.dataset.hrefOriginal !== undefined) {
-            if (lien.dataset.hrefOriginal) {
-              lien.setAttribute("href", lien.dataset.hrefOriginal);
-            } else {
-              lien.removeAttribute("href");
-            }
-            delete lien.dataset.hrefOriginal;
-          }
-          lien.removeAttribute("role");
-          lien.removeAttribute("aria-haspopup");
           lien.removeAttribute("aria-expanded");
-          lien.removeAttribute("aria-disabled");
-          lien.removeAttribute("tabindex");
         } else {
-          if (lien.dataset.hrefOriginal === undefined) {
-            lien.dataset.hrefOriginal = lien.getAttribute("href") || "";
-          }
-          lien.setAttribute("href", "#");
-          lien.setAttribute("role", "button");
-          lien.setAttribute("aria-haspopup", "true");
-          lien.setAttribute("aria-expanded", "false");
-          lien.removeAttribute("aria-disabled");
-          lien.removeAttribute("tabindex");
+          const estOuvert = lien.parentElement?.classList.contains("sous-menu-ouvert");
+          lien.setAttribute("aria-expanded", String(Boolean(estOuvert)));
         }
       });
 
     if (requeteDesktop.matches) fermer();
   };
 
-  bouton.addEventListener("click", () => {
+   bouton.addEventListener("click", (event) => {
+    event.preventDefault();
     const ouvrir = !navigation.classList.contains("ouvert");
     navigation.classList.toggle("ouvert", ouvrir);
     bouton.setAttribute("aria-expanded", String(ouvrir));
@@ -95,7 +82,8 @@ function initialiserMenu() {
     if (ouvrir) boutonFermer.focus();
   });
 
-  boutonFermer.addEventListener("click", () => {
+  boutonFermer.addEventListener("click", (event) => {
+    event.preventDefault();
     fermer();
     bouton.focus();
   });
@@ -107,10 +95,12 @@ function initialiserMenu() {
       if (!lien) return;
 
       const parent = lien.closest(".menu-item-has-children, .page_item_has_children");
-      if (parent && lien.parentElement === parent && !requeteDesktop.matches) {
+      if (parent && lien.parentElement === parent) {
         event.preventDefault();
-        event.stopImmediatePropagation();
 
+        if (requeteDesktop.matches) return;
+
+        event.stopImmediatePropagation();
         const sousMenu = parent.querySelector(":scope > .sub-menu");
         const ouvrir = !parent.classList.contains("sous-menu-ouvert");
         fermerSousMenusSauf(parent);
@@ -124,6 +114,7 @@ function initialiserMenu() {
     },
     true,
   );
+
 
   navigation.addEventListener("keydown", (event) => {
     if (requeteDesktop.matches || (event.key !== "Enter" && event.key !== " ")) return;
@@ -322,6 +313,7 @@ if (document.readyState === "loading") {
 } else {
   initialiserSite();
 }
+
 
 /* Ancien code temporairement désactivé.
 

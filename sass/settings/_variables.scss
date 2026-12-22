@@ -140,6 +140,11 @@ h2{
   line-height: var(--titre-interligne);
 }
 
+html, body {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+
 body, textarea {
   font-family: var(--texte-police);
   font-size: var(--texte3);

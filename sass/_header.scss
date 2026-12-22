@@ -26,6 +26,12 @@ body {
   position: sticky;
   top: 0;
   z-index: 10;
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms ease;
+
+  &.defile {
+    border-bottom: 0.2rem solid #d2d2d2;
+  }
 
   .bouton-menu {
     display: flex;
@@ -183,13 +189,12 @@ body {
     cursor: pointer;
   }
 
-    .fermer-menu {
+  .fermer-menu {
     position: absolute;
-    top: -1.25rem;
+    top: 1.2rem;
     left: -0.5rem;
     z-index: 40;
   }
-
 
   .recherche-entete {
     display: flex;
@@ -386,7 +391,8 @@ body.recherche-ouverte {
 
 @media (min-width: 1024px) {
   .site-header {
-    padding: 2vw 0.75vw 3vw 0.75vw;
+    padding: 1vw 0.75vw 1vw 0.75vw;
+    margin-bottom: 3rem;
     background-color: var(--couleur-de-fond);
     .entete {
       grid-template-columns: auto minmax(0, 1fr) auto;
@@ -843,5 +849,11 @@ body.recherche-ouverte {
         }
       }
     }
+  }
+}
+
+@media (min-width: 783px) {
+  body.admin-bar .site-header {
+    top: 32px;
   }
 }
