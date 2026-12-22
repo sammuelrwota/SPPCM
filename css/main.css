@@ -1442,7 +1442,7 @@ a {
   gap: 2rem;
   grid-auto-flow: column;
   scrollbar-width: none;
-  animation: comite-animation 30s linear infinite forwards;
+  animation: comite-animation 20s linear infinite forwards;
 }
 
 .marquee {
@@ -1452,11 +1452,11 @@ a {
 }
 
 @keyframes comite-animation {
-  0% {
-    transform: translateX(0%);
+  from {
+    transform: translateX(0);
   }
-  100% {
-    transform: translateX(-101%);
+  to {
+    transform: translateX(-100%);
   }
 }
 section {
