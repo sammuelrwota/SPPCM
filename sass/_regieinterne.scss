@@ -177,22 +177,17 @@
         background-color: #f7f7f7;
         box-shadow: 0px 3px 6px 3px rgba(0, 0, 0, 0.24);
 
-        border: 1px solid black;
-        color: white;
-
         border: none;
         border-radius: 22px 0 22px 0;
 
         text-decoration: none;
 
-        opacity: 1;
-
-
+        // Transitions générales
         transition:
-            background-color .3s ease,
-            transform .3s ease,
-            border-radius .35s ease,
-            box-shadow .3s ease;
+            background-color .5s ease-in-out,
+            transform .5s ease-in-out,
+            border-radius .7s cubic-bezier(.22, 1, .36, 1),
+            box-shadow .5s ease-in-out;
 
         &_icone {
             display: flex;
@@ -211,7 +206,9 @@
             font-size: .7rem;
             font-weight: bold;
 
-            transition: transform .3s ease;
+            transition:
+                transform .4s ease,
+                color .4s ease;
         }
 
         &_texte {
@@ -230,6 +227,8 @@
             font-size: 1rem;
             font-weight: 600;
             line-height: 1.4;
+
+            transition: color .4s ease;
         }
 
         &_detail {
@@ -238,6 +237,8 @@
             color: #222;
             font-size: .82rem;
             line-height: 1.4;
+
+            transition: color .4s ease;
         }
 
         &_fleche {
@@ -252,28 +253,34 @@
             color: #222;
             font-size: 1.2rem;
 
-            transition: transform .3s ease;
+            transition:
+                transform .4s ease,
+                color .4s ease;
         }
 
         &:hover {
-            background: var(--regie-rouge-hover);
-            transform: translateY(-2px);
-            transition: transform color 0.3s ease-out;
+            background-color: var(--regie-rouge-hover);
 
+            transform: translateY(-3px);
+
+            // Inversion progressive de la forme
             border-radius: 0 22px 0 22px;
 
             box-shadow: 0 5px 12px rgba(158, 0, 0, .15);
 
             .regie_document_icone {
                 transform: scale(1.08);
-                 color: white;
+                color: white;
             }
+
             .regie_document_titre {
                 color: white;
             }
+
             .regie_document_detail {
                 color: rgba(255, 255, 255, .8);
             }
+
             .regie_document_fleche {
                 transform: translateX(4px);
                 color: white;
@@ -289,6 +296,7 @@
             transform: scale(.99);
         }
     }
+
 }
 
 @keyframes regieApparition {

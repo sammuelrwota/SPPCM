@@ -3218,13 +3218,10 @@ h1.comite_executif_titre {
   box-sizing: border-box;
   background-color: #f7f7f7;
   box-shadow: 0px 3px 6px 3px rgba(0, 0, 0, 0.24);
-  border: 1px solid black;
-  color: white;
   border: none;
   border-radius: 22px 0 22px 0;
   text-decoration: none;
-  opacity: 1;
-  transition: background-color 0.3s ease, transform 0.3s ease, border-radius 0.35s ease, box-shadow 0.3s ease;
+  transition: background-color 0.5s ease-in-out, transform 0.5s ease-in-out, border-radius 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease-in-out;
 }
 .page-regie-interne .regie_document_icone {
   display: flex;
@@ -3238,7 +3235,7 @@ h1.comite_executif_titre {
   border-radius: 8px;
   font-size: 0.7rem;
   font-weight: bold;
-  transition: transform 0.3s ease;
+  transition: transform 0.4s ease, color 0.4s ease;
 }
 .page-regie-interne .regie_document_texte {
   display: flex;
@@ -3253,12 +3250,14 @@ h1.comite_executif_titre {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
+  transition: color 0.4s ease;
 }
 .page-regie-interne .regie_document_detail {
   display: block;
   color: #222;
   font-size: 0.82rem;
   line-height: 1.4;
+  transition: color 0.4s ease;
 }
 .page-regie-interne .regie_document_fleche {
   display: flex;
@@ -3269,12 +3268,11 @@ h1.comite_executif_titre {
   height: 28px;
   color: #222;
   font-size: 1.2rem;
-  transition: transform 0.3s ease;
+  transition: transform 0.4s ease, color 0.4s ease;
 }
 .page-regie-interne .regie_document:hover {
-  background: var(--regie-rouge-hover);
-  transform: translateY(-2px);
-  transition: transform color 0.3s ease-out;
+  background-color: var(--regie-rouge-hover);
+  transform: translateY(-3px);
   border-radius: 0 22px 0 22px;
   box-shadow: 0 5px 12px rgba(158, 0, 0, 0.15);
 }
