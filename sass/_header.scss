@@ -1,7 +1,7 @@
 @use "./settings/colors" as *;
 @use "./settings/variables" as *;
 
-body{
+body {
   scroll-behavior: smooth;
 }
 
@@ -25,7 +25,6 @@ body{
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: var(--couleur-neutre-pale);
 
   .bouton-menu {
     display: flex;
@@ -76,7 +75,6 @@ body{
     padding: 4.5rem 1.25rem 1rem;
     overflow-y: auto;
     background: var(--couleur-neutre-pale);
-
     border-top: none;
     border-radius: 0 0 2.5rem 2.5rem;
     visibility: hidden;
@@ -88,7 +86,7 @@ body{
       transform 250ms ease,
       visibility 250ms;
 
-    ::before {
+    &::before {
       position: absolute;
       top: 0;
       left: 0;
@@ -96,9 +94,8 @@ body{
       content: "";
       box-shadow: 0 134px 164px rgba(0, 0, 0, 0.5);
       pointer-events: none;
-      // filter: drop-shadow(var(--ombre-couleur) var(--ombre-position-x) var(--ombre-position-y) var(--ombre-flou));
-      // mix-blend-mode: multiply;
     }
+
     .menu {
       display: flex;
       flex-direction: column;
@@ -127,9 +124,10 @@ body{
       font-weight: var(--texte-gras);
       letter-spacing: -0.03em;
       line-height: 1.15;
-      font-size: var(--titre1);
+      font-size: var(--titre2);
       border-left: 4px solid var(--couleur-item-fonce);
       padding: 1.5rem 0 2rem 1.2rem;
+      cursor: pointer;
 
       &:hover {
         color: var(--couleur-item-fonce);
@@ -184,12 +182,13 @@ body{
     cursor: pointer;
   }
 
-  .fermer-menu {
+    .fermer-menu {
     position: absolute;
-    top: 1rem;
-    left: -1rem;
+    top: -1.25rem;
+    left: -0.5rem;
     z-index: 40;
   }
+
 
   .recherche-entete {
     display: flex;
@@ -201,14 +200,12 @@ body{
     grid-row: 1;
     justify-self: end;
     align-self: center;
-
     width: 2.75rem;
     height: 2.75rem;
     padding: 0 0.35rem;
     overflow: hidden;
     background: transparent;
     border-radius: 999px;
-
     transition:
       width 220ms ease,
       background 180ms ease,
@@ -219,7 +216,7 @@ body{
       border: none;
       cursor: pointer;
       padding: 0;
-  
+
       img {
         display: block;
         width: 10vw;
@@ -227,13 +224,13 @@ body{
         z-index: 75;
         position: relative;
         transition: all 100ms;
-
       }
     }
 
-    .bouton-recherche:hover{
-      img{
-        filter: brightness(0) saturate(100%) invert(8%) sepia(93%) saturate(4424%) hue-rotate(14deg) brightness(115%) contrast(126%);
+    .bouton-recherche:hover {
+      img {
+        filter: brightness(0) saturate(100%) invert(8%) sepia(93%)
+          saturate(4424%) hue-rotate(14deg) brightness(115%) contrast(126%);
       }
     }
 
@@ -720,7 +717,7 @@ body.recherche-ouverte {
 }
 
 /******* FLÈCHE RETOUR VERS LE HAUT******/
-.bouton-retour-haut{
+.bouton-retour-haut {
   z-index: 10000;
   position: fixed;
   bottom: 20px;
@@ -735,11 +732,11 @@ body.recherche-ouverte {
   transition: scale 300ms;
 }
 
-.bouton-retour-haut:hover{
+.bouton-retour-haut:hover {
   scale: 1.1;
 }
 
-.bouton-ombre{
+.bouton-ombre {
   z-index: 9999;
   position: fixed;
   bottom: 20px;
@@ -751,7 +748,7 @@ body.recherche-ouverte {
   mix-blend-mode: multiply;
 }
 
-.bouton-retour-haut img{
+.bouton-retour-haut img {
   rotate: 180deg;
 }
 

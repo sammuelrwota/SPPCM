@@ -59,7 +59,15 @@ function initialiserMenu() {
         item
           .querySelector(":scope > a")
           ?.setAttribute("aria-expanded", "false");
+        item.querySelector(":scope > a")?.setAttribute("aria-expanded", "false");
       });
+  };
+
+  const fermer = () => {
+    navigation.classList.remove("ouvert");
+    bouton.setAttribute("aria-expanded", "false");
+    bouton.setAttribute("aria-label", "Ouvrir le menu");
+    fermerSousMenusSauf(null);
   };
 
   const synchroniserLiens = () => {
@@ -69,8 +77,12 @@ function initialiserMenu() {
       )
       .forEach((lien) => {
         if (requeteDesktop.matches) {
-          if (lien.dataset.hrefOriginal) {
-            lien.setAttribute("href", lien.dataset.hrefOriginal);
+          if (lien.dataset.hrefOriginal !== undefined) {
+            if (lien.dataset.hrefOriginal) {
+              lien.setAttribute("href", lien.dataset.hrefOriginal);
+            } else {
+              lien.removeAttribute("href");
+            }
             delete lien.dataset.hrefOriginal;
           }
           lien.removeAttribute("role");
@@ -82,11 +94,15 @@ function initialiserMenu() {
           if (!lien.dataset.hrefOriginal)
             lien.dataset.hrefOriginal = lien.getAttribute("href") || "";
           lien.removeAttribute("href");
+          if (lien.dataset.hrefOriginal === undefined) {
+            lien.dataset.hrefOriginal = lien.getAttribute("href") || "";
+          }
+          lien.setAttribute("href", "#");
           lien.setAttribute("role", "button");
-          lien.setAttribute("tabindex", "0");
           lien.setAttribute("aria-haspopup", "true");
           lien.setAttribute("aria-expanded", "false");
-          lien.setAttribute("aria-disabled", "true");
+          lien.removeAttribute("aria-disabled");
+          lien.removeAttribute("tabindex");
         }
       });
 
@@ -118,6 +134,7 @@ function initialiserMenu() {
       const parent = lien.closest(
         ".menu-item-has-children, .page_item_has_children",
       );
+      const parent = lien.closest(".menu-item-has-children, .page_item_has_children");
       if (parent && lien.parentElement === parent && !requeteDesktop.matches) {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -320,6 +337,8 @@ function initialiserComiteExecutif() {
             "aria-label",
             ouvert ? "Réduire le texte" : "Afficher tout le texte",
           );
+
+          bouton.setAttribute("aria-label", ouvert ? "Réduire le texte" : "Afficher tout le texte");
         });
         membre.querySelector("td:last-child")?.appendChild(bouton);
       }
