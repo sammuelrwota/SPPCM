@@ -18,7 +18,6 @@ body {
 }
 
 .site-header {
-  background-color: var(--couleur-neutre-pale);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -386,8 +385,6 @@ body.recherche-ouverte {
 
 @media (min-width: 1024px) {
   .site-header {
-    padding: 2vw 0.75vw 3vw 0.75vw;
-    background-color: var(--couleur-de-fond);
     .entete {
       grid-template-columns: auto minmax(0, 1fr) auto;
       gap: clamp(1.25rem, 2vw, 2.25rem);

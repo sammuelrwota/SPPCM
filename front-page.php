@@ -13,7 +13,7 @@ $images   = get_stylesheet_directory_uri() . '/images/';
     </div>
     <div class="banniere">
         <!-- IMAGE EN VEDETTE -->
-        <img class="image-front ombre" src="<?php echo esc_url($images . 'image-accueil.jpg'); ?>" alt="">
+        <img class="image-front ombre" src="<?php echo esc_url($images . 'image-accueil-1.jpg'); ?>" alt="">
 
         <div class="infos-syndicat ombre">
             <div class="titre-desktop">
@@ -65,8 +65,9 @@ $images   = get_stylesheet_directory_uri() . '/images/';
         ?>
                         <div class="infolettre-single">
                             <div class="infos-infolettre">
-                                <h3><a href="<?php echo $href; ?>" target="_blank" rel="noopener"><?php echo esc_html($label); ?></a></h3>
+                                <h3><a href="<?php echo $href; ?>" target="_blank" rel="noopener">Infolettre du <?php echo esc_html($label); ?></a></h3>
                             </div>
+                            <a href="<?php echo $href; ?>" target="_blank" rel="noopener"><img src="<?php echo esc_url($images . 'newtab-rouge.png'); ?>" alt=""></a>
                         </div>
         <?php
                         $link_count++;
@@ -131,6 +132,50 @@ $images   = get_stylesheet_directory_uri() . '/images/';
 
     <h2>Vie syndicale</h2>
 
+                        <?php if ($email_comite !== '') : ?>
+                            <a href="mailto:<?php $email_comite ?>"><?php echo esc_html($email_comite); ?></a>
+                        <?php endif; ?>
+                    </article>
+                <?php }
+                wp_reset_postdata(); ?>
+            </div>
+            <div class="comite">
+                <?php
+                $comites = new WP_Query(array(
+                    'post_type'      => 'comite',
+                    'post_status'    => 'publish',
+                    'posts_per_page' => -1,
+                    'orderby'        => 'menu_order',
+                    'order'          => 'ASC',
+                ));
+
+                while ($comites->have_posts()) {
+                    $comites->the_post();
+                    $nom_comite         = get_post_meta(get_the_ID(), 'nom_comite', true);
+                    $responsable_comite = get_post_meta(get_the_ID(), 'responsable_comite', true);
+                    $email_comite       = get_post_meta(get_the_ID(), 'email_comite', true);
+                    $point_1_comite        = get_post_meta(get_the_ID(), 'point_1_comite', true);
+                    $point_2_comite        = get_post_meta(get_the_ID(), 'point_2_comite', true);
+                    $point_3_comite        = get_post_meta(get_the_ID(), 'point_3_comite', true);
+                    $point_4_comite        = get_post_meta(get_the_ID(), 'point_4_comite', true);
+                    $point_5_comite        = get_post_meta(get_the_ID(), 'point_5_comite', true);
+                ?>
+                    <article class="comite-single ombre">
+                        <?php if ($nom_comite !== '') : ?>
+                            <h3><?php echo esc_html($nom_comite); ?></h4>
+                            <?php endif; ?>
+
+                            <?php if ($responsable_comite !== '') : ?>
+                                <p><?php echo esc_html($responsable_comite); ?></p>
+                            <?php endif; ?>
+
+                            <?php if ($email_comite !== '') : ?>
+                                <a href="mailto:<?php $email_comite ?>"><?php echo esc_html($email_comite); ?></a>
+                            <?php endif; ?>
+                    </article>
+                <?php }
+                wp_reset_postdata(); ?>
+            </div>
     <div class="marquee">
 
         <?php
@@ -250,3 +295,28 @@ $images   = get_stylesheet_directory_uri() . '/images/';
 <?php
 get_footer();
 ?>
+
+<script>
+    //Cycler à travers des images dans la page d'accueil
+
+    let imageAccueil = document.querySelector(".image-front");
+    let compteurImage = 0;
+
+    setInterval(changerImagesAccueil, 10000);
+
+    function changerImagesAccueil() {
+        if (compteurImage == 0) {
+            imageAccueil.src =
+                "<?php echo esc_url($images . 'image-accueil-1.jpg'); ?>";
+            compteurImage++;
+        } else if (compteurImage == 1) {
+            imageAccueil.src =
+                "<?php echo esc_url($images . 'image-accueil-2.jpg'); ?>";
+            compteurImage++;
+        } else if (compteurImage == 2) {
+            imageAccueil.src =
+                "<?php echo esc_url($images . 'image-accueil-3.jpg'); ?>";
+            compteurImage = 0;
+        }
+    }
+</script>
