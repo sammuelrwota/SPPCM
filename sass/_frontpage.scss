@@ -3,6 +3,8 @@
 @use './settings/colors' as *;
 @use './settings/variables' as *;
 
+
+
 body{
     background-color: var(--couleur-de-fond);
     overflow-x: hidden;
