@@ -2,485 +2,459 @@
 @use './settings/variables' as *;
 
 .avantages_sociaux {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 80px 40px 0;
-    box-sizing: border-box;
-    p[role="presentation"] {
-        position: relative;
-        padding-bottom: 8px;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   padding: 80px 40px 0;
+   box-sizing: border-box;
 
-        &::after {
+   p[role="presentation"] {
+      position: relative;
+      padding-bottom: 8px;
+
+      &::after {
+         content: "";
+         position: absolute;
+         bottom: 0;
+         left: 0;
+         width: 90%;
+         border-bottom: 1px solid #CCCCCC;
+      }
+
+      @media screen and (max-width: 992px) {
+         &::after {
             content: "";
             position: absolute;
             bottom: 0;
             left: 0;
-            width: 90%; 
-            border-bottom: 1px solid #CCCCCC;
-        }
-        @media screen and (max-width: 992px) {
-             &::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%; 
-            border-bottom: 1px solid #CCCCCC;
-        }
-        }
-    }
-    &_bloc1 {
-        display: flex;
-        justify-content: flex-start;
-    }
-    &_section {
-       width: 55%;
-        display: flex;
-        flex-direction: column;
-        @media screen and (max-width: 992px) {
-            width: 80%;
-        }
-        table {
-            height: 0;
-        }
-    }
-    
-    h1 {
-        font-size: 1.8rem;
-        text-align: left;
-        font-weight: bold;
-        color: black;
-        margin: 0;
-    }
-    h2 {
-    font-size: 1.7rem;
-    font-weight: bold;
-    padding: 15px 0 15px 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    color: #ffffff;
-    background: #b00000;
-    border-radius: 1.5rem 0.25rem 0.25rem 0.25rem;
-
-        &::after {
-            content: "";
-            background-image: url('../images/avantages-sociaux-icone.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            width: 25px;
-            height: 25px;
-            margin-right: 20px;
-            transition: transform 0.3s ease;
-        }
-        &.actif::after {
-             transform: rotate(180deg);
-        }
-    }
-    p, span {
-         font-weight: 500;
-         font-family: var(  --titre-police) !important;
-        line-height: 1.5;
-        font-size: 1.15rem !important;
-    }
-        p:has(a) {
-        }
-        p:has(> br:only-child) {
-        display: none;
-    }
-        .avantages_sociaux p:has(> br:only-child) {
-            display: none;
-        }
-        .no-style {
-           all: revert;
-        }
-        a {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-
             width: 100%;
-            min-height: 60px;
-            padding: 12px 18px;
+            border-bottom: 1px solid #CCCCCC;
+         }
+      }
+   }
 
-            box-sizing: border-box;
-            border: 1px solid black;
-            border-radius: 18px;
+   &_bloc1 {
+      display: flex;
+      justify-content: flex-start;
+   }
 
-            color: black;
-            text-decoration: none;
+   &_section {
+      width: 55%;
+      display: flex;
+      flex-direction: column;
 
-            font-size: 1.1rem;
-            font-weight: 500;
+      @media screen and (max-width: 992px) {
+         width: 80%;
+      }
 
-            margin-bottom: 30px;
+      table {
+         height: 0;
+      }
+   }
 
-            transition: background-color 0.2s ease;
- 
-            &:nth-child(0) {
-                display: none;
-            }
-            &:hover {
-                background-color: rgba(0, 0, 0, 0.05);
-            }
+   h1 {
+      font-size: 1.8rem;
+      text-align: left;
+      font-weight: bold;
+      color: black;
+      margin: 0;
+   }
 
-            img {
-                width: 20px;
-                height: 20px;
-            }
-        }
+   h2 {
+      font-size: 1.7rem;
+      font-weight: bold;
+      padding: 15px 0 15px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      color: #ffffff;
+      background: #b00000;
+      border-radius: 1.5rem 0.25rem 0.25rem 0.25rem;
+
+      &::after {
+         content: "";
+         background-image: url('../images/avantages-sociaux-icone.png');
+         background-size: contain;
+         background-repeat: no-repeat;
+         background-position: center;
+         width: 25px;
+         height: 25px;
+         margin-right: 20px;
+         transition: transform 0.3s ease;
+      }
+
+      &.actif::after {
+         transform: rotate(180deg);
+      }
+   }
+
+   p,
+   span {
+      font-weight: 500;
+      font-family: var(--titre-police) !important;
+      line-height: 1.5;
+      font-size: 1.15rem !important;
+   }
+
+   p:has(a) {}
+
+   p:has(> br:only-child) {
+      display: none;
+   }
+
+   .avantages_sociaux p:has(> br:only-child) {
+      display: none;
+   }
+
+   .no-style {
+      all: revert;
+   }
+
+   a {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      width: 100%;
+      min-height: 60px;
+      padding: 12px 18px;
+      box-sizing: border-box;
+      border: 1px solid black;
+      border-radius: 18px;
+      color: black;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 30px;
+      transition: background-color 0.2s ease;
+
+      &:nth-child(0) {
+         display: none;
+      }
+
+      &:hover {
+         background-color: rgba(0, 0, 0, 0.05);
+      }
+
+      img {
+         width: 20px;
+         height: 20px;
+      }
+   }
 }
+
 .avantages_titre {
-    cursor: pointer;
-
-    
+   cursor: pointer;
 }
+
 .avantages_contenu {
-    display: none;
+   display: none;
 }
 
 .avantages_contenu2,
 .avantages_contenu3 {
-    display: block;
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
+   display: block;
+   max-height: 0;
+   overflow: hidden;
+   opacity: 0;
+   transition:
+      max-height 0.5s ease,
+      opacity 0.4s ease;
 
-    transition:
-        max-height 0.5s ease,
-        opacity 0.4s ease;
-    
-    &.ouvert {
-        max-height: 1000px;
-        opacity: 1;
-        
-    }
+   &.ouvert {
+      max-height: 1000px;
+      opacity: 1;
+   }
 }
 
 .avantages_contenu {
-    display: block;
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
+   display: block;
+   max-height: 0;
+   overflow: hidden;
+   opacity: 0;
+   transition:
+      max-height 0.5s ease,
+      opacity 0.4s ease;
 
-    transition:
-        max-height 0.5s ease,
-        opacity 0.4s ease;
-    
-    &.ouvert {
-              max-height: fit-content;
-        opacity: 1;
-        // @media screen and (max-width: 768px) {
-        //     max-height: 1800px !important;
-        // }
-        //   @media screen and (max-width: 700px) {
-        //     max-height: 2000px !important;
-        // }
-        
-    }
+   &.ouvert {
+      max-height: fit-content;
+      opacity: 1;
+      // @media screen and (max-width: 768px) {
+      //     max-height: 1800px !important;
+      // }
+      //   @media screen and (max-width: 700px) {
+      //     max-height: 2000px !important;
+      // }
+   }
 }
-
 
 .avantages_annees {
-    position: relative;
-    width: 100%;
-    margin-bottom: 25px;
+   position: relative;
+   width: 100%;
+   margin-bottom: 25px;
 
+   &_titre {
+      display: grid;
+      grid-template-columns: 60px 1fr 55px;
+      align-items: center;
+      width: 100%;
+      min-height: 55px;
+      padding: 0;
+      background: #9e0000;
+      color: white;
+      border: none;
+      border-radius: 22px 0 22px 0;
+      font-family: var(--titre-police);
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 7px rgba(0, 0, 0, 0.25);
+      transition:
+         border-radius 0.4s ease,
+         box-shadow 0.4s ease,
+         background-color 0.3s ease,
+         transform 0.3s ease;
 
-    &_titre {
-    display: grid;
-    grid-template-columns: 60px 1fr 55px;
-    align-items: center;
+      .img-annees {
+         display: block;
+         width: 23px;
+         height: 23px;
+         object-fit: contain;
+         justify-self: center;
+         transition: transform 0.4s ease;
+      }
 
-    width: 100%;
-    min-height: 55px;
-    padding: 0;
+      img:first-child {
+         width: 25px;
+         height: 25px;
+      }
 
-    background: #9e0000;
-    color: white;
+      span {
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         height: 100%;
+         font-size: 1.2rem;
+         font-weight: 500;
+      }
 
-    border: none;
-    border-radius: 22px 0 22px 0;
+      img:last-child {
+         width: 27px;
+         height: 27px;
+      }
 
-    font-family: var(--titre-police);
-    font-size: 1.2rem;
-    cursor: pointer;
+      &.actif {
+         border-radius: 22px 0 0 0;
+         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
 
-    box-shadow: 0 4px 7px rgba(0, 0, 0, 0.25);
-
-    transition:
-        border-radius 0.4s ease,
-        box-shadow 0.4s ease,
-        background-color 0.3s ease,
-        transform 0.3s ease;
-
-    .img-annees{
-        display: block;
-        width: 23px;
-        height: 23px;
-        object-fit: contain;
-        justify-self: center;
-
-        transition: transform 0.4s ease;
-    }
-
-    img:first-child {
-        width: 25px;
-        height: 25px;
-    }
-
-    span {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 100%;
-        font-size: 1.2rem;
-        font-weight: 500;
-    }
-
-    img:last-child {
-        width: 27px;
-        height: 27px;
-    }
-
-    &.actif {
-        border-radius: 22px 0 0 0;
-
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
-
-        img:first-child {
+         img:first-child {
             transform: rotate(180deg);
-        }
-    }
+         }
+      }
 
-    // Interaction au clic
-    &:active {
-        transform: scale(0.99);
-    }
-}
+      // Interaction au clic
+      &:active {
+         transform: scale(0.99);
+      }
+   }
 
-    // Menu déroulant
-&_menu {
-    display: block;
+   // Menu déroulant
+   &_menu {
+      display: block;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 5px 15px;
+      margin: 0;
+      list-style: none;
+      background: white;
+      border: none;
+      border-radius: 0 0 20px 0;
+      box-shadow: 0 5px 9px rgba(0, 0, 0, 0.25);
+      z-index: 20;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      visibility: hidden;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition:
+         max-height 0.4s ease,
+         opacity 0.3s ease,
+         transform 0.4s ease,
+         visibility 0.4s;
 
-    position: absolute;
-    top: 100%;
-    left: 0;
+      &.ouvert {
+         max-height: 300px;
+         opacity: 1;
+         visibility: visible;
+         transform: translateY(0);
+         pointer-events: auto;
+      }
 
-    width: 100%;
-    box-sizing: border-box;
+      li {
+         margin: 0;
+         padding: 0;
 
-    padding: 5px 15px;
-    margin: 0;
-
-    list-style: none;
-
-    background: white;
-    border: none;
-    border-radius: 0 0 20px 0;
-
-    box-shadow: 0 5px 9px rgba(0, 0, 0, 0.25);
-
-    z-index: 20;
-
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    visibility: hidden;
-
-    transform: translateY(-10px);
-
-    pointer-events: none;
-
-    transition:
-        max-height 0.4s ease,
-        opacity 0.3s ease,
-        transform 0.4s ease,
-        visibility 0.4s;
-
-    &.ouvert {
-        max-height: 300px;
-        opacity: 1;
-        visibility: visible;
-
-        transform: translateY(0);
-
-        pointer-events: auto;
-    }
-
-    li {
-        margin: 0;
-        padding: 0;
-
-        & + li {
+         &+li {
             border-top: 1px solid #c9c9c9;
-        }
+         }
 
-        button {
+         button {
             display: flex;
             align-items: center;
-
             width: 100%;
             min-height: 60px;
-
             padding: 12px 15px;
-
             background: transparent;
             border: none;
-
             text-align: left;
             font-family: var(--titre-police);
             font-size: 1.4rem;
             font-weight: 400;
-
             cursor: pointer;
-
             transition: background-color 0.2s ease;
 
             &:hover {
-                background-color: rgba(0, 0, 0, 0.05);
+               background-color: rgba(0, 0, 0, 0.05);
             }
 
             &.selectionne {
-                font-weight: bold;
+               font-weight: bold;
             }
-        }
-    }
-    }
+         }
+      }
+   }
 }
 
-
 .avantages_documents {
+   a {
+      display: flex;
+      align-items: center;
+      gap: 15px;
 
-    a {
-        display: flex;
-        align-items: center;
-        gap: 15px;
+      img {
+         display: block;
+         width: 20px;
+         height: 20px;
+         object-fit: contain;
+         flex-shrink: 0;
+      }
 
-        img {
-            display: block;
-            width: 20px;
-            height: 20px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
+      span {
+         font-size: 1.1rem !important;
+      }
+   }
 
-        span {
-            font-size: 1.1rem !important;
-        }
-    }
+   p {
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+         opacity 0.3s ease,
+         transform 0.3s ease;
 
-    p {
-        opacity: 1;
-        transform: translateY(0);
-        transition:
-            opacity 0.3s ease,
-            transform 0.3s ease;
+      &.disparition {
+         opacity: 0;
+         transform: translateY(-8px);
+      }
 
-        &.disparition {
-            opacity: 0;
-            transform: translateY(-8px);
-        }
+      &.apparition {
+         animation: apparitionDocument 0.4s ease forwards;
+      }
+   }
 
-        &.apparition {
-            animation: apparitionDocument 0.4s ease forwards;
-        }
-    }
-
-    p[hidden] {
-        display: none !important;
-    }
+   p[hidden] {
+      display: none !important;
+   }
 }
 
 @keyframes apparitionDocument {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
+   from {
+      opacity: 0;
+      transform: translateY(8px);
+   }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
 }
 
 @media screen and (max-width: 992px) {
+   .avantages_sociaux {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
 
-    .avantages_sociaux {
-        width: 100%;
-        max-width: 100%;
-        box-sizing: border-box;
-        &_section {
-            width: 100%;
-        }
-        table {
-            width: 100% !important;
-            max-width: 100%;
-            table-layout: fixed;
-        }
-        tbody,
-        tr {
-            display: block;
-            width: 100%;
-            height: auto !important;
-        }
-        td {
-            display: block;
-            width: 100% !important;
-            max-width: 100%;
-            box-sizing: border-box;
-            overflow-wrap: anywhere;
-        }
-    }
+      &_section {
+         width: 100%;
+      }
 
-    .avantages_annees,
-    .avantages_documents {
-        width: 100%;
-    }
+      table {
+         width: 100% !important;
+         max-width: 100%;
+         table-layout: fixed;
+      }
+
+      tbody,
+      tr {
+         display: block;
+         width: 100%;
+         height: auto !important;
+      }
+
+      td {
+         display: block;
+         width: 100% !important;
+         max-width: 100%;
+         box-sizing: border-box;
+         overflow-wrap: anywhere;
+      }
+   }
+
+   .avantages_annees,
+   .avantages_documents {
+      width: 100%;
+   }
 }
 
-.avantages_annees > p {
-    margin: 0;
-    padding: 0;
+.avantages_annees>p {
+   margin: 0;
+   padding: 0;
 }
 
 @media screen and (max-width: 576px) {
+   .avantages_contenu.ouvert {
+      max-height: fit-content;
+   }
 
-    .avantages_contenu.ouvert{
-       max-height: fit-content;
-    }
+   .avantages_annees_titre {
+      grid-template-columns: 55px 1fr 50px;
+      min-height: 55px;
 
-      .avantages_annees_titre {
-        grid-template-columns: 55px 1fr 50px;
-        min-height: 55px;
+      span {
+         font-size: 1.1rem;
+      }
+   }
 
-        span {
-            font-size: 1.1rem;
-        }
-    }
-
-    .avantages_annees_menu li button {
-        font-size: 1.2rem;
-        min-height: 55px;
-    }
-
+   .avantages_annees_menu li button {
+      font-size: 1.2rem;
+      min-height: 55px;
+   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-    .avantages_annees_menu,
-    .avantages_annees_titre img {
-        transition: none;
-    }
+
+   .avantages_annees_menu,
+   .avantages_annees_titre img {
+      transition: none;
+   }
 }
 
 .avantages_sociaux {
-    .avantages_icone {
-        filter: brightness(0) saturate(100%)
-                invert(10%) sepia(100%)
-                saturate(7000%) hue-rotate(350deg)
-                brightness(60%) contrast(110%);
-    }
+   .avantages_icone {
+      filter: brightness(0) saturate(100%) invert(10%) sepia(100%) saturate(7000%) hue-rotate(350deg) brightness(60%) contrast(110%);
+   }
 }

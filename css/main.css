@@ -1359,18 +1359,21 @@ a {
   background: var(--couleur-item-fonce);
 }
 
-.actualite-single, .comite-single {
+.actualite-single,
+.comite-single {
   color: var(--couleur-texte-pale);
   border-radius: var(--corner-radius) 0 var(--corner-radius) 0;
   margin: 20px 0px;
   transition: all 300ms;
 }
 
-.actualite-single:hover, .comite-single:hover {
+.actualite-single:hover,
+.comite-single:hover {
   scale: 1.01;
 }
 
-.actualite-single, .comite-single {
+.actualite-single,
+.comite-single {
   transition: scale 0.2s ease;
 }
 
@@ -1769,7 +1772,8 @@ section {
 .avantages_sociaux h2.actif::after {
   transform: rotate(180deg);
 }
-.avantages_sociaux p, .avantages_sociaux span {
+.avantages_sociaux p,
+.avantages_sociaux span {
   font-weight: 500;
   font-family: var(--titre-police) !important;
   line-height: 1.5;
