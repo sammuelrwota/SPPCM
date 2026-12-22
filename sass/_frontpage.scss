@@ -121,11 +121,12 @@ a{
 
 .bouton-voir-tout{
   font-size: var(--texte2);
+  background: var(--degrade-couleur);
 }
 
 .bouton-voir-tout:hover,
 .bouton-voir-tout:focus-visible {
-    background-color: var(--couleur-item-fonce);
+    background: var(--couleur-item-fonce);
 }
 
 .actualite-single, .comite-single{

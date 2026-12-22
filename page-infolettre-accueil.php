@@ -251,11 +251,21 @@ unset($mois_liste, $items);
     <?php else : ?>
         <div class="infolettre-layout">
             <aside class="infolettre-sidebar">
-                <select id="filtre-annees" aria-label="Choisir une période">
-                    <?php foreach ($infolettres as $cycle => $mois_liste) : ?>
-                        <option value="<?php echo esc_attr($cycle); ?>"><?php echo esc_html($cycle); ?></option>
-                    <?php endforeach; ?>
-                </select>
+                <div class="filtre-annees">
+                    <button type="button" class="filtre-annees_titre" aria-expanded="false" aria-controls="filtre-annees-menu">
+                        <span class="fleche" aria-hidden="true"></span>
+                        <span class="filtre-annees_texte"><?php echo esc_html(array_key_first($infolettres)); ?></span>
+                    </button>
+                    <ul class="filtre-annees_menu" id="filtre-annees-menu">
+                        <?php foreach (array_keys($infolettres) as $i => $cycle) : ?>
+                            <li>
+                                <button type="button" data-choix="<?php echo esc_attr($cycle); ?>" <?php echo $i === 0 ? 'aria-current="true"' : ''; ?>>
+                                    <?php echo esc_html($cycle); ?>
+                                </button>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
 
                 <?php $first = true; ?>
                 <?php foreach ($infolettres as $cycle => $mois_liste) : ?>
@@ -264,7 +274,7 @@ unset($mois_liste, $items);
                             <div class="groupe-mois">
                                 <button type="button" class="mois-btn" aria-expanded="false">
                                     <span><?php echo esc_html($nom_mois); ?></span>
-                                    <span class="fleche">▾</span>
+                                    <span class="fleche" aria-hidden="true"></span>
                                 </button>
                                 <ul class="liste-dates" hidden>
                                     <?php foreach ($items as $item) : ?>
@@ -283,7 +293,7 @@ unset($mois_liste, $items);
             </aside>
 
             <section class="infolettre-viewer">
-                <p class="placeholder-sway">Sélectionne une date à gauche.</p>
+                <p class="placeholder-sway">Sélectionnez une date pour lire l'infolettre.</p>
             </section>
         </div>
     <?php endif; ?>
@@ -291,26 +301,74 @@ unset($mois_liste, $items);
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    const sel = document.getElementById('filtre-annees');
+    const filtre = document.querySelector('.filtre-annees');
     const groupes = document.querySelectorAll('.groupe-annee');
     const viewer = document.querySelector('.infolettre-viewer');
 
-    if (sel) {
-        sel.addEventListener('change', () => {
-            groupes.forEach(g => {
-                g.hidden = g.dataset.annee !== sel.value;
+    // Ouvre ou ferme un mois (la flèche tourne toute seule en CSS)
+    const basculerMois = (btn, ouvrir) => {
+        btn.setAttribute('aria-expanded', String(ouvrir));
+        btn.nextElementSibling.hidden = !ouvrir;
+    };
+
+    // Ouvre le mois le plus récent de l'année affichée
+    const ouvrirPremierMois = () => {
+        const btn = document.querySelector('.groupe-annee:not([hidden]) .mois-btn');
+        if (btn) basculerMois(btn, true);
+    };
+
+    // Sway refuse son lien normal dans un iframe : il faut l'adresse /s/ID/embed
+    const lienIntegre = (url) => {
+        const m = url.match(/sway\.[^\/]+\/(?:s\/)?([\w-]+)/);
+        return m ? `https://sway.cloud.microsoft/s/${m[1]}/embed?accessible=true` : url;
+    };
+
+    if (filtre) {
+        const titre = filtre.querySelector('.filtre-annees_titre');
+        const texte = filtre.querySelector('.filtre-annees_texte');
+        const menu = filtre.querySelector('.filtre-annees_menu');
+        const choix = menu.querySelectorAll('[data-choix]');
+
+        const basculerMenu = (ouvrir) => {
+            titre.setAttribute('aria-expanded', String(ouvrir));
+            titre.classList.toggle('actif', ouvrir);
+            menu.classList.toggle('ouvert', ouvrir);
+        };
+
+        titre.addEventListener('click', () => {
+            basculerMenu(!menu.classList.contains('ouvert'));
+        });
+
+        choix.forEach(c => {
+            c.addEventListener('click', () => {
+                const annee = c.dataset.choix;
+                texte.textContent = annee;
+                choix.forEach(x => x.removeAttribute('aria-current'));
+                c.setAttribute('aria-current', 'true');
+                groupes.forEach(g => {
+                    g.hidden = g.dataset.annee !== annee;
+                });
+                ouvrirPremierMois();
+                basculerMenu(false);
+                titre.focus();
             });
+        });
+
+        // Ferme le menu avec Échap ou un clic à côté
+        filtre.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                basculerMenu(false);
+                titre.focus();
+            }
+        });
+        document.addEventListener('click', (e) => {
+            if (!filtre.contains(e.target)) basculerMenu(false);
         });
     }
 
     document.querySelectorAll('.mois-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            const ul = btn.nextElementSibling;
-            const open = btn.getAttribute('aria-expanded') === 'true';
-            btn.setAttribute('aria-expanded', String(!open));
-            ul.hidden = open;
-            const fleche = btn.querySelector('.fleche');
-            if (fleche) fleche.textContent = open ? '▾' : '▴';
+            basculerMois(btn, btn.getAttribute('aria-expanded') !== 'true');
         });
     });
 
@@ -318,9 +376,27 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             const url = btn.dataset.url;
             if (!url || !viewer) return;
-            viewer.innerHTML = `<iframe src="${url}" title="Infolettre Sway" loading="lazy" allowfullscreen></iframe>`;
+
+            document.querySelectorAll('.date-btn[aria-current]').forEach(b => b.removeAttribute('aria-current'));
+            btn.setAttribute('aria-current', 'true');
+
+            const iframe = document.createElement('iframe');
+            iframe.src = lienIntegre(url);
+            iframe.title = `Infolettre du ${btn.textContent.trim()}`;
+            iframe.allowFullscreen = true;
+
+            const lien = document.createElement('a');
+            lien.className = 'lien-sway';
+            lien.href = url;
+            lien.target = '_blank';
+            lien.rel = 'noopener';
+            lien.textContent = 'Ouvrir dans Sway (nouvel onglet)';
+
+            viewer.replaceChildren(iframe, lien);
         });
     });
+
+    ouvrirPremierMois();
 });
 </script>
 

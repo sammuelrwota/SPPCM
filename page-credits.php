@@ -27,7 +27,7 @@ $equipe = array(
 	array(
 		'nom'             => 'Ramy Aissiouane',
 		'role'            => 'Multi-tâches',
-		'photo'           => 'ramy.jpg',
+		'photo'           => 'ramy.jpeg',
 		'linkedin'        => 'https://www.linkedin.com/in/ramy-aissiouane-388085359/',
 		'linkedin_texte'  => 'LinkedIn',
 		'portfolio'       => 'https://www.behance.net/ooramy',

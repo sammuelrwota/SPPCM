@@ -2,15 +2,17 @@
 /**
  * Footer du thème enfant SPPCM
  *
- * - Les 3 colonnes de liens sont des menus WordPress (Apparence > Menus).
+ * - Les 3 colonnes de liens : si un menu est assigné dans Apparence > Menus,
+ *   c'est lui qui s'affiche. Sinon, les liens par défaut ci-dessous s'affichent
+ *   (aucune configuration en base de données nécessaire).
  * - Le logo vient de Apparence > Personnaliser > Identité du site.
- * - Les liens des icônes et le texte du copyright viennent de
- *   Apparence > Personnaliser > Pied de page.
+ * - Les liens des icônes et le texte du copyright peuvent être changés dans
+ *   Apparence > Personnaliser > Pied de page (sinon, valeurs par défaut).
  */
 
 $images   = get_stylesheet_directory_uri() . '/images/';
 $facebook = get_theme_mod( 'sppcm_facebook', 'https://www.facebook.com/SPPCM-Syndicat-des-profs-du-Coll%C3%A8ge-de-Maisonneuve-269189569775065/' );
-$courriel = get_theme_mod( 'sppcm_courriel', 'mailto:sppcm@cmaisonneuve.qc.ca' );
+$courriel = get_theme_mod( 'sppcm_courriel', 'sppcm@cmaisonneuve.qc.ca' );
 $csn      = get_theme_mod( 'sppcm_csn', 'https://www.csn.qc.ca/' );
 $fneeq    = get_theme_mod( 'sppcm_fneeq', 'https://fneeq.qc.ca/' );
 $droits   = get_theme_mod(
@@ -18,10 +20,34 @@ $droits   = get_theme_mod(
 	'SPPCM - Le Syndicat des professeures et professeurs du Collège Maisonneuve. Tous droits réservés.'
 );
 
+// Enlève un « mailto: » déjà présent pour éviter « mailto:mailto: ».
+$courriel = preg_replace( '/^mailto:/i', '', trim( $courriel ) );
+
+// Colonnes : titre + liens par défaut (utilisés si aucun menu n'est assigné).
 $colonnes = array(
-	'footer-liens-rapides' => 'Liens rapides',
-	'footer-documentation' => 'Documentation',
-	'footer-a-propos'      => 'À propos',
+	'footer-liens-rapides' => array(
+		'titre' => 'Liens rapides',
+		'liens' => array(
+			'Facebook'             => $facebook,
+			'Adresse électronique' => 'mailto:' . $courriel,
+			'CSN'                  => $csn,
+			'Fneeq'                => $fneeq,
+		),
+	),
+	'footer-documentation' => array(
+		'titre' => 'Documentation',
+		'liens' => array(
+			'Documents (temporaire)' => home_url( '/documentation/' ),
+		),
+	),
+	'footer-a-propos'      => array(
+		'titre' => 'À propos',
+		'liens' => array(
+			'Comité exécutif du SPPCM' => home_url( '/instances-syndicales-et-representants-es-des-enseignants-es/a-propos/' ),
+			'Régie interne'            => home_url( '/publications/regie-interne/' ),
+			'Contact'                  => home_url( '/contact/' ),
+		),
+	),
 );
 ?>
 
@@ -31,10 +57,11 @@ $colonnes = array(
 
 		<!-- Colonnes de liens -->
 		<div class="footer-colonnes">
-			<?php foreach ( $colonnes as $emplacement => $titre ) : ?>
-				<?php if ( has_nav_menu( $emplacement ) ) : ?>
-					<nav class="footer-navigation" aria-label="<?php echo esc_attr( $titre ); ?>">
-						<h2 class="footer-titre"><?php echo esc_html( $titre ); ?></h2>
+			<?php foreach ( $colonnes as $emplacement => $colonne ) : ?>
+				<nav class="footer-navigation" aria-label="<?php echo esc_attr( $colonne['titre'] ); ?>">
+					<h2 class="footer-titre"><?php echo esc_html( $colonne['titre'] ); ?></h2>
+
+					<?php if ( has_nav_menu( $emplacement ) ) : ?>
 						<?php
 						wp_nav_menu( array(
 							'theme_location' => $emplacement,
@@ -44,8 +71,20 @@ $colonnes = array(
 							'fallback_cb'    => false,
 						) );
 						?>
-					</nav>
-				<?php endif; ?>
+					<?php else : ?>
+						<ul class="footer-menu">
+							<?php foreach ( $colonne['liens'] as $texte => $url ) :
+								$externe = 0 === strpos( $url, 'http' ) && 0 !== strpos( $url, home_url() );
+								?>
+								<li>
+									<a href="<?php echo esc_url( $url ); ?>"<?php echo $externe ? ' target="_blank" rel="noopener"' : ''; ?>>
+										<?php echo esc_html( $texte ); ?>
+									</a>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				</nav>
 			<?php endforeach; ?>
 		</div>
 
@@ -57,7 +96,7 @@ $colonnes = array(
 				<?php if ( $facebook ) : ?>
 					<li>
 						<a href="<?php echo esc_url( $facebook ); ?>" target="_blank" rel="noopener">
-							<img src="<?php echo esc_url( $images . 'icone-facebook.svg' ); ?>"
+							<img src="<?php echo esc_url( $images . 'logo_fb.png' ); ?>"
 							     alt="Facebook du SPPCM (nouvel onglet)" width="38" height="38">
 						</a>
 					</li>
@@ -66,7 +105,7 @@ $colonnes = array(
 				<?php if ( $courriel ) : ?>
 					<li>
 						<a href="mailto:<?php echo esc_attr( antispambot( $courriel ) ); ?>">
-							<img src="<?php echo esc_url( $images . 'icone-courriel.svg' ); ?>"
+							<img src="<?php echo esc_url( $images . 'logo_mail.png' ); ?>"
 							     alt="Écrire au SPPCM" width="38" height="38">
 						</a>
 					</li>
@@ -97,7 +136,7 @@ $colonnes = array(
 		<div class="footer-copyright">
 			<p>Copyright &copy; <?php echo esc_html( date_i18n( 'Y' ) ); ?> <?php echo esc_html( $droits ); ?></p>
 
-			<a href="<?php echo home_url('/credits/'); ?>">Site par D.O.R.S.</a>
+			<a href="<?php echo esc_url( home_url( '/credits/' ) ); ?>">Site par D.O.R.S.</a>
 		</div>
 
 	</div>

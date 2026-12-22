@@ -1,62 +1,292 @@
+.infolettre-accueil {
+  padding: 2rem var(--marge-mobile) 4rem;
+  box-sizing: border-box;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+.infolettre-accueil_titre {
+  margin: 0 0 2rem;
+  font-family: var(--titre-police);
+  font-size: var(--titre1);
+  font-weight: var(--titre-black);
+  text-align: center;
+}
+
+// Le grand panneau rouge
 .infolettre-layout {
-    display: flex;
-    gap: 2rem;
-    align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem;
+  border-radius: 50px 0 50px 0;
+  background: var(--degrade-couleur);
 }
 
 .infolettre-sidebar {
-    width: 240px;
-    flex-shrink: 0;
+  width: 100%;
 }
 
-#filtre-annees {
-    width: 100%;
-    padding: 0.4rem 0.6rem;
-    border-radius: 999px;
-    border: 1px solid #333;
-    margin-bottom: 1.5rem;
+// Zone où l'infolettre s'affiche
+.infolettre-viewer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  height: 75vh;
+  min-height: 500px;
+  margin: 0; // annule la marge que main.css donne à toutes les <section>
+  overflow: hidden; // coupe l'iframe pour que les coins arrondis paraissent
+  background: var(--couleur-neutre-moyenne);
+  border-radius: 50px 0 50px 0;
+}
+
+@media (min-width: 1024px) {
+  .infolettre-accueil {
+    padding: 4rem var(--marge-desktop) 6rem;
+  }
+
+  .infolettre-layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.75rem;
+    padding: 3.5rem 3rem 3.5rem 1.25rem;
+  }
+
+  .infolettre-sidebar {
+    flex: 0 0 13rem;
+  }
+
+  .infolettre-viewer {
+    flex: 1;
+    position: sticky; // reste visible quand plusieurs mois sont ouverts
+    top: 7.5rem; // sous le menu
+    height: calc(100vh - 9rem); // jamais plus haut que l'écran
+  }
+}
+
+/* filtre des annees (style de la page avantages sociaux)*/
+.filtre-annees {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+.infolettre-accueil .filtre-annees_titre {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 2.5rem;
+  align-items: center;
+  width: 100%;
+  min-height: 55px;
+  padding: 0;
+  border: none;
+  border-radius: 22px 0 22px 0;
+  background: var(--couleur-item-fonce);
+  box-shadow: 0 4px 7px rgba(0, 0, 0, 0.25);
+  color: var(--couleur-texte-pale);
+  font-family: var(--titre-police);
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-radius 0.4s ease;
+
+  .fleche {
+    justify-self: center;
+    width: 0.6rem;
+    height: 0.6rem;
+    border: solid var(--couleur-texte-pale);
+    border-width: 0 2.5px 2.5px 0;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform 0.4s ease;
+  }
+
+  &.actif {
+    border-radius: 22px 0 0 0;
+
+    .fleche {
+      transform: translateY(25%) rotate(-135deg);
+    }
+  }
+}
+
+.filtre-annees_texte {
+  text-align: center;
+  white-space: nowrap;
+}
+
+// Menu déroulant
+.filtre-annees_menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  width: 100%;
+  max-height: 0;
+  margin: 0;
+  padding: 0 0.75rem;
+  overflow: hidden;
+  border-radius: 0 0 20px 0;
+  background: #fff;
+  box-shadow: 0 5px 9px rgba(0, 0, 0, 0.25);
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition:
+    max-height 0.4s ease,
+    opacity 0.3s ease,
+    transform 0.4s ease,
+    visibility 0.4s;
+
+  &.ouvert {
+    max-height: 320px;
+    overflow-y: auto; // défile s'il y a beaucoup d'années
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  li + li {
+    border-top: 1px solid #c9c9c9;
+  }
+}
+
+.infolettre-accueil .filtre-annees_menu button {
+  width: 100%;
+  min-height: 45px;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--couleur-texte-fonce);
+  font-family: var(--titre-police);
+  font-size: 1.1rem;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  // L'année choisie
+  &[aria-current="true"] {
+    font-weight: 700;
+  }
+}
+
+
+// enleve le style gris des boutons du theme parent
+.infolettre-accueil .mois-btn,
+.infolettre-accueil .date-btn {
+  width: 100%;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--couleur-texte-pale);
+  font-family: var(--texte-police);
+  font-weight: 300;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
 }
 
 .groupe-mois {
-    border-bottom: 1px solid #333;
+  border-bottom: 1px solid var(--couleur-texte-pale);
 }
 
-.mois-btn {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    background: none;
-    border: none;
-    padding: 0.6rem 0;
-    cursor: pointer;
-    font-weight: 600;
+.infolettre-accueil .mois-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.5rem 0.65rem 0;
+  font-size: 1.125rem;
 }
 
+.mois-btn .fleche {
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.35rem;
+  border: solid var(--couleur-texte-pale);
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.mois-btn[aria-expanded="true"] .fleche {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+/*dates et infolettre*/
 .liste-dates {
-    list-style: none;
-    margin: 0;
-    padding: 0 0 0.6rem 0;
+  margin: 0;
+  padding: 0.25rem 0 1rem;
+  border-top: 1px solid var(--couleur-texte-pale);
+  list-style: none;
 }
 
-.date-btn {
-    background: none;
-    border: none;
-    padding: 0.25rem 0;
-    cursor: pointer;
-    text-align: left;
-    width: 100%;
-}
+.infolettre-accueil .date-btn {
+  padding: 0.35rem 0.5rem;
+  font-size: 1rem;
 
-.date-btn:hover {
+  &:hover {
     text-decoration: underline;
+  }
+
+  // La date de l'infolettre affichée
+  &[aria-current="true"] {
+    font-weight: 700;
+    text-decoration: underline;
+  }
 }
 
-.infolettre-viewer {
-    flex: 1;
-    min-height: 600px;
-    background: #888;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
+.infolettre-viewer iframe {
+  display: block;
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  border: 0;
+}
+
+.placeholder-sway {
+  margin: 0;
+  padding: 1rem;
+  color: var(--couleur-texte-pale);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.infolettre-accueil .lien-sway {
+  padding: 0.75rem 1rem;
+  background: var(--couleur-neutre-foncee);
+  color: var(--couleur-texte-pale);
+  text-align: center;
+}
+
+/* --- 5. Accessibilité --- */
+
+// Contour visible au clavier
+.infolettre-accueil .mois-btn:focus-visible,
+.infolettre-accueil .date-btn:focus-visible,
+.infolettre-accueil .filtre-annees_titre:focus-visible {
+  outline: 2px solid var(--couleur-texte-pale);
+  outline-offset: 2px;
+}
+
+.infolettre-accueil .filtre-annees_menu button:focus-visible {
+  outline: 2px solid var(--couleur-item-fonce);
+  outline-offset: -2px;
+}
+
+// Pas d'animation si la personne l'a désactivée sur son appareil
+@media (prefers-reduced-motion: reduce) {
+  .filtre-annees_menu,
+  .infolettre-accueil .filtre-annees_titre,
+  .infolettre-accueil .filtre-annees_titre .fleche {
+    transition: none;
+  }
 }
