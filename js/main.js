@@ -34,13 +34,27 @@ function initialiserMenu() {
 
   if (!bouton || !navigation || !boutonFermer) return () => {};
 
+  const fermer = () => {
+    navigation.classList.remove("ouvert");
+    bouton.setAttribute("aria-expanded", "false");
+    bouton.setAttribute("aria-label", "Ouvrir le menu");
+    navigation
+      .querySelectorAll(".sous-menu-ouvert")
+      .forEach((item) => item.classList.remove("sous-menu-ouvert"));
+  };
+
   const fermerSousMenusSauf = (actif) => {
     navigation
-      .querySelectorAll(".menu-item-has-children.sous-menu-ouvert, .page_item_has_children.sous-menu-ouvert")
+      .querySelectorAll(
+        ".menu-item-has-children.sous-menu-ouvert, .page_item_has_children.sous-menu-ouvert",
+      )
       .forEach((item) => {
         if (item === actif) return;
         item.classList.remove("sous-menu-ouvert");
         item.querySelector(":scope > .sub-menu")?.classList.remove("ouvert");
+        item
+          .querySelector(":scope > a")
+          ?.setAttribute("aria-expanded", "false");
         item.querySelector(":scope > a")?.setAttribute("aria-expanded", "false");
       });
   };
@@ -54,7 +68,9 @@ function initialiserMenu() {
 
     const synchroniserLiens = () => {
     navigation
-      .querySelectorAll(".menu-item-has-children > a, .page_item_has_children > a")
+      .querySelectorAll(
+        ".menu-item-has-children > a, .page_item_has_children > a",
+      )
       .forEach((lien) => {
         lien.setAttribute("href", "#");
         lien.setAttribute("role", "button");
@@ -78,7 +94,10 @@ function initialiserMenu() {
     const ouvrir = !navigation.classList.contains("ouvert");
     navigation.classList.toggle("ouvert", ouvrir);
     bouton.setAttribute("aria-expanded", String(ouvrir));
-    bouton.setAttribute("aria-label", ouvrir ? "Fermer le menu" : "Ouvrir le menu");
+    bouton.setAttribute(
+      "aria-label",
+      ouvrir ? "Fermer le menu" : "Ouvrir le menu",
+    );
     if (ouvrir) boutonFermer.focus();
   });
 
@@ -117,8 +136,11 @@ function initialiserMenu() {
 
 
   navigation.addEventListener("keydown", (event) => {
-    if (requeteDesktop.matches || (event.key !== "Enter" && event.key !== " ")) return;
-    const lien = event.target.closest(".menu-item-has-children > a, .page_item_has_children > a");
+    if (requeteDesktop.matches || (event.key !== "Enter" && event.key !== " "))
+      return;
+    const lien = event.target.closest(
+      ".menu-item-has-children > a, .page_item_has_children > a",
+    );
     if (!lien) return;
     event.preventDefault();
     lien.click();
@@ -157,7 +179,10 @@ function initialiserRecherche(fermerMenu) {
     if (!formulaire || !champ) return;
     formulaire.classList.toggle("est-ouverte", ouvrir);
     bouton.setAttribute("aria-expanded", String(ouvrir));
-    bouton.setAttribute("aria-label", ouvrir ? "Lancer la recherche" : "Ouvrir la recherche");
+    bouton.setAttribute(
+      "aria-label",
+      ouvrir ? "Lancer la recherche" : "Ouvrir la recherche",
+    );
     if (ouvrir) {
       fermerMenu();
       champ.focus();
@@ -239,7 +264,9 @@ function initialiserTitre() {
 function initialiserRetourHaut() {
   const bouton = document.querySelector(".bouton-retour-haut");
   if (!bouton) return;
-  bouton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  bouton.addEventListener("click", () =>
+    window.scrollTo({ top: 0, behavior: "smooth" }),
+  );
 }
 
 function initialiserComiteExecutif() {
@@ -259,9 +286,15 @@ function initialiserComiteExecutif() {
       texte.style.removeProperty("width");
       membre.style.removeProperty("height");
 
-      const nombreMots = texte.textContent.trim().split(/\s+/).filter(Boolean).length;
+      const nombreMots = texte.textContent
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean).length;
       const texteDeborde = requeteMobile.matches
-        ? texte.scrollHeight > (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) * 17
+        ? texte.scrollHeight >
+          (parseFloat(getComputedStyle(document.documentElement).fontSize) ||
+            16) *
+            17
         : nombreMots > 50;
 
       membre.classList.toggle("comite-mobile-repliable", texteDeborde);
@@ -277,23 +310,38 @@ function initialiserComiteExecutif() {
         bouton = document.createElement("button");
         bouton.type = "button";
         bouton.className = "comite-membre-toggle";
-        bouton.innerHTML = '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
+        bouton.innerHTML =
+          '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
         bouton.addEventListener("click", () => {
           const ouvert = membre.classList.toggle("est-ouvert");
           bouton.setAttribute("aria-expanded", String(ouvert));
+          bouton.setAttribute(
+            "aria-label",
+            ouvert ? "Réduire le texte" : "Afficher tout le texte",
+          );
 
           bouton.setAttribute("aria-label", ouvert ? "Réduire le texte" : "Afficher tout le texte");
         });
         membre.querySelector("td:last-child")?.appendChild(bouton);
       }
 
-      bouton.setAttribute("aria-expanded", String(membre.classList.contains("est-ouvert")));
-      bouton.setAttribute("aria-label", membre.classList.contains("est-ouvert") ? "Réduire le texte" : "Afficher tout le texte");
+      bouton.setAttribute(
+        "aria-expanded",
+        String(membre.classList.contains("est-ouvert")),
+      );
+      bouton.setAttribute(
+        "aria-label",
+        membre.classList.contains("est-ouvert")
+          ? "Réduire le texte"
+          : "Afficher tout le texte",
+      );
     });
   };
 
   requeteMobile.addEventListener("change", mettreAJour);
-  window.addEventListener("resize", () => window.requestAnimationFrame(mettreAJour));
+  window.addEventListener("resize", () =>
+    window.requestAnimationFrame(mettreAJour),
+  );
   window.addEventListener("load", mettreAJour);
   document.fonts?.ready.then(mettreAJour);
   mettreAJour();
@@ -341,16 +389,14 @@ window.addEventListener("resize", gererAffichageTitre);
 
 // Défiler vers le haut lorsque la flèche est cliquée
 if (titreDesktop && titreMobile) {
-  titreDesktop.addEventListener("click", function () {
-  });
+  titreDesktop.addEventListener("click", function () {});
 
-let boutonRetourHaut = document.querySelector(".bouton-retour-haut");
+  let boutonRetourHaut = document.querySelector(".bouton-retour-haut");
 
   // Exécuter au chargement et à chaque redimensionnement
   gererAffichageTitre();
   window.addEventListener("resize", gererAffichageTitre);
 }
-
 
 /******* TEXTE DÉROULANT COMITÉ ÉXÉCUTIF MOBILE ********** */
 function initialiserComiteMobile() {
@@ -370,7 +416,10 @@ function initialiserComiteMobile() {
         texte.style.removeProperty("max-height");
         texte.style.removeProperty("overflow");
 
-        const nombreMots = texte.textContent.trim().split(/\s+/).filter(Boolean).length;
+        const nombreMots = texte.textContent
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean).length;
         const texteDeborde = nombreMots > 50;
         membre.classList.toggle("comite-mobile-repliable", texteDeborde);
 
@@ -542,7 +591,10 @@ boutonRetourHaut.addEventListener("click", function () {
       texte.style.removeProperty("width");
 
       if (!requeteMobile.matches) {
-        const nombreMots = texte.textContent.trim().split(/\s+/).filter(Boolean).length;
+        const nombreMots = texte.textContent
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean).length;
         const texteDeborde = nombreMots > 50;
 
         membre.classList.toggle("comite-mobile-repliable", texteDeborde);
@@ -560,12 +612,16 @@ boutonRetourHaut.addEventListener("click", function () {
           bouton.className = "comite-membre-toggle";
           bouton.setAttribute("aria-expanded", "false");
           bouton.setAttribute("aria-label", "Afficher tout le texte");
-          bouton.innerHTML = '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
+          bouton.innerHTML =
+            '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
 
           bouton.addEventListener("click", () => {
             const estOuvert = membre.classList.toggle("est-ouvert");
             bouton.setAttribute("aria-expanded", String(estOuvert));
-            bouton.setAttribute("aria-label", estOuvert ? "Réduire le texte" : "Afficher tout le texte");
+            bouton.setAttribute(
+              "aria-label",
+              estOuvert ? "Réduire le texte" : "Afficher tout le texte",
+            );
 
             if (estOuvert) {
               texte.style.height = "auto";
@@ -587,8 +643,11 @@ boutonRetourHaut.addEventListener("click", function () {
       const hauteurNaturelle = texte.scrollHeight;
       texte.classList.remove("mesure-comite-mobile");
 
-      const tailleRacine = parseFloat(getComputedStyle(document.documentElement).fontSize);
-      const hauteurPliee = 17 * (Number.isFinite(tailleRacine) ? tailleRacine : 16);
+      const tailleRacine = parseFloat(
+        getComputedStyle(document.documentElement).fontSize,
+      );
+      const hauteurPliee =
+        17 * (Number.isFinite(tailleRacine) ? tailleRacine : 16);
       const texteDeborde = hauteurNaturelle > hauteurPliee + 1;
       membre.classList.toggle("comite-mobile-repliable", texteDeborde);
 
@@ -605,18 +664,25 @@ boutonRetourHaut.addEventListener("click", function () {
         bouton.className = "comite-membre-toggle";
         bouton.setAttribute("aria-expanded", "false");
         bouton.setAttribute("aria-label", "Afficher tout le texte");
-        bouton.innerHTML = '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
+        bouton.innerHTML =
+          '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
 
         bouton.addEventListener("click", () => {
           const estOuvert = membre.classList.toggle("est-ouvert");
           bouton.setAttribute("aria-expanded", String(estOuvert));
-          bouton.setAttribute("aria-label", estOuvert ? "Réduire le texte" : "Afficher tout le texte");
+          bouton.setAttribute(
+            "aria-label",
+            estOuvert ? "Réduire le texte" : "Afficher tout le texte",
+          );
         });
 
         membre.querySelector("td:last-child")?.appendChild(bouton);
       }
 
-      bouton.setAttribute("aria-expanded", String(membre.classList.contains("est-ouvert")));
+      bouton.setAttribute(
+        "aria-expanded",
+        String(membre.classList.contains("est-ouvert")),
+      );
     });
   }
 

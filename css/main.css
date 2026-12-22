@@ -27,7 +27,7 @@
 /*------------Styles des couleurs utilisées dans la page------------------*/
 :root {
   --couleur-de-fond: rgba(234, 235, 235, 1);
-  --couleur-item-pale: rgba(255, 60, 46, 1);
+  --couleur-item-pale: rgb(255, 60, 46);
   --couleur-item-fonce: rgb(158, 0, 0);
   --couleur-neutre-foncee:rgba(64, 64, 64, 1);
   --couleur-neutre-moyenne: rgba(128, 128, 128, 1);
@@ -229,7 +229,6 @@ body {
 }
 
 .site-header {
-  background-color: var(--couleur-neutre-pale);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1301,6 +1300,7 @@ p {
 
 .image-front {
   width: 100%;
+  height: 50vh;
   border-radius: 40px 0 40px 0;
   margin: 20px auto;
 }
@@ -1319,6 +1319,10 @@ a {
 .infolettre-single {
   margin: 20px 0px;
   color: var(--couleur-neutre-foncee);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
 }
 .infolettre-single .infos-infolettre h3 {
   margin: 0 0 5px 0;
@@ -1326,11 +1330,14 @@ a {
 .infolettre-single .infos-infolettre h3 a {
   color: var(--couleur-item-pale);
 }
-.infolettre-single .infos-infolettre h3 a:hover {
-  color: var(--couleur-item-fonce);
-}
 .infolettre-single .infos-infolettre p {
   margin: 0;
+}
+.infolettre-single:hover .infos-infolettre h3 a, .infolettre-single:focus-within .infos-infolettre h3 a {
+  color: var(--couleur-item-fonce);
+}
+.infolettre-single:hover img, .infolettre-single:focus-within img {
+  filter: brightness(61%);
 }
 .infolettre-single {
   border-bottom: var(--couleur-neutre-pale) 2px solid;
@@ -1390,30 +1397,39 @@ a {
 }
 
 .comite-single {
+  position: relative;
+  flex: 0 0 50vw;
   width: 50vw;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  flex-wrap: nowrap;
-  justify-content: center;
-  background: var(--degrade-neutre);
-  padding: 2px 40px 20px 20px;
+  padding: 30px;
+  margin: 0;
+  background: #fff;
+  border: 1px solid #eae5e3;
+  border-radius: 22px 4px 22px 4px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+  cursor: pointer;
 }
-.comite-single h3 {
+.comite-single.comite-vie .comite-vie_entete {
+  margin-bottom: 22px;
+}
+.comite-single.comite-vie h3 {
   line-height: clamp(22px, 1.6rem, 28px);
-  margin-bottom: -1vh;
+  font-family: var(--titre-police);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #252525;
+  margin: 0 0 22px;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  display: block;
+  cursor: default;
 }
-.comite-single p {
-  line-height: clamp(16px, 1.2rem, 22px);
-  margin-bottom: 0.5rem;
-}
-.comite-single a {
-  font-family: var(--texte-police);
-  font-weight: var(--texte-regulier);
-  color: var(--couleur-texte-pale);
-  text-decoration: underline;
-}
-.comite-single p, .comite-single a {
-  font-size: var(--texte3);
+.comite-single.comite-vie .comite-vie_responsable {
+  margin-bottom: 0;
 }
 
 .comite-single:hover {
@@ -2320,7 +2336,7 @@ section {
   margin: 0;
   box-sizing: border-box;
   background: #fff;
-  border: 1px solid #eae5e3;
+  border: 1px solid #9e0000;
   border-radius: 22px 4px 22px 4px;
   overflow: hidden;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
@@ -2595,6 +2611,63 @@ section {
   padding: 0 1rem 1rem;
 }
 
+.page-actualites .pagination {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  width: fit-content;
+  margin: 3rem auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--couleur-neutre-moyenne);
+}
+.page-actualites .pagination .page-numbers {
+  font-family: var(--texte-police);
+  font-weight: var(--texte-gras);
+  color: var(--couleur-texte-fonce);
+}
+.page-actualites .pagination .page-numbers.current {
+  color: var(--couleur-item-fonce);
+}
+
+.recherche-actualites {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.recherche-actualites label {
+  width: 100%;
+  font-family: var(--texte-police);
+  font-weight: var(--texte-gras);
+}
+.recherche-actualites input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--couleur-neutre-moyenne);
+  border-radius: var(--bouton-radius);
+  font-family: var(--texte-police);
+  font-size: var(--texte3);
+}
+.recherche-actualites button {
+  border: none;
+  padding: 0.6rem 1.5rem;
+  color: var(--couleur-texte-pale);
+  font-family: var(--titre-police);
+  font-weight: var(--titre-gras);
+  cursor: pointer;
+}
+
+.page-actualites .infos-article h3 {
+  font-size: var(--titre5);
+  line-height: 1.3;
+}
+
+.page-actualites .infos-article p {
+  font-size: var(--texte4);
+}
+
 .carte-actualite:hover {
   scale: 1.01;
 }
@@ -2653,6 +2726,11 @@ section {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: var(--gap-grid-desktop);
+  }
+}
+@media (min-width: 1024px) {
+  .page-actualites .article {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 scss .page-actualites {
@@ -3357,6 +3435,69 @@ h1.comite_executif_titre {
     animation: none !important;
     transition: none !important;
   }
+}/*# sourceMappingURL=main.css.map */
+}
+.infolettre-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.infolettre-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+}
+
+#filtre-annees {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid #333;
+  margin-bottom: 1.5rem;
+}
+
+.groupe-mois {
+  border-bottom: 1px solid #333;
+}
+
+.mois-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  padding: 0.6rem 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.liste-dates {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0.6rem 0;
+}
+
+.date-btn {
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+.date-btn:hover {
+  text-decoration: underline;
+}
+
+.infolettre-viewer {
+  flex: 1;
+  min-height: 600px;
+  background: #888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
 }
 
 /*# sourceMappingURL=main.css.map */
