@@ -59,12 +59,12 @@ function initialiserMenu() {
       });
   };
 
-  const fermer = () => {
-    navigation.classList.remove("ouvert");
-    bouton.setAttribute("aria-expanded", "false");
-    bouton.setAttribute("aria-label", "Ouvrir le menu");
-    fermerSousMenusSauf(null);
-  };
+  // const fermer = () => {
+  //   navigation.classList.remove("ouvert");
+  //   bouton.setAttribute("aria-expanded", "false");
+  //   bouton.setAttribute("aria-label", "Ouvrir le menu");
+  //   fermerSousMenusSauf(null);
+  // };
 
     const synchroniserLiens = () => {
     navigation

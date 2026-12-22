@@ -1,4 +1,3 @@
-
 <?php
 get_header();
 
@@ -127,168 +126,122 @@ $images   = get_stylesheet_directory_uri() . '/images/';
             Toutes les actualités
         </a>
     </section>
-    
-<section class="vie-syndicale">
 
-    <h2>Vie syndicale</h2>
+    <section class="vie-syndicale">
 
-                        <?php if ($email_comite !== '') : ?>
-                            <a href="mailto:<?php $email_comite ?>"><?php echo esc_html($email_comite); ?></a>
-                        <?php endif; ?>
-                    </article>
-                <?php }
-                wp_reset_postdata(); ?>
-            </div>
-            <div class="comite">
-                <?php
-                $comites = new WP_Query(array(
-                    'post_type'      => 'comite',
-                    'post_status'    => 'publish',
-                    'posts_per_page' => -1,
-                    'orderby'        => 'menu_order',
-                    'order'          => 'ASC',
-                ));
+        <h2>Vie syndicale</h2>
 
-                while ($comites->have_posts()) {
-                    $comites->the_post();
-                    $nom_comite         = get_post_meta(get_the_ID(), 'nom_comite', true);
-                    $responsable_comite = get_post_meta(get_the_ID(), 'responsable_comite', true);
-                    $email_comite       = get_post_meta(get_the_ID(), 'email_comite', true);
-                    $point_1_comite        = get_post_meta(get_the_ID(), 'point_1_comite', true);
-                    $point_2_comite        = get_post_meta(get_the_ID(), 'point_2_comite', true);
-                    $point_3_comite        = get_post_meta(get_the_ID(), 'point_3_comite', true);
-                    $point_4_comite        = get_post_meta(get_the_ID(), 'point_4_comite', true);
-                    $point_5_comite        = get_post_meta(get_the_ID(), 'point_5_comite', true);
-                ?>
-                    <article class="comite-single ombre">
-                        <?php if ($nom_comite !== '') : ?>
-                            <h3><?php echo esc_html($nom_comite); ?></h4>
-                            <?php endif; ?>
-
-                            <?php if ($responsable_comite !== '') : ?>
-                                <p><?php echo esc_html($responsable_comite); ?></p>
-                            <?php endif; ?>
-
-                            <?php if ($email_comite !== '') : ?>
-                                <a href="mailto:<?php $email_comite ?>"><?php echo esc_html($email_comite); ?></a>
-                            <?php endif; ?>
-                    </article>
-                <?php }
-                wp_reset_postdata(); ?>
-            </div>
-    <div class="marquee">
-
-        <?php
-        $comites = new WP_Query(array(
-            'post_type'      => 'comite',
-            'post_status'    => 'publish',
-            'posts_per_page' => -1,
-            'orderby'        => 'menu_order',
-            'order'          => 'ASC',
-        ));
-
-        $numero = 1;
-        ?>
-
-        <div class="comite">
-
-            <?php while ($comites->have_posts()) :
-                $comites->the_post();
-
-                $nom_comite = get_post_meta(get_the_ID(), 'nom_comite', true);
-                $responsable_comite = get_post_meta(get_the_ID(), 'responsable_comite', true);
-                $email_comite = get_post_meta(get_the_ID(), 'email_comite', true);
-
-                $icone = 'users';
-
-                if (stripos($nom_comite, 'intelligence artificielle') !== false) {
-                    $icone = 'brain-circuit';
-                } elseif (stripos($nom_comite, 'féministe') !== false) {
-                    $icone = 'female';
-                } elseif (stripos($nom_comite, 'consultation') !== false) {
-                    $icone = 'clipboard-list';
-                } elseif (stripos($nom_comite, 'mobilisation') !== false) {
-                    $icone = 'megaphone';
-                } elseif (stripos($nom_comite, 'diversité') !== false) {
-                    $icone = 'heart-handshake';
-                } elseif (stripos($nom_comite, 'vert') !== false) {
-                    $icone = 'leaf';
-                }
-            ?>
-
-                <article class="comite-single comite-vie">
-
-                    <div class="comite-vie_entete">
-
-                        <div class="comite-vie_icone">
-                          
-                    <?php if ($icone === 'female') : ?>
-
-                        <img
-                            src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/female.png'); ?>"
-                            alt=""
-                            loading="lazy"
-                        >
-
-                    <?php else : ?>
-
-                        <img
-                            src="<?php echo esc_url('https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/' . $icone . '.svg'); ?>"
-                            alt=""
-                            loading="lazy"
-                        >
-
-                    <?php endif; ?>
-                        </div>
-
-                        <span class="comite-vie_numero">
-                            <?php echo esc_html(sprintf('%02d', $numero)); ?>
-                        </span>
-
-                    </div>
-
-                    <?php if ($nom_comite !== '') : ?>
-                        <h3><?php echo esc_html($nom_comite); ?></h3>
-                    <?php endif; ?>
-
-                    <?php if ($responsable_comite !== '' || $email_comite !== '') : ?>
-
-                        <div class="comite-vie_responsable">
-
-                            <span>Responsable du comité</span>
-
-                            <?php if ($responsable_comite !== '') : ?>
-                                <strong><?php echo esc_html($responsable_comite); ?></strong>
-                            <?php endif; ?>
-
-                            <?php if ($email_comite !== '') : ?>
-                                <a href="mailto:<?php echo esc_attr($email_comite); ?>">
-                                    <?php echo esc_html($email_comite); ?>
-                                </a>
-                            <?php endif; ?>
-
-                        </div>
-
-                    <?php endif; ?>
-
-                </article>
+        <div class="marquee">
 
             <?php
-                $numero++;
-            endwhile;
+            $comites = new WP_Query(array(
+                'post_type'      => 'comite',
+                'post_status'    => 'publish',
+                'posts_per_page' => -1,
+                'orderby'        => 'menu_order',
+                'order'          => 'ASC',
+            ));
+
+            $numero = 1;
             ?>
+
+            <div class="comite">
+
+                <?php while ($comites->have_posts()) :
+                    $comites->the_post();
+
+                    $nom_comite = get_post_meta(get_the_ID(), 'nom_comite', true);
+                    $responsable_comite = get_post_meta(get_the_ID(), 'responsable_comite', true);
+                    $email_comite = get_post_meta(get_the_ID(), 'email_comite', true);
+
+                    $icone = 'users';
+
+                    if (stripos($nom_comite, 'intelligence artificielle') !== false) {
+                        $icone = 'brain-circuit';
+                    } elseif (stripos($nom_comite, 'féministe') !== false) {
+                        $icone = 'female';
+                    } elseif (stripos($nom_comite, 'consultation') !== false) {
+                        $icone = 'clipboard-list';
+                    } elseif (stripos($nom_comite, 'mobilisation') !== false) {
+                        $icone = 'megaphone';
+                    } elseif (stripos($nom_comite, 'diversité') !== false) {
+                        $icone = 'heart-handshake';
+                    } elseif (stripos($nom_comite, 'vert') !== false) {
+                        $icone = 'leaf';
+                    }
+                ?>
+
+                    <article class="comite-single comite-vie">
+
+                        <div class="comite-vie_entete">
+
+                            <div class="comite-vie_icone">
+
+                                <?php if ($icone === 'female') : ?>
+
+                                    <img
+                                        src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/female.png'); ?>"
+                                        alt=""
+                                        loading="lazy">
+
+                                <?php else : ?>
+
+                                    <img
+                                        src="<?php echo esc_url('https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/' . $icone . '.svg'); ?>"
+                                        alt=""
+                                        loading="lazy">
+
+                                <?php endif; ?>
+                            </div>
+
+                            <span class="comite-vie_numero">
+                                <?php echo esc_html(sprintf('%02d', $numero)); ?>
+                            </span>
+
+                        </div>
+
+                        <?php if ($nom_comite !== '') : ?>
+                            <h3><?php echo esc_html($nom_comite); ?></h3>
+                        <?php endif; ?>
+
+                        <?php if ($responsable_comite !== '' || $email_comite !== '') : ?>
+
+                            <div class="comite-vie_responsable">
+
+                                <span>Responsable du comité</span>
+
+                                <?php if ($responsable_comite !== '') : ?>
+                                    <strong><?php echo esc_html($responsable_comite); ?></strong>
+                                <?php endif; ?>
+
+                                <?php if ($email_comite !== '') : ?>
+                                    <a href="mailto:<?php echo esc_attr($email_comite); ?>">
+                                        <?php echo esc_html($email_comite); ?>
+                                    </a>
+                                <?php endif; ?>
+
+                            </div>
+
+                        <?php endif; ?>
+
+                    </article>
+
+                <?php
+                    $numero++;
+                endwhile;
+                ?>
+
+            </div>
+
+            <?php wp_reset_postdata(); ?>
 
         </div>
 
-        <?php wp_reset_postdata(); ?>
+        <a class="bouton bouton-voir-tout" href="<?php echo esc_url(home_url('/vie-syndicale/')); ?>">
+            Tous les comités
+        </a>
 
-    </div>
-
-    <a class="bouton bouton-voir-tout" href="<?php echo esc_url(home_url('/vie-syndicale/')); ?>">
-        Tous les comités
-    </a>
-
-</section>
+    </section>
 
 </main>
 
@@ -316,6 +269,10 @@ get_footer();
         } else if (compteurImage == 2) {
             imageAccueil.src =
                 "<?php echo esc_url($images . 'image-accueil-3.jpg'); ?>";
+            compteurImage++;
+        } else if (compteurImage == 3) {
+            imageAccueil.src =
+                "<?php echo esc_url($images . 'image-accueil-4.jpg'); ?>";
             compteurImage = 0;
         }
     }
