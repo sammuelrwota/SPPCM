@@ -4,7 +4,7 @@
 /*------------Styles des couleurs utilisées dans la page------------------*/
 :root {
   --couleur-de-fond: rgba(234, 235, 235, 1);
-  --couleur-item-pale: rgba(255, 60, 46, 1);
+  --couleur-item-pale: rgb(255, 60, 46);
   --couleur-item-fonce: rgb(158, 0, 0);
   --couleur-neutre-foncee:rgba(64, 64, 64, 1);
   --couleur-neutre-moyenne: rgba(128, 128, 128, 1);
@@ -138,6 +138,11 @@ h1{
 h2{
   font-family: var(--titre2);
   line-height: var(--titre-interligne);
+}
+
+html, body {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
 }
 
 body, textarea {

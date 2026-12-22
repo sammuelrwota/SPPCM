@@ -15,17 +15,16 @@ new Avantages();
 
 function initialiserEntete() {
   const entete = document.querySelector(".site-header");
-  const requeteDesktop = window.matchMedia("(min-width: 1024px)");
   if (!entete) return;
 
   const actualiser = () => {
-    entete.classList.toggle("defile", requeteDesktop.matches && window.scrollY > 40);
+    entete.classList.toggle("defile", window.scrollY > 40);
   };
 
   window.addEventListener("scroll", actualiser, { passive: true });
-  requeteDesktop.addEventListener("change", actualiser);
   actualiser();
 }
+
 
 function initialiserMenu() {
   const bouton = document.querySelector(".bouton-menu");
@@ -39,85 +38,109 @@ function initialiserMenu() {
     navigation.classList.remove("ouvert");
     bouton.setAttribute("aria-expanded", "false");
     bouton.setAttribute("aria-label", "Ouvrir le menu");
-    navigation.querySelectorAll(".sous-menu-ouvert").forEach((item) => item.classList.remove("sous-menu-ouvert"));
+    navigation
+      .querySelectorAll(".sous-menu-ouvert")
+      .forEach((item) => item.classList.remove("sous-menu-ouvert"));
   };
 
   const fermerSousMenusSauf = (actif) => {
     navigation
-      .querySelectorAll(".menu-item-has-children.sous-menu-ouvert, .page_item_has_children.sous-menu-ouvert")
+      .querySelectorAll(
+        ".menu-item-has-children.sous-menu-ouvert, .page_item_has_children.sous-menu-ouvert",
+      )
       .forEach((item) => {
         if (item === actif) return;
         item.classList.remove("sous-menu-ouvert");
-        item.querySelector(':scope > .sub-menu')?.classList.remove("ouvert");
-        item.querySelector(':scope > a')?.setAttribute("aria-expanded", "false");
+        item.querySelector(":scope > .sub-menu")?.classList.remove("ouvert");
+        item
+          .querySelector(":scope > a")
+          ?.setAttribute("aria-expanded", "false");
+        item.querySelector(":scope > a")?.setAttribute("aria-expanded", "false");
       });
   };
 
-  const synchroniserLiens = () => {
+  // const fermer = () => {
+  //   navigation.classList.remove("ouvert");
+  //   bouton.setAttribute("aria-expanded", "false");
+  //   bouton.setAttribute("aria-label", "Ouvrir le menu");
+  //   fermerSousMenusSauf(null);
+  // };
+
+    const synchroniserLiens = () => {
     navigation
-      .querySelectorAll(".menu-item-has-children > a, .page_item_has_children > a")
+      .querySelectorAll(
+        ".menu-item-has-children > a, .page_item_has_children > a",
+      )
       .forEach((lien) => {
+        lien.setAttribute("href", "#");
+        lien.setAttribute("role", "button");
+        lien.setAttribute("aria-haspopup", "true");
+        lien.removeAttribute("aria-disabled");
+        lien.removeAttribute("tabindex");
+
         if (requeteDesktop.matches) {
-          if (lien.dataset.hrefOriginal) {
-            lien.setAttribute("href", lien.dataset.hrefOriginal);
-            delete lien.dataset.hrefOriginal;
-          }
-          lien.removeAttribute("role");
-          lien.removeAttribute("aria-haspopup");
           lien.removeAttribute("aria-expanded");
-          lien.removeAttribute("aria-disabled");
-          lien.removeAttribute("tabindex");
         } else {
-          if (!lien.dataset.hrefOriginal) lien.dataset.hrefOriginal = lien.getAttribute("href") || "";
-          lien.removeAttribute("href");
-          lien.setAttribute("role", "button");
-          lien.setAttribute("tabindex", "0");
-          lien.setAttribute("aria-haspopup", "true");
-          lien.setAttribute("aria-expanded", "false");
-          lien.setAttribute("aria-disabled", "true");
+          const estOuvert = lien.parentElement?.classList.contains("sous-menu-ouvert");
+          lien.setAttribute("aria-expanded", String(Boolean(estOuvert)));
         }
       });
 
     if (requeteDesktop.matches) fermer();
   };
 
-  bouton.addEventListener("click", () => {
+   bouton.addEventListener("click", (event) => {
+    event.preventDefault();
     const ouvrir = !navigation.classList.contains("ouvert");
     navigation.classList.toggle("ouvert", ouvrir);
     bouton.setAttribute("aria-expanded", String(ouvrir));
-    bouton.setAttribute("aria-label", ouvrir ? "Fermer le menu" : "Ouvrir le menu");
+    bouton.setAttribute(
+      "aria-label",
+      ouvrir ? "Fermer le menu" : "Ouvrir le menu",
+    );
     if (ouvrir) boutonFermer.focus();
   });
 
-  boutonFermer.addEventListener("click", () => {
+  boutonFermer.addEventListener("click", (event) => {
+    event.preventDefault();
     fermer();
     bouton.focus();
   });
 
-  navigation.addEventListener("click", (event) => {
-    const lien = event.target.closest("a");
-    if (!lien) return;
+  navigation.addEventListener(
+    "click",
+    (event) => {
+      const lien = event.target.closest("a");
+      if (!lien) return;
 
-    const parent = lien.closest(".menu-item-has-children, .page_item_has_children");
-    if (parent && lien.parentElement === parent && !requeteDesktop.matches) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
+      const parent = lien.closest(".menu-item-has-children, .page_item_has_children");
+      if (parent && lien.parentElement === parent) {
+        event.preventDefault();
 
-      const sousMenu = parent.querySelector(':scope > .sub-menu');
-      const ouvrir = !parent.classList.contains("sous-menu-ouvert");
-      fermerSousMenusSauf(parent);
-      parent.classList.toggle("sous-menu-ouvert", ouvrir);
-      sousMenu?.classList.toggle("ouvert", ouvrir);
-      lien.setAttribute("aria-expanded", String(ouvrir));
-      return;
-    }
+        if (requeteDesktop.matches) return;
 
-    if (!requeteDesktop.matches && !lien.closest(".sub-menu")) fermer();
-  }, true);
+        event.stopImmediatePropagation();
+        const sousMenu = parent.querySelector(":scope > .sub-menu");
+        const ouvrir = !parent.classList.contains("sous-menu-ouvert");
+        fermerSousMenusSauf(parent);
+        parent.classList.toggle("sous-menu-ouvert", ouvrir);
+        sousMenu?.classList.toggle("ouvert", ouvrir);
+        lien.setAttribute("aria-expanded", String(ouvrir));
+        return;
+      }
+
+      if (!requeteDesktop.matches && !lien.closest(".sub-menu")) fermer();
+    },
+    true,
+  );
+
 
   navigation.addEventListener("keydown", (event) => {
-    if (requeteDesktop.matches || (event.key !== "Enter" && event.key !== " ")) return;
-    const lien = event.target.closest(".menu-item-has-children > a, .page_item_has_children > a");
+    if (requeteDesktop.matches || (event.key !== "Enter" && event.key !== " "))
+      return;
+    const lien = event.target.closest(
+      ".menu-item-has-children > a, .page_item_has_children > a",
+    );
     if (!lien) return;
     event.preventDefault();
     lien.click();
@@ -156,7 +179,10 @@ function initialiserRecherche(fermerMenu) {
     if (!formulaire || !champ) return;
     formulaire.classList.toggle("est-ouverte", ouvrir);
     bouton.setAttribute("aria-expanded", String(ouvrir));
-    bouton.setAttribute("aria-label", ouvrir ? "Lancer la recherche" : "Ouvrir la recherche");
+    bouton.setAttribute(
+      "aria-label",
+      ouvrir ? "Lancer la recherche" : "Ouvrir la recherche",
+    );
     if (ouvrir) {
       fermerMenu();
       champ.focus();
@@ -238,7 +264,9 @@ function initialiserTitre() {
 function initialiserRetourHaut() {
   const bouton = document.querySelector(".bouton-retour-haut");
   if (!bouton) return;
-  bouton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  bouton.addEventListener("click", () =>
+    window.scrollTo({ top: 0, behavior: "smooth" }),
+  );
 }
 
 function initialiserComiteExecutif() {
@@ -258,9 +286,15 @@ function initialiserComiteExecutif() {
       texte.style.removeProperty("width");
       membre.style.removeProperty("height");
 
-      const nombreMots = texte.textContent.trim().split(/\s+/).filter(Boolean).length;
+      const nombreMots = texte.textContent
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean).length;
       const texteDeborde = requeteMobile.matches
-        ? texte.scrollHeight > (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) * 17
+        ? texte.scrollHeight >
+          (parseFloat(getComputedStyle(document.documentElement).fontSize) ||
+            16) *
+            17
         : nombreMots > 50;
 
       membre.classList.toggle("comite-mobile-repliable", texteDeborde);
@@ -276,22 +310,38 @@ function initialiserComiteExecutif() {
         bouton = document.createElement("button");
         bouton.type = "button";
         bouton.className = "comite-membre-toggle";
-        bouton.innerHTML = '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
+        bouton.innerHTML =
+          '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
         bouton.addEventListener("click", () => {
           const ouvert = membre.classList.toggle("est-ouvert");
           bouton.setAttribute("aria-expanded", String(ouvert));
+          bouton.setAttribute(
+            "aria-label",
+            ouvert ? "Réduire le texte" : "Afficher tout le texte",
+          );
+
           bouton.setAttribute("aria-label", ouvert ? "Réduire le texte" : "Afficher tout le texte");
         });
         membre.querySelector("td:last-child")?.appendChild(bouton);
       }
 
-      bouton.setAttribute("aria-expanded", String(membre.classList.contains("est-ouvert")));
-      bouton.setAttribute("aria-label", membre.classList.contains("est-ouvert") ? "Réduire le texte" : "Afficher tout le texte");
+      bouton.setAttribute(
+        "aria-expanded",
+        String(membre.classList.contains("est-ouvert")),
+      );
+      bouton.setAttribute(
+        "aria-label",
+        membre.classList.contains("est-ouvert")
+          ? "Réduire le texte"
+          : "Afficher tout le texte",
+      );
     });
   };
 
   requeteMobile.addEventListener("change", mettreAJour);
-  window.addEventListener("resize", () => window.requestAnimationFrame(mettreAJour));
+  window.addEventListener("resize", () =>
+    window.requestAnimationFrame(mettreAJour),
+  );
   window.addEventListener("load", mettreAJour);
   document.fonts?.ready.then(mettreAJour);
   mettreAJour();
@@ -311,6 +361,7 @@ if (document.readyState === "loading") {
 } else {
   initialiserSite();
 }
+
 
 /* Ancien code temporairement désactivé.
 
@@ -338,16 +389,14 @@ window.addEventListener("resize", gererAffichageTitre);
 
 // Défiler vers le haut lorsque la flèche est cliquée
 if (titreDesktop && titreMobile) {
-  titreDesktop.addEventListener("click", function () {
-  });
+  titreDesktop.addEventListener("click", function () {});
 
-let boutonRetourHaut = document.querySelector(".bouton-retour-haut");
+  let boutonRetourHaut = document.querySelector(".bouton-retour-haut");
 
   // Exécuter au chargement et à chaque redimensionnement
   gererAffichageTitre();
   window.addEventListener("resize", gererAffichageTitre);
 }
-
 
 /******* TEXTE DÉROULANT COMITÉ ÉXÉCUTIF MOBILE ********** */
 function initialiserComiteMobile() {
@@ -367,7 +416,10 @@ function initialiserComiteMobile() {
         texte.style.removeProperty("max-height");
         texte.style.removeProperty("overflow");
 
-        const nombreMots = texte.textContent.trim().split(/\s+/).filter(Boolean).length;
+        const nombreMots = texte.textContent
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean).length;
         const texteDeborde = nombreMots > 50;
         membre.classList.toggle("comite-mobile-repliable", texteDeborde);
 
@@ -539,7 +591,10 @@ boutonRetourHaut.addEventListener("click", function () {
       texte.style.removeProperty("width");
 
       if (!requeteMobile.matches) {
-        const nombreMots = texte.textContent.trim().split(/\s+/).filter(Boolean).length;
+        const nombreMots = texte.textContent
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean).length;
         const texteDeborde = nombreMots > 50;
 
         membre.classList.toggle("comite-mobile-repliable", texteDeborde);
@@ -557,12 +612,16 @@ boutonRetourHaut.addEventListener("click", function () {
           bouton.className = "comite-membre-toggle";
           bouton.setAttribute("aria-expanded", "false");
           bouton.setAttribute("aria-label", "Afficher tout le texte");
-          bouton.innerHTML = '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
+          bouton.innerHTML =
+            '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
 
           bouton.addEventListener("click", () => {
             const estOuvert = membre.classList.toggle("est-ouvert");
             bouton.setAttribute("aria-expanded", String(estOuvert));
-            bouton.setAttribute("aria-label", estOuvert ? "Réduire le texte" : "Afficher tout le texte");
+            bouton.setAttribute(
+              "aria-label",
+              estOuvert ? "Réduire le texte" : "Afficher tout le texte",
+            );
 
             if (estOuvert) {
               texte.style.height = "auto";
@@ -584,8 +643,11 @@ boutonRetourHaut.addEventListener("click", function () {
       const hauteurNaturelle = texte.scrollHeight;
       texte.classList.remove("mesure-comite-mobile");
 
-      const tailleRacine = parseFloat(getComputedStyle(document.documentElement).fontSize);
-      const hauteurPliee = 17 * (Number.isFinite(tailleRacine) ? tailleRacine : 16);
+      const tailleRacine = parseFloat(
+        getComputedStyle(document.documentElement).fontSize,
+      );
+      const hauteurPliee =
+        17 * (Number.isFinite(tailleRacine) ? tailleRacine : 16);
       const texteDeborde = hauteurNaturelle > hauteurPliee + 1;
       membre.classList.toggle("comite-mobile-repliable", texteDeborde);
 
@@ -602,18 +664,25 @@ boutonRetourHaut.addEventListener("click", function () {
         bouton.className = "comite-membre-toggle";
         bouton.setAttribute("aria-expanded", "false");
         bouton.setAttribute("aria-label", "Afficher tout le texte");
-        bouton.innerHTML = '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
+        bouton.innerHTML =
+          '<span class="comite-membre-toggle__chevron" aria-hidden="true"></span>';
 
         bouton.addEventListener("click", () => {
           const estOuvert = membre.classList.toggle("est-ouvert");
           bouton.setAttribute("aria-expanded", String(estOuvert));
-          bouton.setAttribute("aria-label", estOuvert ? "Réduire le texte" : "Afficher tout le texte");
+          bouton.setAttribute(
+            "aria-label",
+            estOuvert ? "Réduire le texte" : "Afficher tout le texte",
+          );
         });
 
         membre.querySelector("td:last-child")?.appendChild(bouton);
       }
 
-      bouton.setAttribute("aria-expanded", String(membre.classList.contains("est-ouvert")));
+      bouton.setAttribute(
+        "aria-expanded",
+        String(membre.classList.contains("est-ouvert")),
+      );
     });
   }
 
